@@ -1,0 +1,14 @@
+# Pico SDK / CMake build output and local SDK checkout
+/firmware/build*/
+/firmware/.pico-sdk/
+/firmware/CMakeUserPresets.json
+
+# Python tooling used for CAD development
+__pycache__/
+*.py[cod]
+.venv/
+
+# Machine-local editor and operating system files
+.vs/
+.DS_Store
+Thumbs.db

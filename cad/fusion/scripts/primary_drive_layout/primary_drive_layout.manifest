@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "",
+  "description": {
+    "": "Create a parametric 24-hour clock primary-drive layout without gear teeth."
+  },
+  "version": "0.1.0",
+  "supportedOS": "windows|mac"
+}
