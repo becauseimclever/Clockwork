@@ -1,81 +1,124 @@
 # Primary drive layout
 
-## Agreed arrangement
+## Intended arrangement
 
-- View the clock from the front: XY is the dial plane, +X is right, +Y is up,
-  and +Z points toward the viewer.
-- Use a 24-hour dial with 00/24 at the top, 06 at the right, 12 at the bottom,
-  and 18 at the left. The motor is at the **numeral 12**, not at the top
-  position of a conventional 12-hour clock.
-- Center the internal ring gear on the clock axis at `(0, 0)`.
-- Place the NEMA 17 motor shaft below that axis, on the vertical centerline.
-- Fix an external-tooth pinion to the motor shaft. It meshes directly with the
-  inward-facing teeth of the larger ring gear.
-- With both axes fixed and parallel, this internal gear pair turns in the same
-  direction. The motor does not orbit the ring.
+The reset design is a wall-mounted clock with a 500 mm primary gear contact
+diameter. The provisional rear retainer's main ring is 500 mm OD, with
+outboard bearing tabs extending beyond it. A solid circular base plate,
+assembled from laser-cut pieces using bolted plywood splice plates, supports the
+mechanism. Each laser-cut piece must fit the 200 x 300 mm cutting envelope.
 
-## Provisional dimensions
+The **5 V 28BYJ-48** motor is mounted to the rear retainer ring for the
+outermost gear and driven by a **ULN2003**. The outer gear rotates and carries
+the hour indicator. The retainer supports that gear rather than serving as the
+rotating hour carrier. A provisional bottom motor position and rear retainer
+with integral motor tabs and flush screw heads are modeled. A provisional
+internal-tooth hour gear and motor pinion are also modeled; coupling and
+clearances need physical validation.
 
-These values were approved for an initial layout, not for fabrication.
+A fixed-axle compound gear train multiplies the hour ring's rotation to drive
+the next inner concentric ring carrying the minute indicator. A second pair
+of fixed-axle trains drives the seconds ring from the minute ring. Hour numbers stay stationary on the outer retention
+ring; they do not rotate with the hour gear. Four provisional 608 bearing
+envelopes contact the outside of the 500 mm reference circle, with centers at
+radius 261 mm, on plywood-reinforced tabs with printed sleeves and M3 bolt axles.
+The provisional front and rear retention rings are intended to keep the gear
+axially in place. The front uses a segmented 3 mm plywood backer and a printed
+numbered face; glue between the face and its plywood backer is approved, but
+bond strength, retention, and clearance to the modeled gear need physical
+testing. The existing outboard bearing-axle bolts are retained; do not add
+face bolts over the hour gear. The printed face is retained for its raised
+numerals. Prefer plywood for other simple flat parts; gears remain printed.
+See the
+[project specification](project-spec.md#rear-retainer-and-motor) for
+dimensions and outstanding fit checks.
 
-| Parameter | Value | Meaning |
-| --- | --- | --- |
-| Module | 1.5 mm | Shared gear module |
-| Pinion teeth | 20 | Motor-shaft gear |
-| Ring teeth | 100 | Internal gear |
-| Pinion pitch diameter | 30 mm | Module x pinion teeth |
-| Ring pitch diameter | 150 mm | Module x ring teeth |
-| Shaft center distance | 60 mm | Half the difference of pitch diameters |
-| Ring outside diameter | 170 mm | Provisional outer material boundary |
-| Motor body width | 42 mm | Square reference envelope, verify against actual motor |
-| Reduction | 5:1 | Motor speed / ring speed |
+For the retained 24-hour dial, intended indicator speeds are one revolution
+per 24 hours, hour, and minute respectively. The required output speed
+multiplications are therefore 24:1 from hour to minute and 60:1 from minute to
+second, with all indicators moving in the same display direction. Keep the
+center free of mechanism, maximize the opening, minimize the gaps between the
+rings, and keep gear motion visible. Do not reduce the tooth size below module
+1 mm. Additional gears and rings and stacking toward the base are acceptable,
+provided there is space for wiring and LEDs. The 24:1 stage is modeled
+provisionally, as are the 60:1 stage and its seconds-ring support. The wiring
+and LED layout are not yet designed. Clearance, loads, and motor capability
+remain to be validated.
 
-For an internal gear pair, `a = m * (Z_ring - Z_pinion) / 2`.
-The motor center is therefore `(0, -60 mm)`. The pitch circles touch at
-`(0, -75 mm)`. Ring speed is motor speed multiplied by `20 / 100`.
-This primary reduction alone does not determine the clock hand speeds.
+## Provisional direct hour-to-minute train
 
-The ring's 170 mm outside diameter fits within the existing 200 x 300 mm laser
-envelope. That check does not establish tooth strength, kerf allowance, backlash,
-or sufficient mounting/bearing clearance.
+The existing 420-tooth hour gear meshes directly with a 20-tooth pinion. Its
+90-tooth compound wheel drives a 20-tooth wheel, whose 96-tooth compound wheel
+drives a 21-tooth wheel. A 20-tooth pinion on that last axle drives the
+360-tooth internal minute gear. The ideal ratio is
+`(420 / 20) x (90 / 20) x (96 / 21) x (20 / 360) = 24` in the same direction.
+Each of the two opposite, identical trains has three compound gears on fixed
+axles bolted through the base. Their socket heads face forward and their nuts
+are behind the base; install the A-axle screws before the minute ring. Their
+viewing openings and placement behind the
+rings expose more motion without adding the previous intermediate drive ring
+or its overhead brackets; an orbiting planetary train is no longer planned.
+The parallel gear paths need phase, backlash and
+load-sharing validation.
 
-## Fusion model
+The widened minute gear has an integral 400 mm OD bearing track instead of a
+separate elevated rim. Three plywood plates and integral post shoulders
+provide front and rear axial stops at the existing bearing axles. The front
+plates are round so their retention does not depend on orientation. Shallow
+printed lips align the staggered plywood sectors, with approved glue as the
+primary attachment; the printed band is trimmed so the plywood can be
+inserted straight in. Its
+front-projected radial gap to the hour-gear tooth
+tips is approximately 9 mm. A separate two-ended minute hand slots
+into the minute gear; its tab is approved for glue and its inner tip stops
+short of the center. Its pointer is raised 1 mm to clear the standard socket
+heads on the three minute-bearing retainer plates.
+See the [project specification](project-spec.md#provisional-direct-hour-to-minute-gear-train)
+for the axial arrangement, sampled interference checks, and limitations.
 
-Run [primary_drive_layout.py](../cad/fusion/scripts/primary_drive_layout/primary_drive_layout.py)
-inside Fusion, or add its containing folder through **Scripts and Add-Ins**.
-Each run creates a new design; it does not overwrite the active design.
-The script does not save to Fusion cloud storage or export manufacturing files.
+## Provisional minute-to-seconds train
 
-The sketch contains:
+Two opposite five-axle fixed trains connect the 360-tooth minute ring to a
+300-tooth seconds ring. Each has a 20/64 input compound gear, three 20/50
+compound gears, and a 20/20 output compound gear. The ideal ratio is
+`(360 / 20) x (64 / 20) x (50 / 20)^3 x (20 / 300) = 60`, with the same
+rotation direction. The parallel paths still need phase and load-sharing
+assessment.
 
-- The ring outside boundary.
-- Construction circles for both gear pitch diameters.
-- A construction line between shaft centers.
-- A square motor body envelope in construction geometry.
+The seconds ring is 320 mm OD, with a 290 mm plywood opening. Six printed
+tooth sectors and six staggered 3 mm plywood sectors use shallow locating
+lips and approved glue. Three outside 623 bearings with rear post shoulders
+and round front plywood plates support and retain it. A separate glued,
+two-ended hand reaches inward to radius 75 mm and outward to 198 mm. Its
+raised pointer clears the minute hand in the sampled CAD checks. The center
+inside that 150 mm swept diameter is available for further planning, with the
+solid base behind it; the larger ring opening is not entirely unobstructed.
+See the [project specification](project-spec.md#provisional-minute-to-seconds-gear-train)
+for the stack, access order, and sampled checks.
 
-Geometry is dimensioned using `cw_` user parameters. Change these through
-Fusion's **Change Parameters** dialog; derived pitch diameters, center distance,
-and reduction update from the module and tooth counts. Keep tooth counts positive
-integers, ring teeth greater than pinion teeth, and the ring outside diameter
-larger than its eventual tooth-root diameter. The initial parameter values fit the
-laser envelope; later edits must be checked again.
+## Existing Fusion layout
 
-This is a planar layout only: it has **no tooth profiles, bores, mounting holes,
-bearings, axial spacing, extrusions, or motion joints**. The motor envelope is a
-reference projected into the dial plane, not a claim that the body and gears
-occupy the same axial layer.
+The existing [primary drive script](../cad/fusion/scripts/primary_drive_layout/primary_drive_layout.py)
+creates an earlier reference layout, not this design. It uses a NEMA 17
+envelope and a 20-tooth pinion driving a 100-tooth internal ring, module
+1.5 mm, with a 170 mm ring outside diameter. Its dimensions, placement, and
+5:1 reduction are superseded and must not be used as requirements or
+fabrication geometry for the reset design.
 
-## Before modeling actual teeth
+The script creates a planar reference in a new Fusion design; it does not
+model teeth, bearings, mounting, axial spacing, or motion, and does not export
+manufacturing files.
 
-The selected motor is **MOT-001**, an Iverntech NEMA 17 42 x 23 mm; see the
-[working BOM](project-spec.md#mot-001-motor-selection-and-cad-reference) for its
-purchase link and verification status. Its saved Fusion reference is
-`NEMA17 42x23 Stepper Motor` in project `Clockwork`, folder `Clockwork`.
-The 42 mm layout envelope remains a reference until the CAD and purchased
-variant are checked against each other.
-
-Confirm pressure angle, backlash, tooth clearance/root geometry, gear thickness,
-motor shaft dimensions and attachment, ring support, and motor mounting from
-the selected hardware. Check internal-gear interference and laser kerf before
-publishing any cutting files. The supplied motor CAD can be evaluated separately;
-this layout does not import it or assume its shaft and mounting dimensions.
+The current Fusion model instead has a 420-tooth internal hour gear and a
+20-tooth motor pinion, module 1 mm, at a 200 mm center distance. The 21:1
+reduction needs 21 motor output-shaft revolutions per day for the hour ring.
+The hour gear uses a segmented 500 mm OD plywood bearing track and printed
+tooth sectors with shallow alignment lips and glue as the primary attachment.
+The existing 608 bearing spacers incorporate round front and rear axial stops
+without additional fasteners or glue.
+A separate printed hour hand is approved to be glued into a slot in a tooth
+sector and rises over the numbered face. Alignment fit and bond strength
+need testing. This is a preliminary mesh
+and assembly, not validated manufacturing geometry. See the
+[project specification](project-spec.md#provisional-hour-gear-and-motor-pinion)
+for the modeled stack, sampled mesh checks, and outstanding work.

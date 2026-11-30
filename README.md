@@ -1,11 +1,22 @@
 # Clockwork
 
-A motor-driven mechanical clock, with Fusion CAD scripts, Raspberry Pi Pico SDK
-firmware, and fabrication files in one repository.
+A wall-mounted, motor-driven 24-hour clock and kinetic sculpture, with Fusion
+CAD scripts, firmware, and fabrication files in one repository.
 
-The immediate goal is to drive a NEMA 17 stepper motor continuously at a controlled
-step rate. The longer-term design is a wall-mounted, 24-hour mechanical clock with
-laser-cut gears, coaxial hands, and potentially 3D-printed components.
+The primary gear has a 500 mm outside bearing-contact diameter; its outboard
+supports extend the clock beyond that size. A solid round base will be assembled
+from laser-cut pieces with bolted plywood splice plates. A 5 V 28BYJ-48
+stepper and ULN2003 driver will power concentric hour, minute, and seconds
+indicators through gear stages; fixed hour numbers sit on the outer
+retention ring.
+
+Clock fasteners are specified as M3; wall-rail screws and drywall anchors are
+selected separately for the wall and load. Use standard socket-head screws,
+with heads at the front and nuts at the back where possible.
+
+See the [project specification](docs/project-spec.md) and
+[primary drive layout](docs/primary-drive-layout.md) for requirements and
+unresolved design work.
 
 ## Repository layout
 
@@ -14,61 +25,60 @@ cad/
   fusion/
     scripts/       Fusion script source and script manifests
 docs/
-  project-spec.md  Working design specification and bill of materials
+  project-spec.md  Design requirements and working parts list
 exports/
+  animation/       Motion previews
   dxf/             Laser-cutting exports
   stl/             3D-printing exports
-firmware/          Pico SDK firmware and firmware-specific documentation
+firmware/          Firmware and firmware-specific documentation
 LICENSE
 README.md
 ```
 
-## Where things belong
-
-- **Fusion scripts:** Put each script in its own folder under
-  [cad/fusion/scripts](cad/fusion/scripts), keeping its entry point, Fusion
-  manifest, and resources together. These scripts run inside Fusion.
-- **Firmware:** Keep embedded source and build configuration under
-  [firmware](firmware). See the [firmware roadmap](firmware/README.md) for the
-  first bring-up milestone.
-- **Laser cutting:** Commit intentional, fabrication-ready DXF exports under
-  [exports/dxf](exports/dxf).
-- **3D printing:** Commit intentional STL exports under
-  [exports/stl](exports/stl).
-- **Design documentation:** Keep specifications, mechanical calculations, and
-  hardware decisions under [docs](docs).
-
-Keep editable source separate from exported manufacturing files. For each export,
-record its source design/script and revision, units, and fabrication assumptions
-in an adjacent Markdown note. For DXFs, include material thickness and whether
-kerf compensation has been applied; for STLs, include intended material and any
-critical print orientation. Use descriptive lowercase, hyphenated names such as
-`motor-mount.stl` or `chassis-front.dxf`.
+Keep editable source separate from exported manufacturing files. For each
+export, record its source design/script and revision, units, and fabrication
+assumptions in an adjacent Markdown note. For DXFs, include material thickness
+and whether kerf compensation has been applied; for STLs, include intended
+material and any critical print orientation. Use descriptive lowercase,
+hyphenated names.
 
 Build output, local SDK downloads, Python caches, and machine-local configuration
 do not belong in version control. DXF and STL files are deliberately not ignored.
 
-## Current status and next steps
+## Status
 
-The first [Fusion layout script](cad/fusion/scripts/primary_drive_layout/primary_drive_layout.py)
-creates a parametric reference layout for the motor pinion and internal ring gear.
-See the [primary drive layout](docs/primary-drive-layout.md) for the agreed
-placement, provisional dimensions, and how to run it. There are no modeled gear
-teeth, fabrication-ready exports, or runnable firmware yet.
-
-1. Confirm the controller/SDK board definition, motor driver wiring, GPIO
-   assignments, motor current limits, and microstepping configuration.
-2. Bring up continuous, deterministic STEP/DIR output with the Pico SDK,
-   initially at a conservative, configurable rate.
-3. Validate motor motion on the bench, then calculate the operating step rate
-   from the chosen motor, microstepping, and verified gear ratios.
-4. Develop the Fusion scripts and publish fabrication exports alongside their
-   source revisions.
-5. Add homing, timekeeping, and synchronization after basic motion is reliable.
-
-The [working specification and BOM](docs/project-spec.md) preserve the original
-V11 proposal. Treat it as design input, not a validated build or wiring guide;
-gear ratios, electrical compatibility, and power safety still need verification.
+The provisional eight-sector base, rear bolted plywood splice plates, French cleat,
+rear retainer with integral motor tabs, outboard bearing tabs and provisional
+M3 sleeve axles, bearing envelopes, a plywood-backed printed front retainer
+with raised numerals, and a preliminary hybrid hour gear and motor pinion are
+modeled in Fusion. The hour bearing spacers incorporate front and rear axial
+stops. Flat bearing-tab reinforcements are also plywood; the
+numbered face remains printed for its raised numerals. Gears remain printed.
+Two preliminary direct 24:1 fixed-axle gear trains with viewing cutouts,
+straight-through axle bolts, a widened minute gear with three plywood front
+retainers and integral rear stops, and a separate two-ended minute hand are
+modeled in Fusion. The minute axle socket heads face forward and their nuts
+are behind the base. An orbiting planetary train is no longer planned. A
+320 mm OD seconds ring, two fixed-axle 60:1 trains, three bearing supports,
+and a separate two-ended seconds hand are also modeled. The seconds hand's
+inner tip sweeps a 150 mm diameter circle in front of the solid base; the
+center's eventual use remains to be planned. Firmware remains future work.
+Ask before gluing other joints; glue for the hour, minute, and seconds hand
+tabs, the stationary printed face to its plywood backer, and the three gears'
+printed-to-plywood joints has been approved. The gears use shallow lips for
+alignment, not mechanical retention; glue is the primary attachment.
+The Fusion browser groups the base and wall mounting, outer supports and
+retainers, hour drive, minute drive, and minute ring. The minute drive has
+separate primary and opposite train groups plus a shared axle-hardware group.
+The base splices, lower wall spacers, rear-ring standoffs, and bearing-tab
+reinforcements have simplified standard M3 hardware references.
+The seconds C and D axle screws must be installed before the seconds ring.
+The existing
+[Fusion layout script](cad/fusion/scripts/primary_drive_layout/primary_drive_layout.py)
+represents the superseded NEMA 17 concept, not the new clock layout. There are
+test-print STLs for the pinion and one tooth sector in [exports/stl](exports/stl),
+but the tooth-sector STL predates the alignment lips. There are no fabrication-ready
+exports or runnable firmware yet.
 
 ## License
 

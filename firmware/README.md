@@ -1,34 +1,132 @@
 # Firmware
 
-This directory is reserved for C/C++ firmware built with the Raspberry Pi Pico
-SDK. No build target exists yet.
+The Pico 2 W firmware connects to the configured Wi-Fi network and periodically
+requests time from up to three NTP servers. If Wi-Fi has not been configured or
+cannot be reached, it starts the open **Clockwork Setup** access point. Connect
+to it and open `http://192.168.4.1/` if the captive-portal page does not appear
+automatically. Enter an SSID, password, at least one NTP server, and a UTC
+offset in minutes; for example, UTC-06:00 is `-360`. The offset is fixed:
+daylight-saving changes must be entered manually. A saved configuration is
+retried after reboot. To change it later, make the configured network unavailable
+and reconnect to the setup AP.
 
-The [working specification](../docs/project-spec.md) proposes a Pimoroni PGA2350
-(RP2350) and a TMC2209 driver. Confirm the SDK board definition and actual wiring
-before adding board-specific configuration.
+The setup page defaults to `ntp-01.jeffgeerling.com`, then `time.nist.gov`,
+then `pool.ntp.org`. These servers are editable; existing saved configurations
+are not changed by updating the firmware.
 
-## First milestone: continuous motion
+The access point and setup page are **unencrypted and unauthenticated** by
+request. Anyone nearby can connect and change settings or observe submitted
+credentials. Credentials are stored unencrypted in the Pico's flash. NTP is
+also unauthenticated; use a trusted network and time servers.
 
-- Define the STEP, DIR, and enable pins from the confirmed wiring.
-- Make motor steps per revolution, driver microstepping, and the target step rate
-  explicit configuration.
-- Generate continuous, deterministic step pulses that meet the driver's timing
-  requirements, without coupling pulse timing to logging or future networking.
-- Define safe startup/disable behavior and validate the driver configuration and
-  motor current limit before powered testing.
-- Verify pulse timing and sustained motor motion on the bench before connecting
-  the clock mechanism.
+## Motion and calibration
 
-Homing sensors, wireless connectivity, and clock synchronization are later
-milestones, not prerequisites for initial motor bring-up.
+**Motor control is disabled by default.** Do not enable it until the actual
+mechanism, sensor locations, coil order, power, motor speed,
+and gear ratios have been measured and validated. The clock uses one 5 V
+28BYJ-48 through a ULN2003; the geared hands cannot be positioned
+independently. They must be mechanically aligned before homing. Each ring has
+one magnet and four stationary A3144 sensors.
 
-## Source and build layout
+After time is available, the motion controller moves forward until it detects an
+hour-sensor activation edge, then verifies minute and seconds sensor edges
+against calibrated references before advancing toward the local time. Homing
+and verification are bounded; inconsistent or missing sensor edges stop the
+motor and require a restart. In normal operation it checks sensor edges against
+the expected gear phase and stops if they are missing or inconsistent. Small
+backward corrections wait for time to catch up; larger corrections move
+forward. After an NTP synchronization, time continues from the monotonic timer
+even if the network is lost, so accuracy can drift until the next sync.
 
-When implementation begins, place the top-level `CMakeLists.txt` here, C/C++
-source under `src`, and headers under `include` as needed. Keep the Pico SDK
-external to versioned source; a local `.pico-sdk` checkout is ignored.
+Complete [hardware_config.h](hardware_config.h) before enabling motion:
 
-Use an out-of-source build directory named `build` or `build-<configuration>`
-inside this directory. Document the required SDK/toolchain versions, board
-selection, build commands, and flashing procedure here when the first target is
-added.
+- Verify that the assigned ULN2003 input order drives the gears forward and
+  adjust it if necessary. Pins must be unique; Pico 2 W wireless GPIOs
+  23, 24, 25 and 29 are reserved.
+- Calibrate each sensor's **activation edge** as the indicated local display
+  time: seconds within a 24-hour day for the hour ring, within an hour for the
+  minute ring, and within a minute for the seconds ring. The supplied nominal
+  references assume the magnets align with the indicators; actual magnet
+  placement and activation edges must be measured.
+- Measure half-steps per hour-ring revolution, a reliable fast step interval,
+  a safe homing step limit, and a sensor tolerance. Validate torque, backlash,
+  magnet polarity, edge repeatability, direction, temperature, and wiring on
+  the real mechanism. Only then set `CLOCKWORK_MOTION_ENABLED` to `true`.
+
+The A3144 requires a suitable supply and its open-collector output must be
+pulled up to a Pico-safe 3.3 V, **not 5 V**. Confirm the actual sensor and
+driver board wiring, common ground, and power supplies before connecting them.
+Holding the motor energized may generate heat; validate the assembly and do
+not leave the first powered tests unattended. See the
+[project specification](../docs/project-spec.md).
+
+## Pico 2 W GPIO assignments
+
+These are GPIO numbers, not physical header pin numbers. Within each sensor
+group, GPIOs are ordered north, east, south, west, viewed from the front.
+Minute and millisecond sensor positions are 3 degrees clockwise from those
+cardinals; seconds sensors are on the cardinals. The north hour sensor
+nominally corresponds to 01:00 on the 24-hour dial.
+
+| Function | GPIOs | Physical header pins |
+| --- | --- | --- |
+| Hour Hall sensors | GP0-3 | 1, 2, 4, 5 |
+| Minute Hall sensors | GP4-7 | 6, 7, 9, 10 |
+| Seconds Hall sensors | GP8-11 | 11, 12, 14, 15 |
+| Millisecond Hall sensors | GP12-15 | 16, 17, 19, 20 |
+| ULN2003 IN1-IN4 | GP16-19 | 21, 22, 24, 25 |
+| WS2812B data | GP20 | 26 |
+
+The 3-degree minute offset corresponds to 30 seconds; for the experimental
+millisecond ring's one-second revolution, it corresponds to 1/120 second.
+These are nominal geometric positions, not measured activation edges.
+
+GP21, GP22 and GP26-28 remain free. The millisecond sensors are monitored
+independently of motor control and NTP: their active-low falling edges are
+captured by GPIO interrupts. When activity occurs, USB serial reports observed
+N/E/S/W crossing counts, the last sensor and its timestamp in microseconds
+since boot, and the number of events dropped by the 64-entry software queue.
+Counts are raw observations, not an independently measured or controlled
+millisecond display. An interrupt timestamp reflects when the handler ran,
+not necessarily the exact physical edge. Repeated edges can also be missed
+while interrupts are masked or when hardware edge flags coalesce; those losses
+are not included in the queue drop count. The experimental ring's speed,
+sensor pulse widths, magnet placement and the single stepper's discrete motion
+must be validated on the real hardware.
+
+The LED data pin is assigned but LED control is not implemented; no PIO state
+machine or PWM channel has been allocated. GP20 supports a future PIO output.
+For 5 V WS2812B LEDs, use a suitable 3.3 V-to-5 V data level shifter, a
+properly sized external supply and common ground; do not power the LEDs from a
+GPIO. Verify the motor direction and all electrical connections before use.
+
+## Build and flash
+
+Use the VS Code Raspberry Pi Pico extension's managed Pico SDK and toolchain.
+Open this directory as a Pico project and configure the `pico2_w` board. The
+firmware was built with Pico SDK 2.3.1 and the extension's GCC 15.2 toolchain.
+Alternatively, with CMake, Ninja, the ARM toolchain, and `PICO_SDK_PATH`
+available:
+
+```sh
+cmake -S . -B build -G Ninja -DPICO_BOARD=pico2_w
+cmake --build build
+```
+
+Hold BOOTSEL while connecting the Pico 2 W, then copy `build/clockwork.uf2`
+to the mounted drive. Open the USB serial port for connection, synchronization,
+and fault messages. The last two flash sectors are reserved for redundant
+configuration records; an update checks that the binary does not overlap them.
+
+Host-side simulations cover form validation, DHCP/DNS/HTTP, NTP responses,
+motor/sensor behavior and millisecond sensor event handling. With a native C
+compiler and CMake:
+
+```sh
+cmake -S tests -B build-host
+cmake --build build-host
+ctest --test-dir build-host --output-on-failure
+```
+
+These simulations are not a substitute for testing the radio, flash, wiring,
+portal behavior on actual phones, or the real motor and clock assembly.

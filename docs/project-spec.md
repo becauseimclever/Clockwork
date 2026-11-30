@@ -1,92 +1,676 @@
-# Kinetic Art Project Specification: 24-Hour Analog Clockwork Sculpture (V11 \- Working Bill of Materials)
+# Clockwork project specification
 
-## 1\. Project Overview
+## Project goal
 
-A mechanical, kinetic sculpture functioning as a true 24-hour analog clock, designed for wall mounting. Driven by an off-center bottom-mounted NEMA 17 stepper motor via an internal ring gear and calculated gear train, the mechanism displays hours, minutes, and seconds on coaxial hands. The design prioritizes fabricated wooden gear trains, precision laser-cut elements, 3D-printed structural and mechanical components, and standardized hardware integration, governed by a Pimoroni PGA2350 microcontroller and RM2 wireless breakout, powered by an integrated dual-output PSU.
+Build a wall-mounted, 24-hour analog clock and kinetic sculpture with a primary
+gear having a **500 mm smooth outside bearing-contact diameter**. The outboard
+bearing tabs make the clock approximately 552 mm across; this increase is
+acceptable for the specified bearing placement. The provisional rear retainer's
+main ring matches the base at 500 mm OD. The mechanical design and firmware
+remain to be developed.
 
-The primary-drive layout is now being developed in Fusion. See
-[Primary drive layout](primary-drive-layout.md) for the current placement,
-provisional dimensions, and modeling scope. Motor placement refers to the numeral
-**12 on the 24-hour dial**, with 00/24 at the top and hours increasing clockwise.
+The dial retains the existing 24-hour convention: 00/24 at the top, 06 at the
+right, 12 at the bottom, and 18 at the left. Stationary hour numbers are mounted
+on the outer retention ring. The hour, minute, and second indicators rotate
+concentrically inside it. Keep the center free of mechanism, with the largest
+practical opening and small gaps between rings, while showcasing their motion.
+The solid base remains behind the open mechanism.
 
----
+## Structure and fabrication
 
-## 2\. Design Constraints & Fabrication Parameters
+- Assemble a solid, round base plate from multiple laser-cut pieces, joined with
+  bolted plywood splice plates. The assembled plate supports the rest of the
+  clock.
+- Size each individual laser-cut piece to fit the TwoTrees TS3's 200 x 300 mm
+  work envelope. The 500 mm base is smaller than the outboard bearing tabs.
+- The provisional Fusion base is 500 mm in diameter, made of eight 45-degree
+  sectors in nominal 6.35 mm plywood. Each sector's nominal bounding dimensions
+  are approximately 250 x 176.8 mm, fitting the 200 x 300 mm work envelope
+  when oriented appropriately. The pieces meet at the center.
+- The first-pass joint uses two removable 3 mm plywood splice plates behind
+  each seam, with M3 through-bolts and nuts. The base and splice plates have
+  matching nominal clearance holes. A provisional French cleat and lower
+  spacers provide a 15 mm nominal gap behind the plywood. Splice fasteners are
+  modeled; verify assembly access, alignment, strength, and flatness.
+- Use M3 hardware for all clock fasteners; wall-rail screws and their drywall
+  anchors are the exception and must be selected for the wall and load.
+- Use standard M3 socket-head screws, with heads at the front and nuts at the
+  back where possible. Do not assume low-profile or custom screw heads.
+- Ask before using glue. Glue is approved for the separately printed hour,
+  minute, and seconds hand tabs, the stationary printed numbered face to its plywood backer,
+  and the three gears' printed sectors to their plywood backers. Other
+  proposed bonded joints still require approval or a mechanical alternative.
+- The stated laser kerf is 0.1 mm. Fusion geometry represents nominal finished
+  parts, not compensated laser paths. Check the kerf on actual material and
+  verify sheet thickness, fit, and usable cutting margins before fabrication.
+- Prefer laser-cut plywood for simple flat parts to maximize visible wood.
+  Print the mechanically loaded gears and retain other printed parts where
+  their geometry or precision calls for it. The raised-number face remains
+  printed by choice. Ensure each printed part fits the available printer.
 
-### 3D Printing (Prusa Core One Gen2 with INDX)
+## Drive and indicators
 
-* **Material & Precision:** Optimized for engineering filaments (PETG, ABS, or PLA/CF) utilizing multi-material or high-speed deposition capabilities for complex structural mounts, spacers, gear hubs, and indicator hand housings.  
-* **Volume Constraints:** Bounded by the build volume of the Prusa Core One Gen2.
+- Use one **5 V 28BYJ-48 stepper motor** and a **ULN2003 motor driver**.
+- Mount the motor to the rear retainer ring for the outermost gear. The
+  retainer supports the gear; the outer gear rotates and carries the hour
+  indicator. A provisional internal-tooth drive and pinion are modeled; their
+  fit, retention, and ability to carry the clock load remain to be tested.
+- The intended outer gear support is a set of bearings contacting the gear
+  from the outside, with front and rear retention rings providing axial
+  retention. Four provisional 608 bearing envelopes, tab mounts, and M3
+  sleeve axles are modeled outside the 500 mm contact diameter. A provisional
+  front retainer and a segmented gear are modeled; actual clearances remain to
+  be tested.
+- The outer hour gear directly drives a visible fixed-axle compound gear
+  train to the next inner concentric ring, which carries the minute indicator.
+  The cutout gears provide the intended visible motion; an orbiting planetary
+  train is no longer planned. Two fixed-axle trains connect the minute ring
+  to the seconds ring.
+- Do not reduce the tooth size below the existing module 1 mm. Additional
+  gears, rings, and stacking toward the base are acceptable; leave space for
+  wiring and LEDs and showcase the motion.
+- For the retained 24-hour dial, the hour indicator makes one revolution per
+  24 hours, the minute indicator one per hour, and the seconds indicator one
+  per minute. Thus the intended output speed multiplications are 24:1 from
+  hour to minute and 60:1 from minute to second, in the same display direction.
+  The first gear train has provisional tooth counts, not a validated
+  mechanism. The seconds stage is also provisional.
+- Validate the gear meshes, supports, clearances, and motor torque and
+  speed feasibility. See [primary drive layout](primary-drive-layout.md).
 
-### Laser Cutting (TwoTrees TS3 10W Diode Laser)
+## Electronics and firmware
 
-* **Maximum Work Envelope & Solid Part Limit:** 200mm × 300mm cutting area. All laser-cut wooden gears, structural chassis sandwiches, and wall-mounting brackets (fabricated from 1/4-inch maple plywood) must fit completely within this 200mm × 300mm envelope as single, solid, un-tiled parts.
+The motor and ULN2003 are selected; supply sizing, wiring, controller selection
+and compatibility, timekeeping, homing, and synchronization remain to be
+worked out. The earlier PGA2350 and RM2 proposal may be evaluated but is not
+a validated implementation. Firmware will be designed later; see the
+[firmware notes](../firmware/README.md).
 
-### Hardware Standards
+## Working parts list
 
-* **Fasteners:** Metric M3 socket head cap screws, threaded inserts, and nuts utilized universally across the assembly for modularity, ease of maintenance, and precise alignment.
+| Item | Status |
+| --- | --- |
+| 28BYJ-48 stepper motor, 5 V | Selected; verify the actual unit and torque |
+| ULN2003 motor driver | Selected; verify the actual board and wiring |
+| Laser-cut base plate pieces | Eight nominal 6.35 mm plywood sectors modeled; verify for fabrication |
+| Laser-cut base plate joinery | Sixteen provisional 3 mm plywood splice plates modeled; strength and fit TBD |
+| M3 bolts, washers, and nuts | Provisional candidates and modeled minute-stage axle and support hardware; see the hardware audit below |
+| French cleat and wall supports | Two printed cleat rails and two lower spacers modeled; fasteners and drywall anchors TBD |
+| Rear retainer ring and base standoffs | Eight 3 mm plywood sectors and 16 standoffs modeled; fit and strength TBD |
+| Front retainer and numbered face | Eight 3 mm plywood sectors and eight printed sectors modeled; face-to-backer glue approved, joint strength and retention TBD |
+| 608 bearings and axles | Four outer envelopes, 3 mm plywood reinforcement plates, printed sleeves and spacers with integral axial stops, and M3 bolt/nut references modeled |
+| 623 bearings and axles | Three each for the minute and seconds rings, with rear post stops, plywood front retaining plates and M3 hardware modeled |
+| Motor mount | Integral plywood tabs and flush M3 screw references modeled; fit, strength, and coupling TBD |
+| Hour ring and motor pinion | Segmented plywood and printed ring, printed pinion, and separate glued hour hand modeled; fit and strength TBD |
+| Hour-to-minute gear train | Two three-axle fixed gear trains and a widened segmented minute gear modeled; validation required |
+| Seconds ring and drive | Segmented 300T ring, two five-axle 60:1 trains, supports and separate two-ended hand modeled |
+| M3 pinion set screw | Intended; length, thread engagement, and fit TBD |
+| Remaining gears and fasteners | Required; details TBD |
+| Controller, timekeeping, sensors, and power supply | TBD |
 
----
+## Fusion base model
 
-## 3\. Kinetic, Mechanical Architecture & Gear Ratio Calculations
+The provisional base is in Fusion document `Clockwork`, project `Clockwork`,
+folder `Clockwork`, component `Base plate - eight provisional sectors`. Its
+diameter and thickness are driven by `cw_plate_diameter` and
+`cw_plate_thickness`. It consists of a fully constrained sector and a circular
+body pattern. No cut files have been exported.
 
-* **Chassis & Mounting:** Framed between precision laser-cut 1/4-inch maple plywood sandwich plates, engineered with integrated mounting points for secure **wall installation**.  
-* **Power Source & Primary Drive:**  
-  * **Actuator:** NEMA 17 stepper motor mounted at the **12-hour numeral** of the 24-hour dial (bottom center with 00/24 at the top).  
-  * **Primary Reduction:** A pinion fixed to the motor shaft meshes directly with a much larger **internal toothed gear (ring gear)** centered on the clock axis. Initial layout: 20-tooth pinion, 100-tooth ring, module 1.5 mm, giving 5:1 reduction; dimensions remain provisional.  
-* **Target Ratios & Mathematical Breakdown (24-Hour Dial System):**  
-  * **Overall Ratio Requirement:** 1:1440 ratio between the minute rotation and the 24-hour hour-hand rotation (completing one full 24-hour revolution per day).  
-  * **Seconds to Minutes Train:** Standard 60:1 compound gear train using high-density functional gears to maximize the steampunk aesthetic.  
-* **Axis Configuration:** Concentric (coaxial) output shafts for second, minute, and 24-hour hour hands, supported by low-friction 3D-printed or sleeved journals utilizing M3 shafts/spacers.
+### Rear retainer and motor
 
----
+The provisional `Rear retainer ring - eight sectors` is 500 mm OD, 440 mm ID,
+and 3 mm plywood, with four integral outboard bearing tabs. Its rear face is
+25 mm in front of the base's front face.
+Sixteen 25 mm long, 16 mm OD printed standoffs join the ring to the base, two
+per sector, with matching 3.4 mm holes. The segmented ring and its mounting
+need alignment, rigidity, and assembly testing; two standoffs per sector do
+not by themselves establish strength. Standoff fasteners are modeled.
 
-## 4\. Control Electronics, Power & Closed-Loop Feedback
+Each nominal ring sector fits within approximately 100.6 x 176.8 mm, including
+the tabs, when oriented for the laser, before kerf compensation and machine
+margins. Check actual travel, margins, and compensated paths before cutting.
+`cw_rear_ring_thickness` controls the ring thickness, through-hole
+depth, and bearing elevations. The motor tab and countersink planes use fixed
+25 mm and 28 mm elevations; revisit them if ring thickness changes. Ring and
+support geometry is provisional and is not automatically resized with the
+base diameter.
 
-* **Microcontroller Unit (MCU):** Pimoroni PGA2350 board, leveraging the advanced Raspberry Pi RP2350 platform with an abundant GPIO count.  
-* **Network & Connectivity:** Pimoroni RM2 breakout module providing reliable wireless/network integration to synchronize time via NTP (Network Time Protocol) on startup and periodic intervals.  
-* **Power Architecture (Integrated Dual-Output PSU):**  
-  * **Selected Power Supply Unit:** Mean Well RD-85A dual-output enclosed switching power supply \[cite: 1.2.1, 1.2.5\].  
-  * **12V Rail (V2):** Delivers up to 4A to power the NEMA 17 stepper motor and TMC2209 driver \[cite: 1.2.5\].  
-  * **5V Rail (V1):** Delivers up to 8A to safely supply logic power directly to the PGA2350, RM2 breakout, and the 24 Hall effect sensors \[cite: 1.2.5\].  
-  * **Common Ground:** Internal star-ground tying both output returns to AC safety earth.  
-* **Absolute Homing & Indicator Identification (Direct GPIO Mapping):**  
-  * **Hall Effect Switch Array:** 24 digital Hall effect switches positioned precisely at the 24 hour marks around the dial perimeter, wired directly to dedicated individual GPIO pins on the PGA2350.  
-  * **Indicator Magnets & Velocity Sensing:** Small neodymium magnets embedded in each clock hand/indicator. Because each hand (seconds, minutes, 24-hour hours) sweeps through the switch array at radically different velocities, the MCU identifies and indexes each specific indicator by measuring the exact step count interval required to travel from one switch to the next.
+Four provisional 608 bearing envelopes (22 mm OD, 8 mm bore, 7 mm wide) have
+their axes at radius 261 mm, tangent to the 500 mm gear contact circle; the
+bearing outside edges reach radius 272 mm. Each 30 mm wide plywood tab extends
+from radius 245 to 276 mm, with a 15 mm radius rounded outboard end centered on
+the bearing axis. That leaves a nominal 4 mm radial border beyond the bearing
+OD at the rounded end. A 3 mm thick plywood reinforcement plate underneath has
+a matching rounded end and two M3 clearance holes. The tabbed ring reaches
+approximately 552 mm across. Reinforcement fasteners are modeled. Check
+grain orientation, hole edge distances, bearing load and tear-out strength,
+and measured sheet thickness before relying on the plywood plates.
 
----
+Each bearing sits on a 1 mm high, 11 mm OD printed spacer. A 7.9 mm OD printed
+sleeve with a 3.4 mm bore passes through matching 8.2 mm tab and reinforcement
+holes and the bearing's 8 mm bore; a modeled M3 x 25 bolt, nut, and washers
+retain the stack. Both the lower and upper inner-race spacers have integral
+round axial stops, described below. The nominal diametral sleeve-to-bearing
+clearance is 0.1 mm.
+The bearing envelopes and fasteners are simplified, without detailed bearing
+races, seals, or threads. Confirm both 11 mm OD race-contact surfaces clear the
+actual bearing seals and outer race, test printed sleeve and laser-cut hole fit,
+and verify bolt length, thread engagement, clamping, and axle strength. Provide
+clearance or adjustability for gear runout and tolerances.
 
-## 5\. Working Bill of Materials (BOM) — Work in Progress
+The imported 28BYJ-48 STEP reference sits at bottom center between the base
+and ring, with its shaft facing forward. Its flange is at the ring's rear
+plane and its shaft axis is 200 mm below the clock center. Two inward tabs are
+integral to the 3 mm plywood ring, one on each adjoining sector, and the motor
+ears fasten beneath them. The old raised bridge and spacers are removed.
+The motor CAD's lowest point is nominally 5.7 mm above the base; check the
+physical motor, mounting slots, wiring, and access. Two 3.4 mm holes have
+6 mm diameter, 90-degree countersinks; simplified M3 x 8 countersunk screw
+heads sit 0.1 mm below the ring front, with washers and nuts behind the motor
+ears.
+Countersinks require a separate machining operation after laser cutting. Test
+the thin plywood around them, the sector joints, and the actual hardware fit.
+Two unused 3.4 mm holes from the old bracket remain in the ring.
 
-| Category | Item / Description | Qty | Source / Reference Link | Status |
-| :---- | :---- | :---- | :---- | :---- |
-| **Actuation (MOT-001)** | Iverntech NEMA 17 stepper motor, 42 x 23 mm (user-specified size) | 1 motor | [Amazon, ASIN B07PMWQ21T](https://www.amazon.com/Iverntech-Stepper-Extruder-Printer-4-Lead/dp/B07PMWQ21T?th=1) | Selected by user; specifications pending verification |
-| **Electronics** | BIGTREETECH TMC2209 V1.3 Stepper Driver | 1 | [BIGTREETECH TMC2209 Driver](https://biqu.equipment/) | Selected |
-| **Microcontroller** | Pimoroni PGA2350 Board | 1 | [Pimoroni PGA2350](https://shop.pimoroni.com/) | Selected |
-| **Connectivity** | Pimoroni RM2 Wireless Breakout | 1 | [Pimoroni RM2 Breakout](https://shop.pimoroni.com/) | Selected |
-| **Power Supply** | Mean Well RD-85A Dual-Output PSU (12V/5V) | 1 | [Mean Well RD-85A](https://www.meanwell.com/) | Selected |
-| **Sensors** | Digital Hall Effect Sensor Modules | 24 | *TBD (Supplier links to be added)* | WIP |
-| **Hardware** | M3 Socket Head Cap Screws, Nuts & Inserts | As Req. | *TBD (Fastener assortments)* | WIP |
-| **Materials** | 1/4-inch Maple Plywood Sheets | As Req. | *TwoTrees TS3 Laser Compatible* | WIP |
-| **Filament** | Engineering Filament (PETG / PLA-CF for Prusa) | As Req. | *Prusa Research / Spools* | WIP |
+In the reference CAD the 5 mm diameter, double-flat shaft ends at 35 mm above
+the base, 7 mm above the ring front at 28 mm. The bearing envelopes span 29 to
+36 mm. The tabs and modeled screw heads do not extend above the ring front,
+but the shaft and pinion must do so. The first-pass pinion and gear are
+described below. Check the physical shaft, pinion hub and teeth, gear width,
+and nearby hardware before deciding whether the drive fits. Bearing-axle,
+motor-ear, clock-cleat, standoff and reinforcement fasteners are simplified
+references.
 
-### MOT-001: motor selection and CAD reference
+### Provisional front retainer
 
-- **Selection:** Iverntech NEMA 17, 42 x 23 mm, using the purchase link above.
-  Quantity is the number of motors required by the assembly, not the listing's
-  pack quantity. Price, availability, and pack quantity are not tracked yet.
-- **Fusion reference:** `NEMA17 42x23 Stepper Motor`, saved in project
-  `Clockwork`, folder `Clockwork`. Located in Fusion on 2026-11-16.
-- **Fusion file ID:** `urn:adsk.wipprod:dm.lineage:yXdjKA5RS7qYl6fvytvbNA`.
-- **Verification:** The motor size and selection are user-provided. The Amazon
-  page could not be retrieved during documentation (HTTP 503); current rating,
-  holding torque, step angle, wiring, shaft diameter/flat/length, and mounting
-  dimensions remain unverified. Confirm the saved CAD matches the purchased
-  variant before using it for fits or mounting holes.
-- **Superseded selection:** The earlier Stepperonline motor and its
-  59 Ncm / 83.5 oz-in torque value do not describe this selection and must not
-  be used to size the driver or mechanism.
+The stationary front retainer has eight 3 mm plywood backer sectors and eight
+2 mm thick printed face sectors, retained by choice for their raised numerals,
+with a 500 mm main OD and 440 mm ID. Their
+seams are staggered by 7.5 degrees; each printed sector overlaps two plywood
+sectors. Glue is approved as a proposed structural bond between this printed
+face and its plywood backer; the staggered seams are intended to bridge the
+joints. Adhesive selection, bond preparation, overlap strength, alignment,
+clamping, and long-term durability need testing. Retain the four existing
+bearing-axle bolts on the outboard tabs; do not add face bolts over the hour
+gear. The assembly's load path and retention remain unvalidated.
 
-Maintain this table as the working BOM. Keep existing item IDs stable as parts
-are refined, and distinguish selected parts from verified specifications.
+The printed face has raised 0.8 mm high, 11 mm nominal Arial numerals 00 to
+23 at 15-degree intervals, upright with 00 at the top, 06 at right, 12 at
+bottom, and 18 at left. The four rounded mounting tabs have M3 clearance
+holes aligned with the bearing axles. Four M3 x 25 axle bolts replace the
+previous 20 mm references; the 11 mm OD inner-race spacers remain beneath the
+backer. Their axes are at radius 261 mm and their modeled 5.5 mm heads have
+8.25 mm nominal radial separation from the hour gear's 250 mm outside radius.
+This is not a tolerance or hand-clearance validation. Backer sectors fit the
+200 x 300 mm laser envelope and printed sectors
+fit the stated 210 x 210 mm bed by their nominal bounding boxes. Verify real
+machine margins, material fit, and print orientation; no exports are ready.
+
+With the base front at Z=0, the rear retainer front is at 28 mm, the bearing
+envelopes occupy 29 to 36 mm, the front spacers occupy 36 to 37 mm, the
+plywood backer occupies 37 to 40 mm, and the printed face occupies 40 to
+42 mm before the raised numerals. This leaves 9 mm between the nominal front
+and rear retainer planes. The gear fits within this gap; its hour hand rises
+through the center opening and extends over the numbered face. The front
+retainer must not be assumed to retain the gear safely. Check
+actual bearing inner-race and seal clearance, bolt length and engagement,
+adhesive thickness, and gear clearance before fabrication.
+
+### Provisional hour gear and motor pinion
+
+The rotating hour gear has twelve 3 mm plywood sectors, with a nominal
+500 mm OD and 440 mm ID, and twelve 2.8 mm printed sectors carrying the teeth.
+The plywood forms the outside bearing track. The printed sectors reach 452 mm
+OD and have internal teeth; their 6 mm radial overlap with the plywood has
+shallow printed alignment lips and approved glue as the primary attachment. Plywood
+and printed seams are staggered by 15 degrees. Test seam alignment, rigidity,
+runout, and bearing contact before relying on the assembly. At the plywood
+seams the bearing track is not physically continuous.
+
+Each printed sector has two shallow alignment lips at radius 223 mm, one on
+either side of the overlapping plywood seam. Each lip is 2 x 6 mm, with the
+long dimension tangential to the ring, and rises 1 mm from the printed
+sector's Z=32 mm face into a centered 2.2 x 6.2 mm plywood through-cutout.
+The nominal clearance is 0.1 mm per side; the lip top is 2 mm below the
+plywood front surface.
+
+Before installing the retainers, assemble the plywood and printed sectors
+with their seams staggered and press the lips straight into their cutouts.
+Use a suitable adhesive between the printed sectors and the plywood, and
+hold the assembly aligned and flat while it cures. The lips locate the parts;
+they do not mechanically lock or retain them. The glue must carry the joint
+loads and resist separation.
+
+Temporary CAD solid-intersection checks for one representative printed
+sector against all twelve plywood sectors found no interference at nine
+sampled axial insertion positions; a deliberate interference was detected as
+a positive control. These are nominal checks, not a physical fit or strength
+test. The cutouts leave only approximately 1.9 mm of wood at the inner edge.
+Test laser kerf, print tolerances, glue compatibility and thickness, cure and
+clamping, assembly access, and bond strength under load before use.
+
+The preliminary mesh uses module 1 mm, 20-degree pressure angle, 420 internal
+ring teeth and a 20-tooth external pinion, at the existing 200 mm center
+distance. The ring and pinion turn in the same direction, with a nominal 21:1
+reduction: one ring revolution per day requires 21 motor output-shaft
+revolutions per day, or approximately 0.01458 rpm. The imported motor's
+internal reduction and the required step rate must be measured for the actual
+motor. Motor torque, bearing friction, load from later stages, and timekeeping
+are not validated.
+
+The modeled flanks approximate involutes with straight segments; the pinion
+root is simplified and has no modeled fillet. The nominal tooth-thickness
+reductions total 0.08 mm at the pitch circles. Thirteen sampled coupled
+positions over one ring tooth pitch, including a printed-sector seam, showed no
+solid interference and approximately 0.037-0.038 mm minimum separation
+between the sampled gear solids. This is not a continuous-motion,
+load, or tolerance test. In particular, print accuracy, bearing adjustment,
+runout and backlash may cause binding, and the teeth need a physical mesh
+test before fabrication.
+
+With the base front at Z=0, the printed teeth span 29.2-32 mm and the plywood
+track spans 32-35 mm. The track lies within the bearing's 29-36 mm height;
+nominal clearances to the rear and front retainer planes are 1.2 mm and 2 mm
+respectively, but the integrated bearing-spacer stops limit its axial travel.
+The printed layer ends at radius 226 mm; the plywood starts above the modeled
+31 mm-high standoff and reinforcement screw heads with 1 mm nominal clearance.
+At the rear axial limit this reduces to 0.5 mm. Twenty-four sampled hour-gear
+rotations at that limit showed no interference with these heads. Actual
+hardware and adhesive thickness may change the stack.
+
+Each of the four existing 608 bearing positions has a round front and rear
+stop integrated into its printed inner-race spacer. No additional fasteners
+or glued parts are required. The 28 mm OD flanges extend 3 mm inside the
+250 mm-radius bearing track, independent of spacer orientation. Their
+11.3 mm inner radius leaves 0.3 mm nominal radial clearance to the 11 mm
+bearing-envelope radius. Thin bridges pass below or above the bearing with
+0.2 mm nominal axial clearance; the original inner-race contact remains.
+The lower spacer can be printed with its Z=28 mm face on the bed, and the
+upper spacer with its Z=37 mm face on the bed.
+
+The rear flange ends at Z=31.5 mm and the front flange starts at Z=35.5 mm,
+giving the plywood track nominal axial clearance of 0.5 mm on each side.
+The flange's farthest point is radius 275 mm, within the existing 276 mm
+outboard tab radius. Sampled CAD checks at four ring angles found 0.4 mm
+movement clear in either direction and all four stops engaged at 0.6 mm.
+At the assembled angle, the hour assembly cleared all modeled fixed bodies
+at nominal and +/-0.49 mm axial positions. The hour hand cleared all modeled
+fixed bodies at 72 sampled rotations at both nominal 0.5 mm limits.
+
+The hour hand is a separate printed part, with its tab centered between the
+seams of one tooth sector. Its initial position is near 23, approximately
+0.43 degrees clockwise from that numeral. The tab is directly beneath the
+riser, without a separate foot. The 3.4 x 4.7 mm tab inserts 2 mm into a
+3.7 x 5 mm blind slot, 2.2 mm deep: nominal clearance is 0.15 mm per side
+and 0.2 mm beneath the tab. The slot leaves 0.6 mm of material beneath it in
+the 2.8 mm printed gear sector. Glue the tab into the slot with an adhesive
+suitable for the printed material. No adhesive thickness is modeled; test the
+printed fit, remaining slot-floor strength, bond strength, alignment,
+assembly access, and clearance.
+
+The riser stays within radius 218.9 mm, inside the front ring's 220 mm inner
+radius. The hand extends out to radius 244.5 mm across the numbered face; its
+underside is at Z=43.6 mm and its top at 45.6 mm. This gives 0.8 mm nominal
+vertical clearance over the raised numerals, which reach Z=42.8 mm. The small
+riser-to-ring clearance and long overhang require fit and strength testing;
+the separate hand may still need support material depending on print
+orientation. Its nominal assembled bounding box is 9.71 x 30.41 x 15.6 mm.
+Forty-eight sampled positions around a full revolution showed no intersection
+with the modeled front retainer, bearing bolts or envelopes, motor, or pinion.
+This is not a continuous-motion or tolerance test; check actual runout,
+flatness, adhesive thickness, and clearance before use.
+
+The pinion has a 14 mm OD hub and a nominal 5.15 mm diameter, 3.15 mm
+across-flats bore for the reference 5 mm diameter, 3 mm across-flats motor
+shaft. A 2.5 mm radial pilot at Z=33.5 mm is intended to be tapped for an M3
+set screw against a shaft flat; the screw and threads are not modeled. Confirm
+the motor's real shaft dimensions, printed hole, tapped thread, screw length,
+engagement, and resistance to axial slip. The hub rises to Z=36.5 mm, above
+the reference shaft end at 35 mm.
+
+The nominal sector bounding boxes fit the 200 x 300 mm laser envelope and
+210 x 210 mm print bed. Allow for actual margins and orientation; no cut paths,
+kerf compensation, or fabrication-ready exports are ready. Test-print STLs
+for one tooth sector and the pinion are in [exports/stl](../exports/stl);
+the older tooth-sector test STL predates the alignment lips.
+
+### Provisional direct hour-to-minute gear train
+
+The widened minute gear and straight-through axle mounts are in the saved
+Fusion document.
+
+The existing 420-tooth hour gear directly meshes with a 20-tooth pinion on
+fixed axle A. Its 90-tooth wheel drives the 20-tooth wheel on axle B; B's
+96-tooth wheel drives the 21-tooth wheel on axle C. C's 20-tooth pinion drives
+the 360-tooth internal minute gear. The ideal speed ratio is
+`(420 / 20) x (90 / 20) x (96 / 21) x (20 / 360) = 24`; the two external
+meshes reverse direction twice, so the minute ring turns in the same direction
+as the hour gear. All teeth are module 1 mm with a 20-degree pressure angle.
+The three axles are fixed, not orbiting planets. A second identical train is
+rotated 180 degrees about the clock center and engages the same hour and
+minute rings. The even tooth counts preserve the nominal phase under that
+rotation. This parallel closed gear loop can be sensitive to phase, backlash,
+runout and load sharing; it is a first pass, not a proven clock drive.
+
+The 90- and 96-tooth wheels each have four viewing openings. Their axles have
+straight-through M3 bolts, printed 5 mm OD sleeves in 5.2 mm gear bores, and
+thrust washers. The 90-tooth wheel spans Z=20-22.8 mm,
+the 96-tooth wheel Z=25-27.8 mm, and the hour pinion Z=29.2-32 mm. The
+360-tooth minute gear's teeth span Z=32-34.8 mm, with a segmented 3 mm plywood
+backer above them. Its eight staggered sectors span radii 175-190 mm, giving
+the plywood a 15 mm radial width. Each of the eight printed gear sectors
+includes a wider, stepped bearing track: its outer radius is 192.5 mm below Z=37.8 mm and
+200 mm from Z=37.8-42.6 mm. The upper printed band is trimmed to an inner
+radius of 190.3 mm from Z=38-42.6 mm, giving 9.7 mm of visible radial width
+and exposing the plywood. The
+lower extension clears the motor pinion hub by only 0.5 mm nominally. A
+0.3 mm radial gap separates the backer from the printed outer wall at
+Z=34.8-37.8 mm; the wall is 2.2 mm thick there. Each C-axle thrust washer clears
+the backer's inner edge by only 0.5 mm nominally.
+
+The former separate minute rim and its connectors were removed. The eight
+printed sectors and eight plywood sectors have seams staggered by 22.5 degrees.
+Each printed sector has two shallow alignment lips at radius 187 mm, one on
+each side of its overlapping plywood seam. Each lip is 2 x 6 mm, with its
+long dimension tangential, and rises 1 mm from the Z=34.8 mm printed face into
+a centered 2.2 x 6.2 mm plywood through-cutout. The nominal clearance is
+0.1 mm per side. The lips locate the parts but do not mechanically lock them;
+approved glue is the primary attachment.
+
+The trimmed band allows each plywood sector to be lowered straight into
+position before installing the hand and retainers. Temporary solid-intersection
+checks found no interference at 17 sampled insertion positions for an ordinary
+sector and the hand-slot sector against all eight printed sectors; a deliberate
+radial offset produced interference as a positive control. The cutouts leave
+approximately 1.9 mm of wood at the outer edge. Gear rigidity, the 2.2 mm
+wall, bushing friction, shaft alignment and nut access remain to be resolved.
+
+Three provisional 623 bearings, nominally 3 x 10 x 4 mm, support the outside
+of the minute gear's integral track on M3 axles and posts. Three small
+3 mm plywood plates are secured to the existing bearing axles above the ring;
+integral printed shoulders on the posts extend beneath its outer step.
+There is no additional retaining ring. Each round plate is 14 mm in diameter
+with a 3.4 mm axle hole, spanning radii 198-212 mm at its nominal axle
+position. Its circular shape preserves the same overhang in any orientation,
+so no printed anti-rotation guide is required.
+
+The plates span Z=43-46 mm, leaving 0.4 mm nominal clearance above the
+minute track at Z=42.6 mm. Each rear shoulder spans Z=36.3-37.3 mm,
+leaving 0.5 mm below the step at Z=37.8 mm. Both overlap the nominal
+200 mm-radius track by approximately 2 mm. Their faces are axial stops,
+not surfaces intended to rub continuously. Two 0.5 mm thick, 5 mm OD
+washers on each bearing's upper inner race space the plate above the outer
+race. The stacks use modeled M3 x 60 socket-head screws with their heads
+on the front plates and standard 2.4 mm thick nuts behind the base. The
+heads reach Z=49 mm, 1 mm below the raised minute hand's nominal underside.
+
+Temporary solid-intersection checks at three minute-ring angular positions
+found 0.3 mm forward and 0.4 mm rearward movement clear of the stops.
+At 0.5 mm forward and 0.6 mm rearward, respectively, all three corresponding
+stops engaged. Both hands cleared the round plates, posts and bearing hardware
+at 72 sampled orientations each; the minute hand also cleared them at both
+nominal axial stop positions. After the hardware reversal, 72 sampled
+minute-hand rotations cleared the new socket heads at both nominal axial
+limits, and 24 sampled minute-gear rotations cleared the new hardware at
+both limits. These are sampled nominal CAD checks; assess the full
+assembly, stop contact, orientation, and allowable axial movement. The
+post outside has only 0.5 mm nominal radial clearance to the hour-gear tooth
+tips. The retainers do not join the minute gear sectors; their alignment lips
+and glue serve that purpose.
+
+The six train posts and three bearing posts use nine M3 bolts passing through
+their axle centers and the base; the offset mounting flanges and their
+18 holes were removed. Three axle holes also pass through existing rear splice
+plates. Five axle centers lie on base-sector seams, so verify how their
+washers clamp the adjoining plywood sectors.
+
+The two C-axle bolts pass through the clock-side cleat and a lower spacer.
+Each existing 6.6 mm diameter, 4 mm deep rear recess continues into a 2 mm
+deep, 5.6 mm across-flats captive-nut pocket. The wall rail has a 7 mm wide
+open slot for the upper C axle and nut. The M3 x 55 screw tips have 2.35 mm
+nominal clearance to the wall plane. The upper C-axle hardware cleared the wall
+rail at 0.5 mm increments over 20 mm of simulated hanging movement; this is
+not a full cleat-assembly motion check. Verify cleat strength, the full hanging
+and removal motion, wall flatness, nut access and actual hardware. Mounts are
+bolted, not glued.
+
+A separate two-ended minute hand has a tab glued into a slot in the printed
+360-tooth gear, passing through its plywood backer. The user approved glue for
+this hand. Its tips reach radii 110 and 244.5 mm; the inner tip stops short of
+the center and the outer tip reaches the hour markings. The hand's top bar
+spans Z=50-52 mm; its pointer was raised 1 mm while its mounting tab remained
+in place to clear the standard bearing screw heads. The gear's 2.7 x 5 mm
+blind slot leaves a 0.6 mm floor; the
+2.4 x 4.7 mm tab has nominal clearance. Local pads reinforce the slot. Test
+fit, bond strength, slot floor, alignment and clearance.
+
+In front projection, the nominal radial gap from the hour-gear tooth tips
+to the minute gear's outer track is 9 mm. The seconds assembly now also
+occupies part of the former central opening, as described below.
+
+The lowest new rotating gear starts 20 mm above the base. Axle feet and
+existing hardware occupy part of that space; LED placement and wiring routes
+have not been modeled or verified. The tooth flanks are segmented involute
+approximations, and printed fit, backlash, tooth roots, segment seams, and
+runout are untested. Sixteen coupled positions for each C-to-minute mesh,
+24 rotations of each compound gear against fixed bodies, and 48 positions of
+the widened minute gear and hand against fixed bodies and the hour components
+showed no solid interference. Forty-eight sampled rotations of the widened
+plywood backer against other components also showed no solid interference.
+The coupled C mesh test uses the correct
+relative speeds; the other meshes retain their earlier 16-position checks.
+The upper C bolt also cleared the wall rail in 41 sampled translations over
+20 mm, but this is not a full cleat-assembly motion check. These are not
+continuous-motion, tolerance, or load tests.
+The speed increase amplifies required input torque and sensitivity to friction
+and backlash. Measure motor torque and validate the complete drive, including
+the seconds stage. The widened minute gear sectors have nominal
+bounding boxes up to approximately 141.5 x 72.9 mm on the 210 x 210 mm bed.
+No manufacturing exports have been made for these parts.
+
+### Provisional minute-to-seconds gear train
+
+Two opposite fixed-axle trains drive a 300-tooth, module 1 internal seconds
+gear from the 360-tooth minute gear. Each train uses a 20T input pinion and
+64T wheel, three 20T/50T compounds, and a 20T/20T output compound. The ideal
+same-direction ratio is `(360 / 20) x (64 / 20) x (50 / 20)^3 x (20 / 300)
+= 60`. The two paths require correct phasing and load sharing.
+
+The seconds ring has a 320 mm OD. Its six printed 50-tooth sectors span
+Z=35.6-38.4 mm; six 3 mm plywood track sectors span radii 145-160 mm and
+Z=38.4-41.4 mm, with seams staggered relative to the printed sectors. Twelve
+2 x 6 x 1 mm printed lips fit 2.2 x 6.2 mm plywood cutouts. Glue for the
+printed-to-plywood joint is approved and is the primary attachment; the lips
+are for alignment. The nominal plywood opening is 290 mm in diameter, but
+the gears and hand occupy part of it.
+
+Three 623 bearing envelopes have centers at radius 165 mm and angles 15, 175,
+and 270 degrees. They span Z=37.4-41.4 mm. The printed bearing posts have
+integral rear stops ending at Z=35.1 mm; round 14 mm OD, 3 mm plywood plates
+start at Z=41.9 mm. The stops overlap the 160 mm-radius ring by about 2 mm
+and leave 0.5 mm nominal axial clearance on each side. Each axle uses an
+M3 x 55 socket-head screw, a front inner-race washer, and a rear washer and
+nut. The modeled screw tip projects 0.85 mm beyond the nut.
+
+The five axle centers of the primary train are listed below; the other train
+is rotated 180 degrees about the clock center. Each has a 14 mm OD printed
+through-bolt post, a 5 mm OD sleeve with a 3.4 mm bore in a 5.2 mm gear
+bore, and a front thrust washer. The post ends 0.2 mm below its lower gear.
+Install the ten front-headed screws and rear nuts before the seconds ring:
+the ring blocks straight-on access to both C and D screw heads.
+
+| Axle | Center X, Y (mm) | Gear layers, Z (mm) | Post top (mm) | Candidate M3 screw |
+| --- | --- | --- | ---: | --- |
+| A | -120.208, 120.208 | 64T: 25-27.8; 20T: 32-34.8 | 24.8 | 50 mm |
+| B | -93.211, 88.034 | 50T: 20-22.8; 20T: 25-27.8 | 19.8 | 40 mm |
+| C | -127.679, 81.957 | 50T: 15-17.8; 20T: 20-22.8 | 14.8 | 35 mm |
+| D | -136.738, 48.149 | 50T: 10-12.8; 20T: 15-17.8 | 9.8 | 30 mm |
+| E | -139.372, 13.248 | 20T: 10-12.8; 20T: 35-37.8 | 9.8 | 50 mm |
+
+The axle screws use standard 5.5 mm OD, 3 mm high socket-head references;
+each rear stack has a 1 mm washer and a 2.4 mm nut. Screw sizes are modeled
+candidates. The seconds output pinion overlaps the raised ring teeth by
+1.7 mm at the ring's forward axial limit. Raising the ring provides 0.1 mm
+nominal clearance between its rearward limit and a minute C gear at its
+forward limit.
+
+The separate seconds hand has a 3 x 5 mm tab glued into a 3.2 x 5.2 mm
+plywood slot at radii 153-156 mm. Its lower arm spans radii 90-156 mm at
+Z=43.6-45.6 mm, with an inner riser to the two-ended pointer at Z=54.6-56.6
+mm. The tips reach radii 75 and 198 mm. The tab glue is approved. The raised
+bar and riser will require appropriate print support and removal access.
+The inner tip sweeps a 150 mm diameter circle; a nominal 150 mm diameter
+central cylinder above the base had no intersections in the assembled CAD
+position. This is a starting envelope for center planning, not a finished
+center design.
+
+At 12 sampled ring angles, both axial offsets of 0.49 mm cleared the modeled
+stationary bodies, including minute C gears shifted forward by 0.19 mm; all
+three corresponding stops engaged at 0.51 mm. The seconds hand cleared
+modeled bodies at 72 sampled rotations at nominal and both 0.49 mm axial
+offsets, including the raised minute hand. Thirteen coupled phases across
+16 minute revolutions at all three seconds-ring axial offsets produced no
+solid intersections at the input, compound, or output meshes. Ten train
+gears also cleared modeled stationary bodies at 24 rotations each. These
+are sampled nominal CAD checks, not continuous-motion, tolerance, or load
+validation. Front 2.9 mm diameter tool probes found the C and D screws
+obstructed by the seconds ring; rear 8 mm diameter axial probes were clear
+at the modeled train nuts. Bearings and fasteners are simplified references;
+the motor load, backlash, parallel-train phasing, assembly order and actual
+hardware remain to be assessed. No seconds manufacturing exports exist yet.
+
+### Provisional M3 hardware audit
+
+The modeled hole axes align at the following joints. The sizes below are
+first-pass candidates, not a purchasing or fabrication specification. Bolt
+length is measured from under the head, except countersunk screws, whose
+length includes the head. Unless noted otherwise, the length checks assume a
+5.5 mm diameter, 3 mm high head, 7 mm OD by 0.5 mm thick washers, a
+2.4 mm thick nut, and a fully threaded M3 bolt. The modeled splice, lower
+spacer, standoff and reinforcement screws bear directly on the front face
+and use a rear washer. Verify the actual hardware
+dimensions, plywood thickness, and print before selecting lengths.
+
+| Joint | Count | Nominal clamped material | Candidate bolt | Notes |
+| --- | ---: | --- | --- | --- |
+| Base splice plates | 64 | 6.35 mm base + 3 mm plate | M3 x 14 | Head at front; rear nut, 1.75 mm thread projection and 7.35 mm wall clearance |
+| Clock cleat | 4 | 6.35 mm base + 12.3 mm cleat to nut seat | M3 x 21 | Head bears directly on base front; 2.35 mm nominal thread engagement; screw tip is 0.35 mm inside the wall-facing cleat face |
+| Lower spacers | 8 | 6.35 mm base + 10 mm printed material at recess | M3 x 20 | Front head; rear washer and nut in recess; 0.75 mm thread projection and 1.35 mm wall clearance |
+| Rear-ring standoffs | 16 | 6.35 mm base + 25 mm standoff + 3 mm ring | M3 x 40 | Front head; rear nut, 2.75 mm thread projection and 9.35 mm wall clearance |
+| Bearing-tab reinforcement | 8 | 3 mm ring + 3 mm plate | M3 x 10 | Front head; rear nut and 1.1 mm thread projection |
+| Motor ears to ring tabs | 2 | 3 mm ring + 1 mm motor ear | M3 x 8 countersunk | Modeled 5.8 mm head recessed 0.1 mm, rear 0.5 mm washer and nut; 1.2 mm nominal thread beyond nut |
+| Bearing axles | 4 | 14 mm sleeve and supported stack + two 1 mm washers + 3 mm plywood + 2 mm printed face | M3 x 25 | Simplified model; 2.4 mm nut, 1.6 mm nominal thread beyond nut; verify actual stack and adhesion |
+| Minute train axle A | 2 | Splice, base, post and gear sleeve | M3 x 50 | Front head, rear washer and nut; 4.55 mm thread projection and 4.55 mm wall clearance |
+| Minute train axle B | 2 | Base, post and gear sleeve | M3 x 40 | Front head, rear washer and nut; 1.75 mm thread projection |
+| Minute train axle C | 2 | Recessed cleat or spacer, base, post and gear sleeve | M3 x 55 | Front head and rear captive nut; 1.25 mm thread projection and 2.35 mm wall clearance |
+| Minute bearing axle 1 | 1 | Splice, base, post, 623 bearing and plywood retainer | M3 x 60 | Front head, rear washer and nut; 1.75 mm thread projection |
+| Minute bearing axles 2 and 3 | 2 | Base, post, 623 bearing and plywood retainer | M3 x 60 | Front head, rear washer and nut; 4.75 mm thread projection |
+| Seconds train axle A | 2 | Base, post and gear sleeve | M3 x 50 | Front head, 1 mm rear washer and nut; 4.25 mm thread projection |
+| Seconds train axle B | 2 | Base, post and gear sleeve | M3 x 40 | Front head, 1 mm rear washer and nut; 1.25 mm thread projection |
+| Seconds train axle C | 2 | Base, post and gear sleeve | M3 x 35 | Front head, 1 mm rear washer and nut; 1.25 mm thread projection |
+| Seconds train axle D | 2 | Base, post and gear sleeve | M3 x 30 | Front head, 1 mm rear washer and nut; 1.25 mm thread projection |
+| Seconds train axle E | 2 | Base, post and gear sleeve | M3 x 50 | Front head, 1 mm rear washer and nut; 1.25 mm thread projection |
+| Seconds bearing axles | 3 | Base, post, 623 bearing and plywood retainer | M3 x 55 | Front head, 0.5 mm rear washer and nut; 0.85 mm thread projection |
+
+The 64 splice, 12 clock-side wall mount, 16 standoff, 8 reinforcement and
+2 motor-ear locations have 3.4 mm nominal M3 clearance holes. The reference
+motor ears are slotted, approximately 4 mm wide; use washers and verify the
+actual motor's slots. The 8.2 mm bearing-tab holes are for the printed sleeves,
+whose 3.4 mm bores clear the M3 axle bolts; they are not M8 bolt holes.
+The nine new axle-center holes are nominally 3.4 mm; three continue through
+splice plates and two through the cleat or spacer. The minute-axle lengths
+are modeled candidates; confirm that the required standard screws are
+available. Check thread engagement and use appropriate smooth bearing surfaces rather than
+assuming threads are suitable as bearing journals. The closest new and
+existing splice-fastener axes are approximately 13.89 mm apart. Other
+tool access and real hardware remain to be checked. At the modeled position,
+the minute ring obstructs straight-on tool access to the A-axle heads; install
+those screws before the minute ring.
+
+The new splice, lower spacer, standoff and reinforcement hardware uses
+standard-head reference geometry, including socket recesses. Candidate
+envelopes showed no volume interference with the existing modeled solids;
+the new fasteners have at least 20 mm between their axes. The standoff and
+reinforcement heads were also checked against the hour gear at 24 sampled
+rotations at the rear axial limit. These checks do not model threads, tool
+access or wiring. Cleat heads reach 3 mm above the base; lower spacer heads
+also reach 3 mm. Actual wall flatness, screw-head dimensions, and pads must
+preserve the smallest wall clearance. Confirm locking, thread engagement,
+print strength, and assembly access; the lower spacers' 0.75 mm thread
+projection is especially sensitive to material and washer thickness.
+Recalculate lengths for actual parts rather than assuming these candidates fit.
+The existing cleat reference still includes a cut-length candidate, the
+motor mount uses countersunk heads, and the pinion calls for a
+set screw. These have not yet been reconciled with the standard socket-head
+hardware requirement and must not be treated as selected hardware.
+
+### Provisional rear joinery
+
+The `Rear splice plates - 16 x 40 mm - 3 mm plywood` component has two 40 x 40 x 3 mm
+plates across each of the eight seams, centered 90 mm and 200 mm from the
+clock axis. Each has four 3.4 mm through-holes on a 24 x 24 mm square pattern;
+the eight plywood sectors have 64 matching through-holes. Three plates also
+have a new hole for a through-axle bolt. These are nominal clearance holes for
+M3 bolts, not threaded holes. The splice bolts, rear nuts, washers, and
+their protrusions are represented. Select hardware and bolt lengths after
+measuring the actual plywood and plate thickness; account for front-side clock hardware
+and rear wall clearance.
+
+The splice and hole layout is fixed for the present 500 mm base and does not
+automatically resize or reposition if the diameter parameter changes. It is
+for visualization and fit testing, not yet a validated structural or
+fabrication design. Test one joint in scrap plywood, including laser-cut hole
+accuracy, grain orientation, edge distances, strength, and tolerance, before
+producing the set.
+The eight sector tips meet at the center without a dedicated hub; assess
+support there and interference with later clock components.
+
+For a 0.1 mm full kerf, an ideal centered laser path is offset 0.05 mm into
+the waste: outward for the external perimeter and inward for holes. For
+example, a nominal 3.4 mm finished circular hole starts with a 3.3 mm
+diameter laser centerline. Apply compensation once in the laser workflow,
+not both in an export and the cutting software; test real cuts because kerf
+and fit vary with material and settings. The modeled diameters are not
+kerf-compensated, and no DXF or print export is fabrication-ready.
+
+### Provisional wall mounting
+
+The first-pass 3D-printed French cleat consists of separate
+`French cleat - wall` and `French cleat - clock` components. The wall rail is
+fixed to the wall first; the clock rail hangs over its 45-degree bevel. Both
+are 200 mm long. The wall rail's bevel rises toward the clock, so the clock
+rail hooks over it toward the wall. The modeled assembly leaves 0.3 mm vertical
+clearance between the bevels for visualization; it must move down to seat.
+Check fit and clearance with test prints before making either part.
+
+The wall rail has two 5 mm nominal screw holes, 150 mm apart, with 10 mm
+diameter, 5 mm deep recesses. The clock rail uses four existing 3.4 mm M3
+clearance holes in the plywood. Each nut is captured at the cleat's outer,
+wall-facing face in a 5.6 mm across-flats hex seat, 2.3 mm deep. A 5.4 mm
+across-flats, 0.4 mm deep entry throat creates a light press fit to retain the
+5.5 mm nut; the seat opens on the wall-facing side, not at the base-facing
+interface. The press fit and actual printed tolerance need testing. Four M3
+x 21 bolt references bear directly on the base front without washers; their
+2.35 mm nominal thread engagement leaves the tips 0.35 mm inside the cleat's
+wall-facing face. Verify actual thread reach and wall clearance before use.
+Two 40 x 50 x 15 mm lower spacers use eight M3 holes and matching rear
+recesses; the modeled screws face forward and the nuts sit in the rear
+recesses. The layout is fixed for the
+present base dimensions. Test nut insertion, fit, and retention with the actual
+print and hardware.
+
+The modeled splice and lower-spacer fasteners keep their rear nuts, washers,
+and protruding threads within the nominal 15 mm gap. Check that **all** other
+rear hardware also remains within the gap, including the recessed mount
+fasteners.
+Check the actual wall plane, plate flatness, and any protective pads before
+installation. Future motor, wiring, and other rear components must also fit.
+
+The intended wall is drywall; use appropriate rated anchors or a suitable
+structural support, not screws relying on bare drywall. The clock's finished
+weight, wall screw and anchor type, mounting strength, print orientation, and
+load path through the segmented plate are not established. Do not rely on this
+preliminary printed mounting for hanging until the complete assembly,
+fasteners, wall anchors, print strength, and installation have been assessed
+and tested for the actual load. No wall hardware or protective pads are modeled.
 
