@@ -8,6 +8,9 @@ __pycache__/
 *.py[cod]
 .venv/
 
+# Generated animations
+*.[gG][iI][fF]
+
 # Machine-local editor and operating system files
 .vs/
 .DS_Store
