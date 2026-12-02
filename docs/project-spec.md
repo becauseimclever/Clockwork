@@ -554,7 +554,7 @@ dimensions, plywood thickness, and print before selecting lengths.
 | Joint | Count | Nominal clamped material | Candidate bolt | Notes |
 | --- | ---: | --- | --- | --- |
 | Base splice plates | 64 | 6.35 mm base + 3 mm plate | M3 x 14 | Head at front; rear nut, 1.75 mm thread projection and 7.35 mm wall clearance |
-| Clock cleat | 4 | 6.35 mm base + 12.3 mm cleat to nut seat | M3 x 21 | Head bears directly on base front; 2.35 mm nominal thread engagement; screw tip is 0.35 mm inside the wall-facing cleat face |
+| Clock cleat | 4 | 6.35 mm base + 12.3 mm cleat to nut seat | M3 x 25 | Stock length; head bears directly on base front; 2.35 mm nominal thread engagement; the tip protrudes about 3.65 mm past the nut seat, which is acceptable given the rear clearance (verify against the wall rail) |
 | Lower spacers | 8 | 6.35 mm base + 10 mm printed material at recess | M3 x 20 | Front head; rear washer and nut in recess; 0.75 mm thread projection and 1.35 mm wall clearance |
 | Rear-ring standoffs | 16 | 6.35 mm base + 25 mm standoff + 3 mm ring | M3 x 40 | Front head; rear nut, 2.75 mm thread projection and 9.35 mm wall clearance |
 | Bearing-tab reinforcement | 8 | 3 mm ring + 3 mm plate | M3 x 10 | Front head; rear nut and 1.1 mm thread projection |
@@ -599,8 +599,8 @@ preserve the smallest wall clearance. Confirm locking, thread engagement,
 print strength, and assembly access; the lower spacers' 0.75 mm thread
 projection is especially sensitive to material and washer thickness.
 Recalculate lengths for actual parts rather than assuming these candidates fit.
-The existing cleat reference still includes a cut-length candidate, the
-motor mount uses countersunk heads, and the pinion calls for a
+The cleat screws now use stock M3 x 25 (no cut-length screws; longer screws may
+protrude behind the clock). The motor mount uses countersunk heads, and the pinion calls for a
 set screw. These have not yet been reconciled with the standard socket-head
 hardware requirement and must not be treated as selected hardware.
 

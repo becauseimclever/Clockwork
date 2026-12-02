@@ -11,14 +11,18 @@ installed without extra motors. Quantities are per clock and exclude spares,
 seconds milestone; the [experiment notes](millisecond-experiment.md) supersede
 it where the designs differ.
 
+The v21 motor-wire retainer update adds 19 two-piece retainers for all four
+motor positions: 38 M3 x 16 socket screws, 38 nuts and 38 rear washers.
+These additions are included below; the other joints have not been re-audited.
+
 The counts below combine the documented joints with the v13 Fusion references.
 Some screws are drawn as separate head and shaft bodies, and some references
 are hidden; neither body count nor visibility alone is a parts count. Screw
 lengths are nominal under-head lengths, in millimeters, for fully threaded
 M3 socket-head screws unless otherwise specified. Check actual stack thickness,
 head and nut fit, tool access, thread engagement, and rear wall clearance
-before ordering. In particular, M3 x 21 is a modeled cut-length candidate,
-not an assumed off-the-shelf size.
+before ordering. Use only stock screw lengths; do not use cut-length screws.
+Longer screws may protrude behind the clock where there is clearance.
 
 ## Screws and nuts by joint
 
@@ -29,7 +33,7 @@ motor-bracket anchor heads face rearward with nuts forward.
 | Joint | Screws | M3 nuts | Notes |
 | --- | --- | ---: | --- |
 | Base splice plates | 64 x M3 x 14 | 64 | 11 printed X plates and 10 printed bars reuse the original 64 fastener locations. |
-| Clock-side cleat | 3 x M3 x 21; 1 x M3 x 25 | 4 | The 25 mm screw replaces one 21 mm screw and also secures the seconds Hall foot. Reuse its cleat nut; do not add another. |
+| Clock-side cleat | 4 x M3 x 25 | 4 | Stock length replaces the former 21 mm candidate; one screw also secures the seconds Hall foot and reuses its cleat nut (no extra nut). |
 | Lower wall spacers | 8 x M3 x 20 | 8 | Rear washers and nuts in recesses. |
 | Rear-retainer standoffs | 16 x M3 x 40 | 16 | Connect rear ring to base. |
 | Outer bearing-tab reinforcement | 8 x M3 x 10 | 8 | Two per tab. |
@@ -43,10 +47,12 @@ motor-bracket anchor heads face rearward with nuts forward.
 | Millisecond input bracket anchors | 2 x M3 x 20 | 2 | Separate from the two A axle screws. |
 | Millisecond bearings | 3 x M3 x 50 | 3 | One per 623 bearing. |
 | Driven idler axles | 6 x M3 x 25 | 6 | Three per side. |
-| Pico pedestal to base | 4 x M3 x 15 | 4 | Install pedestal before deck. |
+| Pico pedestal to base | 4 x M3 x 15 | 4 | Exterior mounting tabs, heads forward, rear washers and nuts. |
+| Pico pedestal wire clamps | 4 x M3 x 12 | 4 | Two per clamp; heads face outward, nuts fit in the clamp pockets. |
 | Scale, wire bars and deck keepers | 4 x M3 x 30 | 4 | These replace the old M3 x 16 keepers; do not add the old screws. |
 | Hall mounts, independent fasteners | 8 x M3 x 35; 4 x M3 x 40; 3 x M3 x 45 | 15 | Four hour and four millisecond at 35; four minute at 40; three seconds at 45. The fourth seconds mount is in the cleat row. |
-| **Socket-head candidate subtotal** | **176 screws** | **176** | Includes all three empty additional motor brackets. |
+| Motor-wire retainers | 38 x M3 x 16 | 38 | Two per removable top bracket, through saddle and 6.35 mm base; standard socket heads forward, washers and nuts rearward. Includes routes for all four motor positions. |
+| **Socket-head candidate subtotal** | **218 screws** | **218** | Includes all three empty additional motor brackets and all four wire routes. |
 | Original motor ears | **2 x M3 x 8 countersunk references** | 2 | Existing model conflicts with the standard socket-head requirement. Resolve the mount and recheck length; do not treat these countersunk screws as approved. |
 
 ### Consolidated socket-head candidates
@@ -55,11 +61,12 @@ motor-bracket anchor heads face rearward with nuts forward.
 | ---: | ---: | --- |
 | 8 | 6 | Additional motor-bracket anchors |
 | 10 | 8 | Bearing-tab reinforcement |
+| 12 | 4 | Pico wire clamps |
 | 14 | 64 | Base splices |
 | 15 | 4 | Pico pedestal |
+| 16 | 38 | Motor-wire retainers |
 | 20 | 10 | 8 lower spacers + 2 millisecond input-bracket anchors |
-| 21 | 3 | Cleat; nonstandard candidate length |
-| 25 | 11 | 4 outer bearings + 6 idlers + 1 shared cleat/Hall foot |
+| 25 | 14 | 4 cleat, including the shared Hall foot + 4 outer bearings + 6 idlers |
 | 30 | 6 | 2 seconds train D + 4 scale/deck keepers |
 | 35 | 16 | 2 seconds train C + 6 millisecond train + 8 Hall |
 | 40 | 26 | 16 standoffs + 2 minute train + 2 seconds train + 2 millisecond train + 4 Hall |
@@ -67,10 +74,10 @@ motor-bracket anchor heads face rearward with nuts forward.
 | 50 | 9 | 2 minute train + 4 seconds train + 3 millisecond bearings |
 | 55 | 5 | 2 minute train + 3 seconds bearings |
 | 60 | 3 | Minute bearings |
-| **Total** | **176** | Excludes the unresolved original motor-ear screws and M2 Pico screws. |
+| **Total** | **218** | Excludes the unresolved original motor-ear screws and M2 Pico screws. |
 
-Allow **176 M3 hex nuts** for those screws, plus **2 M3 nuts** for the
-original motor ears once that mount is resolved: **178 modeled joint locations**
+Allow **218 M3 hex nuts** for those screws, plus **2 M3 nuts** for the
+original motor ears once that mount is resolved: **220 modeled joint locations**
 in total. The references generally use a 5.5 mm across-flats, 2.4 mm thick
 M3 nut; check the captive pockets and recesses against actual nuts. The pinion
 set screw, if retained, is separate and does not have a modeled nut.
@@ -84,27 +91,32 @@ ordinary thicker or wider M3 washers. Counts are individual pieces.
 
 | Modeled washer | Quantity | Placement |
 | --- | ---: | --- |
-| 7 x 0.5 | 121 | 64 splice, 8 lower spacer, 16 standoff, 8 reinforcement, 7 minute axle/bearing rear, 3 seconds-bearing rear, 15 independent Hall rear. |
+| 7 x 0.5 | 159 | 64 splice, 8 lower spacer, 16 standoff, 8 reinforcement, 7 minute axle/bearing rear, 3 seconds-bearing rear, 15 independent Hall rear, 38 motor-wire retainer rear. |
 | 7 x 0.5, motor ears | 2 | Original motor-ear rear washers; retain only if the redesigned socket-head mount needs them. |
 | 7 x 1 | 20 | 4 outer-bearing rear, 10 seconds-train rear, 6 additional motor-bracket anchor heads. |
 | 6 x 1 | 27 | 3 millisecond-bearing rear, 10 millisecond train/bracket rear, 6 idler rear, 4 Pico pedestal rear, 4 scale/deck keeper rear. |
 | 5 x 0.5, inner race | 12 | 6 minute-bearing front (two per bearing), 3 seconds-bearing front, 3 millisecond-bearing front. |
-| 5 x 1, idler thrust | 6 | One on top of each idler; represented with a steel appearance. Confirm purchased versus printed before ordering. |
+| M3 nylon, 3.4 bore x 7 OD x 0.95 | 32 | Purchased from your nylon washer assortment: 6 minute-train, 10 seconds-train, 10 millisecond-train and 6 idler top thrust washers. |
 
 The four cleat screws and the two minute-train C screws use captive nuts
 without separate rear washers in these references. The 608 front and rear
 inner-race spacers are modeled as printed pieces with integral axial stops,
 not eight additional purchased washers. The original motor-ear washer row is
-separate from the 121-piece subtotal.
+separate from the 159-piece subtotal.
 
-Train axle sleeves and the minute and seconds train thrust washers are
-modeled as printed parts, not included in the washer totals. The 10
-millisecond-train upper thrust washers are also shown as black parts, 5 mm OD
-x 1 mm thick; confirm their intended material. Six idler sleeves, nominally
-5 mm OD x 3.2 mm long, are shown with a metal appearance but are not clearly
-specified as purchased or printed; confirm their material, bore and bearing
-surface before sourcing. The 6 idler thrust washers above are listed
-separately for the same reason. Do not rely on screw threads as bearing
+Each motor-wire retainer screw has a nominal 13.85 mm under-head stack:
+4.6 mm printed saddle/bracket, 6.35 mm base, 0.5 mm washer and 2.4 mm nut.
+A stock M3 x 16 leaves about 2.15 mm beyond the nut; no cut-length screw or
+special head is required. Test the printed passages and actual hardware before
+making all 19 assemblies; tool access under the assembled gears is unverified.
+
+Train axle sleeves (including the six 5 mm OD x 3.2 mm idler sleeves) are
+modeled as printed parts. All thrust washers on the minute, seconds, millisecond
+and idler axles are standard M3 nylon washers (7 mm OD x 0.95 mm thick, modeled
+with a 3.4 mm bore), not printed parts, and are counted in the 32-piece row above.
+The modeled thrust washers were previously 9 mm OD (minute and seconds) and 5 mm
+OD (millisecond and idler); confirm the 7 mm OD clears neighboring parts on the
+first build. Do not rely on screw threads as bearing
 journals without verifying the sleeve and running fit.
 
 ## Bearings
@@ -130,6 +142,7 @@ clamping, axial clearance and running fit.
 | A3144 Hall-effect switches | 16 | Four per ring; verify actual package, pinout, switching distance and polarity. |
 | M3 pinion set screw | TBD | Historical concept only; size, length, retention and compatibility with the actual pinion/shaft remain unresolved. Do not assume it is a standard socket-head mounting screw. |
 | Insulated 22 AWG wire | Length TBD | Measured insulation OD 1.25 mm; 40 straight segments are layout references, not 40 complete wire lengths. Routing and storage are unfinished. |
+| Motor leads | Length TBD | Five 1 mm insulated-OD leads per motor position; the separate motor-wire retainers have 1.4 mm passages. Driver locations and final electrical routing remain undecided. |
 | Sensor interface, pull-ups, connectors and insulation | TBD | Design the supply and open-collector interfaces; Pico inputs must not be pulled up to 5 V. Determine resistor values/counts and any other interface parts from the final circuit. |
 | 5 V supply and power wiring/connectors | TBD | Select for the actual motor, controller, any lighting and startup/load requirements; not sized or located. |
 | Wall rail screws and suitable anchors | 2 screw locations; anchors/type TBD | The modeled rail has two 5 mm nominal holes. Select screws and anchors or structural support for the actual wall and assessed clock load; do not rely on bare drywall. |
@@ -154,11 +167,11 @@ anchors are already in the base assembly above.
 ## Before purchasing or assembly
 
 - Replace the conflicting countersunk motor-ear design with a verified standard
-  socket-head solution; verify the three M3 x 21 candidates and the shared
-  M3 x 25 cleat/Hall screw against real material and wall clearance.
-- Confirm every washer's dimensions and whether the idler and millisecond
-  thrust pieces are printed or purchased. A change in washer thickness changes
-  the required screw lengths and bearing clearances.
+  socket-head solution; verify the four M3 x 25 cleat screws (one shared with the
+  Hall foot) against real material and wall clearance.
+- Measure your nylon washers: the model assumes 3.4 bore x 7 OD x 0.95 mm for all
+  thrust positions. Different thickness changes screw stack lengths and bearing
+  clearances.
 - The hour sensor's nominal magnet-to-package gap is about 5.5 mm; the minute
   and seconds gaps are 2.1 mm and the millisecond gap is 1.8 mm. Actual
   detection, polarity and mounting must be tested. The sensor leads and full
