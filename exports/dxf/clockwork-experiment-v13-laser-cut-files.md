@@ -26,12 +26,31 @@
   02, 03, 06 and 07. Older base and cavity-cover cuts do not match.
 - Fit: every part fits the TwoTrees TS3 200 x 300 mm envelope, with the 250 x 177 mm
   base plate sectors the largest. Orient them landscape and nest in your laser software.
-- Layers: `CUT` (through-cut outlines) and, in the two scale half files only,
+- Layers in the original files below: `CUT` (through-cut outlines) and, in the two scale half files only,
   `ENGRAVE` (60 tick marks and the 00-55 numerals, 0.25 mm deep in the model).
   Each `ENGRAVE` shape is a closed outline of the area to fill; use a fill/raster
   engrave on that layer, with island shapes such as the inside of 0, 6, 8 and 9
   handled by even-odd fill. Everything else is through-cut. Countersinks and other
   non-through features are not in these files.
+- The front-retainer backers also have separate rear-view identifier files:
+  [P01](front-retainer-3-mm-plywood-backer-p01-rear-id-x4.dxf) and
+  [P02](front-retainer-3-mm-plywood-backer-p02-rear-id-x4.dxf), four each.
+  These are mirrored relative to the front-view files below. Fill/raster
+  `ENGRAVE` with even-odd island handling on the rear face before through
+  cutting `CUT`; test the small lettering and laser settings on scrap.
+  The original files below remain cut-only.
+ - The base sectors also have rear-view identifier files:
+  [P03](base-plate-6.35-mm-plywood-sector-01-p03-rear-id.dxf),
+  [P04](base-plate-6.35-mm-plywood-sector-02-p04-rear-id.dxf),
+  [P05](base-plate-6.35-mm-plywood-sector-03-p05-rear-id.dxf),
+  [P06](base-plate-6.35-mm-plywood-sector-04-p06-rear-id.dxf),
+  [P07](base-plate-6.35-mm-plywood-sector-05-p07-rear-id.dxf),
+  [P08](base-plate-6.35-mm-plywood-sector-06-p08-rear-id.dxf),
+  [P09](base-plate-6.35-mm-plywood-sector-07-p09-rear-id.dxf), and
+  [P10](base-plate-6.35-mm-plywood-sector-08-p10-rear-id.dxf), one each.
+  They are mirrored and some are rotated relative to the original front-view
+  files. Engrave the rear `ENGRAVE` layer before cutting `CUT`, using the
+  same even-odd fill and scrap test as for the backers.
 - Provisional design: fit, strength and clearances are unverified. See the
   [project specification](../../docs/project-spec.md).
 

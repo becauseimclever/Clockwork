@@ -10,7 +10,17 @@
   south, west and east, and four north. Print saddles flat, grooves upward;
   flip brackets so their flat exterior is on the bed and grooves face upward.
   Test one pair with the actual 1 mm motor leads before printing the full set.
-- 107 STL files cover 290 printed parts. Identical parts are exported once; the `-xN` suffix
+- The outer-bearing axle sleeve STL is replaced from saved Fusion v23.
+  Print four rear-flanged sleeves: 14 mm OD x 2 mm flange, 7.9 mm OD x
+  13.8 mm tube, 3.4 mm through bore, 15.8 mm overall length. Orient the rear
+  flange flat on the bed, tube upward. These replace the old unflanged sleeves
+  and require stock M3 x 30 axle screws. The plywood DXFs are unchanged.
+- Saved Fusion v24 adds 49 identical glue-on three-wire LED clips. Print one
+  first and test with the actual 0.8 mm OD 30 AWG insulated wire before making
+  the rest. The clip STL is normalized with the flat glue face on the bed,
+  channels upward; it is the exception to the assembly-coordinate exports.
+  The 24 floating LED carrier envelopes are references, not printed holders.
+- 108 STL files cover 339 printed parts. Identical parts are exported once; the `-xN` suffix
   is the quantity to print. Where a count says `x1`, that part is unique or its siblings differ
   slightly (e.g. hole pattern).
 - Binary STL, millimeters, import at 100% scale. Fusion mesh refinement: High.
@@ -32,10 +42,11 @@
 
 | File | Qty | Bounding box (mm) | Component |
 | --- | ---: | --- | --- |
+| [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) | 49 | 6 x 8 x 1.7 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders |
 | [motor-wire-retainer-five-groove-saddle-x19.stl](motor-wire-retainer-five-groove-saddle-x19.stl) | 19 | 24 x 8 x 2.6 | Motor wire retainers - five 1.4 mm channels |
 | [motor-wire-retainer-removable-top-bracket-x19.stl](motor-wire-retainer-removable-top-bracket-x19.stl) | 19 | 24 x 8 x 2 | Motor wire retainers - removable grooved top brackets |
 | [additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl](additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl) | 2 | 14 x 14 x 9.8 | Additional visual idler through-bolt support posts |
-| [outer-bearing-m3-axle-sleeve-01-x4.stl](outer-bearing-m3-axle-sleeve-01-x4.stl) | 4 | 14 x 7.9 x 7.9 | Bearing M3 axle sleeves |
+| [outer-bearing-m3-axle-sleeve-01-x4.stl](outer-bearing-m3-axle-sleeve-01-x4.stl) | 4 | 15.8 x 14 x 14 | Bearing M3 rear-flanged axle sleeves |
 | [outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl](outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl) | 4 | 28 x 28 x 1.5 | Bearing M3 inner-race and rear washers |
 | [outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl](outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl) | 4 | 28 x 28 x 3.5 | Bearing inner-race spacers - provisional |
 | [clock-side-french-cleat-rail.stl](clock-side-french-cleat-rail.stl) | 1 | 200 x 45 x 15 | French cleat - clock |

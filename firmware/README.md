@@ -100,6 +100,16 @@ For 5 V WS2812B LEDs, use a suitable 3.3 V-to-5 V data level shifter, a
 properly sized external supply and common ground; do not power the LEDs from a
 GPIO. Verify the motor direction and all electrical connections before use.
 
+The v24 mechanical layout provides 24 WS2812B carrier positions beneath the
+rear retainer, with floating PCBs supported by their clipped insulated leads.
+The proposed 30 AWG links run center -> north -> LED 00 DIN, then DOUT to DIN
+clockwise through LED 23; 5 V and ground accompany each data link.
+Low-brightness operation is intended, but no brightness/current limiter is
+implemented. Do not assume the thin-wire chain supports unrestricted
+full-white operation. Final supply protection, voltage drop, current budget
+and any power injection remain unverified; see the
+[mechanical layout and limitations](../docs/project-spec.md#rear-ring-led-underglow-wire-clips-v24).
+
 ## Build and flash
 
 Use the VS Code Raspberry Pi Pico extension's managed Pico SDK and toolchain.
@@ -118,14 +128,30 @@ to the mounted drive. Open the USB serial port for connection, synchronization,
 and fault messages. The last two flash sectors are reserved for redundant
 configuration records; an update checks that the binary does not overlap them.
 
+### Motor and Hall sensor bench test
+
+`build/clockwork_hardware_test.uf2` is a standalone proof of concept that does
+not use the clock configuration, Wi-Fi, homing or calibration. After a 2-second
+delay it continuously half-steps the 28BYJ-48 forward on GP16-19 every 3 ms
+(about 12 s per motor revolution) and polls all 16 A3144 inputs (GP0-15,
+internal pull-ups, active low). The onboard LED is lit while any sensor sees a
+magnet.
+
+Each sensor activation and release is reported with its timestamp, step count
+and activation count, plus a status line once per second. Output goes to USB
+serial and to UART0 TX on **GP28 (header pin 34)** at 115200 8N1; connect it to
+a 3.3 V USB-serial adapter RX and ground. The default UART pins GP0/GP1 are
+used by hour sensors. The motor runs as soon as the delay ends, so keep hands
+clear and disconnect the mechanism if it is not ready to turn.
+
 Host-side simulations cover form validation, DHCP/DNS/HTTP, NTP responses,
 motor/sensor behavior and millisecond sensor event handling. With a native C
 compiler and CMake:
 
 ```sh
-cmake -S tests -B build-host
-cmake --build build-host
-ctest --test-dir build-host --output-on-failure
+cmake -S tests -B build/host-tests
+cmake --build build/host-tests
+ctest --test-dir build/host-tests --output-on-failure
 ```
 
 These simulations are not a substitute for testing the radio, flash, wiring,

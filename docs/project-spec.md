@@ -148,8 +148,16 @@ and measured sheet thickness before relying on the plywood plates.
 
 Each bearing sits on a 1 mm high, 11 mm OD printed spacer. A 7.9 mm OD printed
 sleeve with a 3.4 mm bore passes through matching 8.2 mm tab and reinforcement
-holes and the bearing's 8 mm bore; a modeled M3 x 25 bolt, nut, and washers
-retain the stack. Both the lower and upper inner-race spacers have integral
+holes and the bearing's 8 mm bore. In saved Fusion v23, each sleeve has an
+integral 14 mm OD x 2 mm rear flange beneath the reinforcement plate, at
+Z=20-22 mm. The flange bridges the 8.2 mm hole; the 7 mm OD rear M3 washer
+bears against the flange rather than disappearing into the plywood hole.
+The 13.8 mm long sleeve tube ends at Z=35.8 mm, leaving 0.2 mm to the upper
+inner-race spacer so the sleeve does not bypass the bearing clamping stack.
+The overall printed sleeve length is 15.8 mm. Four stock M3 x 30 socket-head
+screws retain the stack, with heads at the front and washers and nuts behind
+the flanges. Nominal screw projection beyond each nut is 4.6 mm.
+Both the lower and upper inner-race spacers have integral
 round axial stops, described below. The nominal diametral sleeve-to-bearing
 clearance is 0.1 mm.
 The bearing envelopes and fasteners are simplified, without detailed bearing
@@ -197,14 +205,15 @@ gear. The assembly's load path and retention remain unvalidated.
 The printed face has raised 0.8 mm high, 11 mm nominal Arial numerals 00 to
 23 at 15-degree intervals, upright with 00 at the top, 06 at right, 12 at
 bottom, and 18 at left. The four rounded mounting tabs have M3 clearance
-holes aligned with the bearing axles. Four M3 x 25 axle bolts replace the
-previous 20 mm references; the 11 mm OD inner-race spacers remain beneath the
+holes aligned with the bearing axles. Four stock M3 x 30 axle bolts accommodate
+the rear-flanged sleeves; the 11 mm OD inner-race spacers remain beneath the
 backer. Their axes are at radius 261 mm and their modeled 5.5 mm heads have
 8.25 mm nominal radial separation from the hour gear's 250 mm outside radius.
 This is not a tolerance or hand-clearance validation. Backer sectors fit the
 200 x 300 mm laser envelope and printed sectors
 fit the stated 210 x 210 mm bed by their nominal bounding boxes. Verify real
-machine margins, material fit, and print orientation; no exports are ready.
+machine margins, material fit, and print orientation. The repaired sleeve STL
+is re-exported from saved Fusion v23; the plywood DXFs are unchanged.
 
 With the base front at Z=0, the rear retainer front is at 28 mm, the bearing
 envelopes occupy 29 to 36 mm, the front spacers occupy 36 to 37 mm, the
@@ -215,6 +224,13 @@ through the center opening and extends over the numbered face. The front
 retainer must not be assumed to retain the gear safely. Check
 actual bearing inner-race and seal clearance, bolt length and engagement,
 adhesive thickness, and gear clearance before fabrication.
+
+The v23 repair verifies all four 608 bearing axes are aligned with their
+sleeves and the bearing envelopes span Z=29-36 mm. A bounding-box-filtered
+solid-intersection check of the four repaired sleeves, four axle screws and
+four bearing envelopes against the assembly found no positive-volume
+interference in 92 candidate pairs. This is a nominal CAD check, not a
+physical fit, bearing-preload or structural validation.
 
 ### Provisional hour gear and motor pinion
 
@@ -449,8 +465,9 @@ to the minute gear's outer track is 9 mm. The seconds assembly now also
 occupies part of the former central opening, as described below.
 
 The lowest new rotating gear starts 20 mm above the base. Axle feet and
-existing hardware occupy part of that space; LED placement and wiring routes
-have not been modeled or verified. The tooth flanks are segmented involute
+existing hardware occupy part of that space. The v24 LED clip layout below
+checks nominal carrier envelopes and clips, not complete wire bends or
+floating-board motion. The tooth flanks are segmented involute
 approximations, and printed fit, backlash, tooth roots, segment seams, and
 runout are untested. Sixteen coupled positions for each C-to-minute mesh,
 24 rotations of each compound gear against fixed bodies, and 48 positions of
@@ -559,7 +576,7 @@ dimensions, plywood thickness, and print before selecting lengths.
 | Rear-ring standoffs | 16 | 6.35 mm base + 25 mm standoff + 3 mm ring | M3 x 40 | Front head; rear nut, 2.75 mm thread projection and 9.35 mm wall clearance |
 | Bearing-tab reinforcement | 8 | 3 mm ring + 3 mm plate | M3 x 10 | Front head; rear nut and 1.1 mm thread projection |
 | Motor ears to ring tabs | 2 | 3 mm ring + 1 mm motor ear | M3 x 8 countersunk | Modeled 5.8 mm head recessed 0.1 mm, rear 0.5 mm washer and nut; 1.2 mm nominal thread beyond nut |
-| Bearing axles | 4 | 14 mm sleeve and supported stack + two 1 mm washers + 3 mm plywood + 2 mm printed face | M3 x 25 | Simplified model; 2.4 mm nut, 1.6 mm nominal thread beyond nut; verify actual stack and adhesion |
+| Bearing axles | 4 | 2 mm sleeve flange + 6 mm rear plywood + 1 mm lower spacer + 7 mm bearing + 1 mm upper spacer + 3 mm front plywood + 2 mm printed face + 1 mm rear washer | M3 x 30 | Front head, rear 2.4 mm nut; 4.6 mm nominal thread beyond nut. Sleeve tip has 0.2 mm relief; verify actual stack and adhesion |
 | Minute train axle A | 2 | Splice, base, post and gear sleeve | M3 x 50 | Front head, rear washer and nut; 4.55 mm thread projection and 4.55 mm wall clearance |
 | Minute train axle B | 2 | Base, post and gear sleeve | M3 x 40 | Front head, rear washer and nut; 1.75 mm thread projection |
 | Minute train axle C | 2 | Recessed cleat or spacer, base, post and gear sleeve | M3 x 55 | Front head and rear captive nut; 1.25 mm thread projection and 2.35 mm wall clearance |
@@ -674,3 +691,84 @@ preliminary printed mounting for hanging until the complete assembly,
 fasteners, wall anchors, print strength, and installation have been assessed
 and tested for the actual load. No wall hardware or protective pads are modeled.
 
+### Rear-ring LED underglow wire clips (v24)
+
+Saved Fusion v24 adds 24 floating WS2812B carrier envelopes, one per hour,
+and 49 identical printed three-wire clips: DIN and DOUT clips beside each
+board plus one north-entry clip. The carrier boards are 9 x 9 mm rounded
+squares with a central 5050 LED and 2.6 mm overall central thickness. Their
+back pads have separate DIN and DOUT rows. The model uses conservative
+combined carrier/LED envelopes, not a measured PCB-thickness or component
+model. No PCB holders, adhesive on PCBs, or new ring holes are provided.
+
+The boards face the base beneath the stationary rear plywood retainer.
+Only the clips are CA-glued to its Z=25 mm underside. Each clip is 6 mm
+along the wires, 8 mm across them and 1.7 mm deep, with a continuous
+48 mm2 glue face. Three 0.8 mm nominal round channels on 1.8 mm pitch have
+0.6 mm press-in throats and 1.1 mm flared entrances. They are sized for
+30 AWG wire with the measured 0.8 mm insulation OD, not bare conductor.
+Wire axes are at Z=24 mm; the clip bottom is at Z=23.3 mm. Print the
+canonical STL glue-face down; it is already on Z=0 in that orientation.
+Prototype one before making all 49: grip, insulation compression, throat
+flexibility, CA compatibility and bond strength are unverified.
+
+The nominal floating carrier envelopes span Z=21-23.6 mm. Clips retain the
+insulated leads on both sides, not the PCB or bare solder joints. Keep the
+inter-clip wire runs tidy, but leave short relaxed bends at the six solder
+pads; do not tension the chain through the pads. Insulate exposed joints and
+keep CA out of the channels, solder joints and LED packages. Wire stiffness,
+slack and board motion must be checked before running the gears.
+
+Placements below are radius in mm / clockwise angle in degrees, viewed from
+the front, with 00 at north. The underside view reverses apparent clockwise
+direction. Each clip's channels follow its local tangent. The separate
+north-entry clip is at X=-22, Y=245 mm, with channels running N/S.
+
+| Hour | Carrier radius / angle | DIN clip radius / angle | DOUT clip radius / angle |
+| --- | --- | --- | --- |
+| 00 | 235 / 0 | 245 / -2.7 | 245 / 2.7 |
+| 01 | 245 / 15 | 245 / 9.0 | 245 / 17.7 |
+| 02 | 225 / 30 | 225 / 27.3 | 225 / 36.0 |
+| 03 | 246 / 52 | 235 / 49.3 | 245 / 54.7 |
+| 04 | 225 / 60 | 225 / 54.0 | 225 / 62.7 |
+| 05 | 245 / 75 | 245 / 72.3 | 245 / 81.0 |
+| 06 | 235 / 90 | 235 / 87.3 | 235 / 92.7 |
+| 07 | 245 / 105 | 245 / 99.0 | 245 / 107.7 |
+| 08 | 225 / 120 | 225 / 117.3 | 225 / 126.0 |
+| 09 | 235 / 135 | 235 / 132.3 | 235 / 137.7 |
+| 10 | 225 / 150 | 225 / 144.0 | 225 / 152.7 |
+| 11 | 225 / 165 | 225 / 162.3 | 225 / 171.0 |
+| 12 | 235 / 180 | 235 / 177.3 | 235 / 182.7 |
+| 13 | 245 / 195 | 245 / 189.0 | 245 / 197.7 |
+| 14 | 225 / 210 | 225 / 207.3 | 225 / 216.0 |
+| 15 | 246 / 232 | 235 / 229.3 | 245 / 234.7 |
+| 16 | 225 / 240 | 225 / 234.0 | 225 / 242.7 |
+| 17 | 225 / 255 | 225 / 252.3 | 225 / 261.0 |
+| 18 | 235 / 270 | 245 / 267.3 | 245 / 272.7 |
+| 19 | 245 / 285 | 245 / 279.0 | 245 / 287.7 |
+| 20 | 225 / 300 | 225 / 297.3 | 225 / 306.0 |
+| 21 | 235 / 315 | 235 / 312.3 | 235 / 317.7 |
+| 22 | 225 / 330 | 225 / 324.0 | 225 / 332.7 |
+| 23 | 225 / 345 | 225 / 342.3 | 225 / 351.0 |
+
+Hours 03 and 15 are shifted 7 degrees clockwise and use a 246 mm radius to
+clear the two minute-train 90T wheels. Those carrier edges extend about
+0.5 mm beyond the main ring OD; the boards remain unattached. Other radial
+offsets avoid standoffs and bracket hardware. Every clip's full glue face
+fits on a single plywood sector, avoiding holes and sector seams.
+Layout selection checked 0.5 mm padded envelopes against nearby parts and
+full 46 mm-radius, Z=20-22.8 mm swept envelopes for both 90T wheels.
+The actual 49 clips and 24 reference bodies also had no positive-volume
+interference in 33 bounding-box candidate pairs. This only validates the
+nominal poses, not loose-board motion, full wiring, adhesive or strength.
+
+The intended chain is controller center -> north -> LED 00 DIN, then each
+DOUT -> next DIN clockwise through 23; leave the last DOUT unused. Carry
+5 V and GND alongside data and verify the markings on both pad rows.
+Detour the inter-clip wires around standoffs, gears and motor brackets;
+the complete center feed, solder bends and inter-LED wires are not modeled.
+Low-brightness operation is intended. A single 30 AWG feed is not approved
+for unrestricted full-white operation. Final current/brightness limits,
+voltage-drop measurements, supply protection, connectors and any power
+injection remain to be designed. Use a suitable 3.3-to-5 V data level
+shifter and common ground; LED firmware is not implemented.

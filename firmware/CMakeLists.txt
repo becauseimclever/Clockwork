@@ -37,3 +37,14 @@ target_link_libraries(clockwork PRIVATE pico_stdlib pico_cyw43_arch_lwip_poll
 pico_enable_stdio_usb(clockwork 1)
 pico_enable_stdio_uart(clockwork 0)
 pico_add_extra_outputs(clockwork)
+
+# Standalone bench POC: steps the motor and reports Hall sensors on UART/USB/LED.
+add_executable(clockwork_hardware_test hardware_test.c)
+set_source_files_properties(hardware_test.c PROPERTIES
+    COMPILE_OPTIONS "-Wall;-Wextra;-Wpedantic;-Werror"
+)
+target_link_libraries(clockwork_hardware_test PRIVATE pico_stdlib hardware_uart
+    pico_cyw43_arch_none)
+pico_enable_stdio_usb(clockwork_hardware_test 1)
+pico_enable_stdio_uart(clockwork_hardware_test 0)
+pico_add_extra_outputs(clockwork_hardware_test)

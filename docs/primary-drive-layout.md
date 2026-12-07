@@ -41,9 +41,11 @@ center free of mechanism, maximize the opening, minimize the gaps between the
 rings, and keep gear motion visible. Do not reduce the tooth size below module
 1 mm. Additional gears and rings and stacking toward the base are acceptable,
 provided there is space for wiring and LEDs. The 24:1 stage is modeled
-provisionally, as are the 60:1 stage and its seconds-ring support. The wiring
-and LED layout are not yet designed. Clearance, loads, and motor capability
-remain to be validated.
+provisionally, as are the 60:1 stage and its seconds-ring support.
+The [v24 LED clip layout](project-spec.md#rear-ring-led-underglow-wire-clips-v24)
+provides 24 floating carrier positions beneath the rear retainer, but complete
+wiring, board-motion control and the electrical current limit remain unresolved.
+Clearance, loads, and motor capability remain to be validated.
 
 ## Provisional direct hour-to-minute train
 

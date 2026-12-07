@@ -87,6 +87,51 @@ Run these while the large parts print and cut.
 **Go/no-go:** the gears run smoothly, holes and bearings fit, the splice lies
 flat and the glue joint holds.
 
+### Sectors 1 and 2 test-fit set
+
+The [quarter-assembly exports](../exports/test-fit-sectors-01-02/) are a
+snapshot of saved Fusion v23, plus the 12 overlapping v24 LED wire clips,
+for base sectors 01 and 02 (the upper-right
+quarter, X > 0 and Y > 0). The folder contains only fabrication files:
+111 STL files and 25 DXF files, **one physical part per file**. Print or cut
+each file once, including separately named instances of identical parts.
+
+Whole parts with solid overlap in that quarter are included, not cropped
+pieces: the hour, minute, seconds and millisecond ring sections, front and
+rear retainers, local gears, sleeves, posts, splices and mounting pieces.
+Boundary-crossing gears and motors also have their associated supports
+included, even where those supports extend into a neighboring base sector.
+This is a local fit check, not a complete working clock or full-ring support
+assembly. Purchased hardware, bearings and nylon washers are not fabrication
+files and must be supplied separately.
+
+STLs are millimeters in assembly coordinates; center and drop each whole
+part onto the print bed. The outer-bearing sleeve includes the v23 rear
+flange and uses an M3 x 30 axle screw. DXFs are millimeters with the
+lower-left of each part at 0,0, uncompensated for kerf: use 6.35 mm plywood
+for the two base sectors and 3 mm for the other parts. Preserve the `CUT`
+and `ENGRAVE` layers on the two scale halves.
+
+### LED clip fit coupon (v24)
+
+Print one [three-wire LED clip](../exports/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl)
+glue-face down as exported. Check all three 0.8 mm channels with the actual
+insulated 30 AWG wire: the 0.6 mm throats must admit and retain it without
+cutting insulation or needing excessive force. Do not glue all 49 until grip
+and adhesive compatibility have been tested. CA only the continuous flat
+face to the plywood underside; the unmounted PCBs must remain removable.
+
+Use the [LED placement table](project-spec.md#rear-ring-led-underglow-wire-clips-v24)
+for the two clips beside each of the 24 LEDs and the extra north-entry clip.
+The sector test-fit folder has one file for each of its 12 clips; print each
+once and orient its glue face down rather than using its assembly position.
+Do not also print 49 copies of the master STL for the quarter test.
+Leave relaxed bends at the solder pads, insulate the joints, and verify
+floating-board and wire clearance with the mechanisms unpowered before any
+rotation test. Hours 03 and 15 have special offset positions to clear gears.
+Low-brightness intent does not constitute a current limit: the electrical
+budget and LED firmware still need implementation and testing.
+
 ## Stage 4: Large fabrication queue
 
 Start once Stage 3 passes, running laser and printer in parallel.
@@ -124,7 +169,12 @@ Start once Stage 3 passes, running laser and printer in parallel.
    ears use countersunk screws, which conflicts with the standard
    socket-head requirement and is unresolved in the hardware list.
 7. **Rear retainer ring** with its 16 M3 x 40 standoffs, then the 608 bearings
-   with sleeves, spacers and M3 x 25 axles.
+   with rear-flanged sleeves, spacers and M3 x 30 axles. Insert each sleeve
+   from behind: its 14 mm OD x 2 mm flange must bear on the back of the
+   reinforcement plate. Put the rear M3 washer and nut behind that flange.
+   The sleeve tip ends 0.2 mm below the upper inner-race spacer; confirm
+   free bearing rotation and that the plywood is captured when tightened.
+   Do not use the earlier unflanged sleeves.
 8. **Rings and hands:** seat each ring on its bearings and fit its retainer
    plates. Add the hands last, hour first. Rotate the hour hand clear to reach
    the minute bearing screws.

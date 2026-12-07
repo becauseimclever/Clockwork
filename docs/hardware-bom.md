@@ -38,7 +38,7 @@ motor-bracket anchor heads face rearward with nuts forward.
 | Rear-retainer standoffs | 16 x M3 x 40 | 16 | Connect rear ring to base. |
 | Outer bearing-tab reinforcement | 8 x M3 x 10 | 8 | Two per tab. |
 | Additional motor brackets | 6 x M3 x 8 | 6 | Two anchors per position, for all three positions, even without the optional motors. |
-| Outer bearing axles | 4 x M3 x 25 | 4 | One per 608 bearing. |
+| Outer bearing axles | 4 x M3 x 30 | 4 | One per 608 bearing; accommodates the 2 mm rear sleeve flange added in Fusion v23. |
 | Hour-to-minute trains | 2 x M3 x 50; 2 x M3 x 40; 2 x M3 x 55 | 6 | A, B and C axles respectively, two trains. C nuts are captive. |
 | Minute bearings | 3 x M3 x 60 | 3 | One per 623 bearing. |
 | Minute-to-seconds trains | 4 x M3 x 50; 2 x M3 x 40; 2 x M3 x 35; 2 x M3 x 30 | 10 | Across two trains: A and E use 50, B 40, C 35, D 30. |
@@ -66,8 +66,8 @@ motor-bracket anchor heads face rearward with nuts forward.
 | 15 | 4 | Pico pedestal |
 | 16 | 38 | Motor-wire retainers |
 | 20 | 10 | 8 lower spacers + 2 millisecond input-bracket anchors |
-| 25 | 14 | 4 cleat, including the shared Hall foot + 4 outer bearings + 6 idlers |
-| 30 | 6 | 2 seconds train D + 4 scale/deck keepers |
+| 25 | 10 | 4 cleat, including the shared Hall foot + 6 idlers |
+| 30 | 10 | 4 outer bearings + 2 seconds train D + 4 scale/deck keepers |
 | 35 | 16 | 2 seconds train C + 6 millisecond train + 8 Hall |
 | 40 | 26 | 16 standoffs + 2 minute train + 2 seconds train + 2 millisecond train + 4 Hall |
 | 45 | 5 | 2 millisecond train + 3 Hall |
@@ -103,6 +103,13 @@ without separate rear washers in these references. The 608 front and rear
 inner-race spacers are modeled as printed pieces with integral axial stops,
 not eight additional purchased washers. The original motor-ear washer row is
 separate from the 159-piece subtotal.
+
+The four outer-bearing axle sleeves have integral 14 mm OD x 2 mm rear
+flanges, which capture the rear plywood at its 8.2 mm holes. The existing
+7 x 1 mm rear washers bear on these flanges, not directly on the plywood.
+The 7.9 mm OD sleeve tubes are 13.8 mm long, with 0.2 mm axial relief below
+the upper spacers; do not substitute the earlier unflanged 14 mm sleeves.
+The M3 x 30 axle screws leave 4.6 mm nominal thread beyond the rear nuts.
 
 Each motor-wire retainer screw has a nominal 13.85 mm under-head stack:
 4.6 mm printed saddle/bracket, 6.35 mm base, 0.5 mm washer and 2.4 mm nut.
@@ -146,8 +153,11 @@ clamping, axial clearance and running fit.
 | Sensor interface, pull-ups, connectors and insulation | TBD | Design the supply and open-collector interfaces; Pico inputs must not be pulled up to 5 V. Determine resistor values/counts and any other interface parts from the final circuit. |
 | 5 V supply and power wiring/connectors | TBD | Select for the actual motor, controller, any lighting and startup/load requirements; not sized or located. |
 | Wall rail screws and suitable anchors | 2 screw locations; anchors/type TBD | The modeled rail has two 5 mm nominal holes. Select screws and anchors or structural support for the actual wall and assessed clock load; do not rely on bare drywall. |
-| Adhesive | Amount/type TBD | Glue is approved for the specified hand tabs, printed numbered face and printed gear sectors to plywood; CA glue is approved for magnet retention. Other bonded joints require separate approval. |
-| WS2812B/NeoPixel LEDs and interface | Optional; quantity TBD | Lighting is planned but not designed. A suitable 3.3 V-to-5 V data level shifter and correctly sized power are needed for 5 V LEDs. |
+| Adhesive | Amount/type TBD | Glue is approved for the specified hand tabs, printed numbered face and printed gear sectors to plywood; CA glue is approved for magnet retention and the LED wire clips beneath the rear retainer. Do not glue the LED PCBs or fill the wire channels. Other bonded joints require separate approval. |
+| WS2812B carrier boards | 24 | 9 x 9 mm rounded boards, 2.6 mm overall central thickness, central 5050 LED, separate rear DIN/DOUT pad rows. Floating under the rear retainer; no PCB mounts. |
+| LED three-wire CA clips | 49 printed | Two per LED plus one north-entry clip. 6 x 8 x 1.7 mm; three nominal 0.8 mm channels with 0.6 mm throats. Prototype grip before gluing. No added fasteners. |
+| LED links | Length TBD | 30 AWG, 0.8 mm insulation OD; data, 5 V and GND from center north to 00, then clockwise. Low brightness only; full-current capability and voltage drop are not established. |
+| LED data interface and power protection | TBD | Suitable 3.3 V-to-5 V data level shifter and common ground; final brightness/current limit, protected supply, connectors and any power injection are not yet designed. LED firmware is not implemented. |
 
 ## Optional additional motors
 
