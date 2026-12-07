@@ -44,7 +44,7 @@ These links are the existing **unmarked** cut files. Do not treat them as labele
 | ID | Part / Fusion component | Qty | Existing cut file |
 | --- | --- | ---: | --- |
 | P11 | Bearing tab reinforcement plates - 3 mm plywood | 4 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf](../exports/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf) |
-| P12 | Hour gear - 3 mm plywood bearing track | 12 | [hour-gear-3-mm-plywood-bearing-track-sector-01-x12.dxf](../exports/dxf/hour-gear-3-mm-plywood-bearing-track-sector-01-x12.dxf) |
+| P12 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sector | 6 | [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) |
 | P13 | Millisecond 3 mm plywood front retainer plates | 3 | [millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf](../exports/dxf/millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf) |
 | P14 | Millisecond gear - 3 mm plywood bearing track | 6 | [millisecond-plywood-track-sector-01-x6.dxf](../exports/dxf/millisecond-plywood-track-sector-01-x6.dxf) |
 | P15 | Minute drive - 3 mm plywood 360T backer | 7 | [minute-gear-3-mm-plywood-backer-sector-01-x7.dxf](../exports/dxf/minute-gear-3-mm-plywood-backer-sector-01-x7.dxf) |
@@ -97,8 +97,8 @@ These links are the existing **unmarked** STL files. Recesses and updated export
 | T021 | Hour 07h Hall sensor arm - printed | 1 | [hour-07h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-07h-printable-sensor-riser-and-arm.stl) |
 | T022 | Hour 13h Hall sensor arm - printed | 1 | [hour-13h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-13h-printable-sensor-riser-and-arm.stl) |
 | T023 | Hour 19h Hall sensor arm - printed | 1 | [hour-19h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-19h-printable-sensor-riser-and-arm.stl) |
-| T024 | Hour gear - printed tooth sectors | 11 | [hour-gear-420t-printed-tooth-sector-01-x11.stl](../exports/stl/hour-gear-420t-printed-tooth-sector-01-x11.stl) |
-| T025 | Hour gear - printed tooth sectors | 1 | [hour-gear-420t-printed-tooth-sector-04.stl](../exports/stl/hour-gear-420t-printed-tooth-sector-04.stl) |
+| T024 | Hour gear - printed 60-degree tooth sectors | 5 | [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) |
+| T025 | Hour gear - printed 60-degree tooth sector, hand slot and magnet pocket | 1 | [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) |
 | T026 | Hour gear - printed tooth sectors | 1 | [hour-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/stl/hour-gear-magnet-cover-0.3-mm-printed-disk.stl) |
 | T027 | Hour hand - separate glued part | 1 | [hour-hand-with-integral-mounting-tab.stl](../exports/stl/hour-hand-with-integral-mounting-tab.stl) |
 | T028 | Millisecond 008.333ms Hall sensor arm - printed | 1 | [millisecond-008.333ms-printable-sensor-riser-and-arm.stl](../exports/stl/millisecond-008.333ms-printable-sensor-riser-and-arm.stl) |

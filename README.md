@@ -77,7 +77,8 @@ The existing
 [Fusion layout script](cad/fusion/scripts/primary_drive_layout/primary_drive_layout.py)
 represents the superseded NEMA 17 concept, not the new clock layout. There are
 test-print STLs for the pinion and one tooth sector in [exports/stl](exports/stl),
-but the tooth-sector STL predates the alignment lips. There are no fabrication-ready
+but they predate the alignment lips, the 60-degree hour gear sectors and the
+pinion backlash relief. There are no fabrication-ready
 exports or runnable firmware yet.
 
 ## License

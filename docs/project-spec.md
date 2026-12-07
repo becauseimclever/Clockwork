@@ -234,36 +234,50 @@ physical fit, bearing-preload or structural validation.
 
 ### Provisional hour gear and motor pinion
 
-The rotating hour gear has twelve 3 mm plywood sectors, with a nominal
-500 mm OD and 440 mm ID, and twelve 2.8 mm printed sectors carrying the teeth.
-The plywood forms the outside bearing track. The printed sectors reach 452 mm
-OD and have internal teeth; their 6 mm radial overlap with the plywood has
-shallow printed alignment lips and approved glue as the primary attachment. Plywood
-and printed seams are staggered by 15 degrees. Test seam alignment, rigidity,
-runout, and bearing contact before relying on the assembly. At the plywood
-seams the bearing track is not physically continuous.
+The rotating hour gear has six 60-degree, 3 mm plywood sectors, with a
+nominal 500 mm OD and 440 mm ID, and six 60-degree, 2.8 mm printed sectors
+carrying 70 teeth each. The plywood forms the outside bearing track. The
+printed sectors reach 452 mm OD and have internal teeth; their 6 mm radial
+overlap with the plywood has printed alignment lips and approved glue as the
+primary attachment. The whole hour assembly is modeled rotated half a tooth
+(0.4286 degrees) clockwise, so the plywood seams are at 44.57 + 60k degrees
+and the printed seams at -0.43 + 60k degrees, a 15-degree stagger.
 
-Each printed sector has two shallow alignment lips at radius 223 mm, one on
-either side of the overlapping plywood seam. Each lip is 2 x 6 mm, with the
-long dimension tangential to the ring, and rises 1 mm from the printed
-sector's Z=32 mm face into a centered 2.2 x 6.2 mm plywood through-cutout.
-The nominal clearance is 0.1 mm per side; the lip top is 2 mm below the
-plywood front surface.
+The earlier twelve-sector version, held with tape, had seam steps that caught
+on the 608 bearings and the screw heads beneath the track. The six plywood
+seams now each have a laser-cut dovetail key centered at radius 237 mm: an
+8 mm neck at the seam, widening to a 12 mm head 7 mm into the neighboring
+sector. Each sector has its key at its counter-clockwise end and the mating
+socket at its clockwise end, so all six sectors are identical. The key and
+socket are line-to-line in CAD; the uncompensated 0.1 mm laser kerf gives
+approximately 0.05 mm per side, a snug glued fit that locks the sectors
+radially and tangentially. The key does not resist out-of-plane bending on
+its own; the glued printed sector bridging each seam provides that.
 
-Before installing the retainers, assemble the plywood and printed sectors
-with their seams staggered and press the lips straight into their cutouts.
-Use a suitable adhesive between the printed sectors and the plywood, and
-hold the assembly aligned and flat while it cures. The lips locate the parts;
-they do not mechanically lock or retain them. The glue must carry the joint
-loads and resist separation.
+Each 60-degree printed sector has four alignment lips at radius 223 mm, two
+on either side of each 30-degree plywood position of the previous design.
+Each lip is 2.2 x 6.2 mm, with the long dimension tangential to the ring, and
+rises 2.5 mm from the printed sector's Z=32 mm face into a 2.2 x 6.2 mm
+plywood through-cutout. The lip and cutout are line-to-line in CAD so that
+laser kerf, not modeled clearance, provides approximately 0.05 mm per side;
+the lip top is 0.5 mm below the plywood front surface. If a lip is too tight,
+sand the lip rather than enlarging the cutout.
 
-Temporary CAD solid-intersection checks for one representative printed
-sector against all twelve plywood sectors found no interference at nine
-sampled axial insertion positions; a deliberate interference was detected as
-a positive control. These are nominal checks, not a physical fit or strength
-test. The cutouts leave only approximately 1.9 mm of wood at the inner edge.
-Test laser kerf, print tolerances, glue compatibility and thickness, cure and
-clamping, assembly access, and bond strength under load before use.
+Before installing the retainers, dry-fit the six plywood sectors on a flat
+surface with their dovetails engaged and check that the outside edge is
+continuous at every seam. Then glue the dovetails, press the printed sectors'
+lips into their cutouts with the seams staggered, and glue the printed
+sectors to the plywood. Hold the assembly flat while it cures. Lightly sand
+any proud plywood seam on the outside edge before spinning it on the
+bearings.
+
+Fusion interference analysis of the changed hour gear, pinion and minute A
+gear bodies against 238 nearby body pairs found no volume interference; lip,
+cutout, key and socket faces are coincident by design. These are nominal
+checks, not a physical fit or strength test. The cutouts leave approximately
+1.9 mm of wood at the inner edge. Test laser kerf, print tolerances, glue
+compatibility and thickness, cure and clamping, assembly access, and bond
+strength under load before use.
 
 The preliminary mesh uses module 1 mm, 20-degree pressure angle, 420 internal
 ring teeth and a 20-tooth external pinion, at the existing 200 mm center
@@ -275,11 +289,18 @@ motor. Motor torque, bearing friction, load from later stages, and timekeeping
 are not validated.
 
 The modeled flanks approximate involutes with straight segments; the pinion
-root is simplified and has no modeled fillet. The nominal tooth-thickness
-reductions total 0.08 mm at the pitch circles. Thirteen sampled coupled
-positions over one ring tooth pitch, including a printed-sector seam, showed no
-solid interference and approximately 0.037-0.038 mm minimum separation
-between the sampled gear solids. This is not a continuous-motion,
+root is simplified and has no modeled fillet. The original nominal
+tooth-thickness reductions totaled only 0.08 mm at the pitch circles, which is
+too tight for printed module-1 teeth on a ring this size. The motor pinion and
+the two minute-train A 20-tooth hour pinions now have their tooth flanks,
+tips and roots offset 0.1 mm inward. This thins each pinion tooth by about
+0.21 mm at the pitch circle, giving approximately 0.29 mm total nominal
+backlash with the unchanged ring teeth, and adds 0.1 mm tip clearance. The
+pinion tip diameter is now 21.6 mm. Before this relief, thirteen sampled
+coupled positions over one ring tooth pitch, including a printed-sector seam,
+showed approximately 0.037-0.038 mm minimum separation; the relief adds
+0.1 mm normal to the flanks, and that sampling has not been repeated. This is
+not a continuous-motion,
 load, or tolerance test. In particular, print accuracy, bearing adjustment,
 runout and backlash may cause binding, and the teeth need a physical mesh
 test before fabrication.
@@ -344,11 +365,17 @@ the motor's real shaft dimensions, printed hole, tapped thread, screw length,
 engagement, and resistance to axial slip. The hub rises to Z=36.5 mm, above
 the reference shaft end at 35 mm.
 
-The nominal sector bounding boxes fit the 200 x 300 mm laser envelope and
-210 x 210 mm print bed. Allow for actual margins and orientation; no cut paths,
-kerf compensation, or fabrication-ready exports are ready. Test-print STLs
-for one tooth sector and the pinion are in [exports/stl](../exports/stl);
-the older tooth-sector test STL predates the alignment lips.
+A 60-degree plywood sector is about 187 x 186 mm when laid diagonally and its
+DXF is 93.3 x 242.0 mm as exported, both within the 200 x 300 mm laser
+envelope. A 60-degree printed sector is 226 x 45 mm along its chord, so it
+must be placed diagonally on a 210 x 210 mm bed, where it takes about
+164 x 164 mm. Current exports are
+[hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf),
+[hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl),
+[hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl)
+and the relieved [motor pinion](../exports/stl/motor-pinion-module-1-20t-x4.stl).
+The older single-sector and pinion test STLs predate the lips, the 60-degree
+sectors and the backlash relief.
 
 ### Provisional direct hour-to-minute gear train
 

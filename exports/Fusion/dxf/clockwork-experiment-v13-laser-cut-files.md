@@ -67,7 +67,7 @@
 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf](outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf) | 4 | 3 | 49.4 x 40.7 | Bearing tab reinforcement plates - 3 mm plywood |
 | [front-retainer-3-mm-plywood-backer-sector-01-x4.dxf](front-retainer-3-mm-plywood-backer-sector-01-x4.dxf) | 4 | 3 | 100.6 x 176.8 | Front retainer - 3 mm plywood backer |
 | [front-retainer-3-mm-plywood-backer-sector-02-x4.dxf](front-retainer-3-mm-plywood-backer-sector-02-x4.dxf) | 4 | 3 | 176.8 x 94.4 | Front retainer - 3 mm plywood backer |
-| [hour-gear-3-mm-plywood-bearing-track-sector-01-x12.dxf](hour-gear-3-mm-plywood-bearing-track-sector-01-x12.dxf) | 12 | 3 | 85.2 x 120.1 | Hour gear - 3 mm plywood bearing track |
+| [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) | 6 | 3 | 93.3 x 242.0 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sectors (replaced from saved `Clockwork - experiment v5`; outlines are bulge arcs) |
 | [millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf](millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf) | 3 | 3 | 18.0 x 18.0 | Millisecond 3 mm plywood front retainer plates |
 | [millisecond-plywood-track-sector-01-x6.dxf](millisecond-plywood-track-sector-01-x6.dxf) | 6 | 3 | 30.5 x 130.0 | Millisecond gear - 3 mm plywood bearing track |
 | [minute-gear-3-mm-plywood-backer-sector-01-x7.dxf](minute-gear-3-mm-plywood-backer-sector-01-x7.dxf) | 7 | 3 | 108.6 x 108.6 | Minute drive - 3 mm plywood 360T backer |

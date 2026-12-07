@@ -81,8 +81,11 @@ Run these while the large parts print and cut.
   and a 623 into its post.
 - **Splice:** bolt two base sectors with one X plate and one bar. Check the
   holes and relief notch.
-- **Glue joint:** glue one printed gear sector to its plywood track, using the
-  alignment lips, and cure it flat.
+- **Glue joint:** dry-fit two adjacent 60-degree plywood track sectors by their
+  dovetail and check that the outside edge is flush; sand the key if it is too
+  tight. Then glue one printed gear sector across that seam, using the
+  2.5 mm alignment lips, and cure it flat. Spin it against a 608 and confirm
+  the seam no longer catches.
 
 **Go/no-go:** the gears run smoothly, holes and bearings fit, the splice lies
 flat and the glue joint holds.

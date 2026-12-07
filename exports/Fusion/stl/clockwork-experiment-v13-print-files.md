@@ -32,7 +32,9 @@
 - Material and printer settings are not decided. Gears carry mechanical load; print
   them in a material and orientation you have tested (see the older
   [tooth-sector test](hour-gear-tooth-sector-test-v21.md)). Every part fits
-  the stated 210 x 210 mm bed by nominal bounding box (largest: the 200 mm clock cleat).
+  the stated 210 x 210 mm bed by nominal bounding box (largest: the 200 mm clock cleat),
+  except the 60-degree hour gear tooth sectors, which must be placed diagonally
+  (about 164 x 164 mm footprint).
 - Not exported: bodies drawn as steel hardware (screws, nuts, washers, bearings),
   all thrust washers (minute, seconds, millisecond and idler: purchased nylon M3
   washers, 0.95 mm thick), motor and Pico references, and wire references.
@@ -65,8 +67,8 @@
 | [hour-07h-printable-sensor-riser-and-arm.stl](hour-07h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 23.72 x 12.41 | Hour 07h Hall sensor arm - printed |
 | [hour-13h-printable-sensor-riser-and-arm.stl](hour-13h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 13h Hall sensor arm - printed |
 | [hour-19h-printable-sensor-riser-and-arm.stl](hour-19h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 19h Hall sensor arm - printed |
-| [hour-gear-420t-printed-tooth-sector-01-x11.stl](hour-gear-420t-printed-tooth-sector-01-x11.stl) | 11 | 113.22 x 43.66 x 3.8 | Hour gear - printed tooth sectors |
-| [hour-gear-420t-printed-tooth-sector-04.stl](hour-gear-420t-printed-tooth-sector-04.stl) | 1 | 113.22 x 43.66 x 3.8 | Hour gear - printed tooth sectors |
+| [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) | 5 | 226 x 44.4 x 5.3 along chord; place diagonally | Hour gear - printed 60-degree tooth sectors (replaced from saved `Clockwork - experiment v5`) |
+| [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) | 1 | 226 x 44.7 x 5.3 along chord; place diagonally | Hour gear - printed 60-degree tooth sector with hand slot and magnet pocket |
 | [hour-gear-magnet-cover-0.3-mm-printed-disk.stl](hour-gear-magnet-cover-0.3-mm-printed-disk.stl) | 1 | 6.15 x 6.15 x 0.3 | Hour gear - printed tooth sectors |
 | [hour-hand-with-integral-mounting-tab.stl](hour-hand-with-integral-mounting-tab.stl) | 1 | 55.56 x 22.7 x 22 | Hour hand - separate glued part |
 | [millisecond-008.333ms-printable-sensor-riser-and-arm.stl](millisecond-008.333ms-printable-sensor-riser-and-arm.stl) | 1 | 27.6 x 16.75 x 7.5 | Millisecond 008.333ms Hall sensor arm - printed |
@@ -100,7 +102,7 @@
 | [minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl](minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl) | 1 | 141.48 x 72.37 x 10.6 | Minute drive - 360T internal output gear sectors |
 | [minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl](minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl) | 7 | 141.32 x 72.83 x 10.6 | Minute drive - 360T internal output gear sectors |
 | [minute-gear-magnet-cover-0.3-mm-printed-disk.stl](minute-gear-magnet-cover-0.3-mm-printed-disk.stl) | 1 | 6.15 x 6.15 x 0.3 | Minute drive - 360T internal output gear sectors |
-| [minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl](minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl) | 2 | 92 x 92 x 12 | Minute drive A - 20T hour pinion and 90T |
+| [minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl](minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl) | 2 | 92 x 92 x 12 | Minute drive A - 20T hour pinion (0.1 mm flank backlash relief) and 90T |
 | [minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl](minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl) | 2 | 98 x 98 x 7.8 | Minute drive B - 20T and 96T |
 | [minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl](minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl) | 2 | 22.97 x 22.92 x 9.8 | Minute drive C - 21T and 20T |
 | [minute-inward-pointer-with-mounting-tab.stl](minute-inward-pointer-with-mounting-tab.stl) | 1 | 81.13 x 28.2 x 25.11 | Minute hand - inward pointer |
@@ -113,7 +115,7 @@
 | [minute-train-axle-b-through-bolt-support-post-x2.stl](minute-train-axle-b-through-bolt-support-post-x2.stl) | 2 | 19.8 x 18 x 18 | Minute train axle B - through-bolt post |
 | [minute-train-axle-c-axle-sleeve-x2.stl](minute-train-axle-c-axle-sleeve-x2.stl) | 2 | 10.2 x 5 x 5 | Minute train axle C - M3 sleeve and washer |
 | [minute-train-axle-c-through-bolt-support-post-x2.stl](minute-train-axle-c-through-bolt-support-post-x2.stl) | 2 | 24.8 x 18 x 18 | Minute train axle C - through-bolt post |
-| [motor-pinion-module-1-20t-x4.stl](motor-pinion-module-1-20t-x4.stl) | 4 | 21.82 x 21.82 x 7.3 | Motor pinion - module 1 20 teeth |
+| [motor-pinion-module-1-20t-x4.stl](motor-pinion-module-1-20t-x4.stl) | 4 | 21.6 x 21.6 x 7.3 | Motor pinion - module 1 20 teeth, 0.1 mm flank backlash relief |
 | [optional-motor-bracket-09-a-x6.stl](optional-motor-bracket-09-a-x6.stl) | 6 | 38 x 10 x 4.7 | Optional motor mounting brackets - three positions |
 | [pico-center-pedestal-east-half.stl](pico-center-pedestal-east-half.stl) | 1 | 31 x 63 x 32 | Pico center - provisional, split pedestal |
 | [pico-center-pedestal-west-half.stl](pico-center-pedestal-west-half.stl) | 1 | 31 x 63 x 32 | Pico center - provisional, split pedestal |

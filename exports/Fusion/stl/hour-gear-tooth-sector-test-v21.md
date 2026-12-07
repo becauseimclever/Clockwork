@@ -2,7 +2,8 @@
 
 - Source: Fusion `Clockwork` v21, `Hour gear - printed tooth sectors`,
   `Body1`. This is a plain sector, not the sector with the hour-hand slot.
-- This older export predates the shallow alignment lips and cannot be used
+- This older export predates the alignment lips, the 60-degree sectors and
+  the 0.1 mm pinion backlash relief. It cannot be used
   to test their fit to the plywood track.
 - File: [hour-gear-tooth-sector-test-v21.stl](hour-gear-tooth-sector-test-v21.stl).
 - Binary STL, millimeter coordinates; import at 100% scale. STL itself does
