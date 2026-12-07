@@ -11,16 +11,16 @@ quantities must still be reconciled with the current model before fabrication.
 
 | ID | Part | Qty | Fusion bodies | Fabrication file |
 | --- | --- | ---: | --- | --- |
-| P01 | Front retainer, 3 mm plywood backer, type 1 | 4 | Sectors 01, 03, 05, 07 | [Rear-engraved DXF](../exports/dxf/front-retainer-3-mm-plywood-backer-p01-rear-id-x4.dxf) |
-| P02 | Front retainer, 3 mm plywood backer, type 2 | 4 | Sectors 02, 04, 06, 08 | [Rear-engraved DXF](../exports/dxf/front-retainer-3-mm-plywood-backer-p02-rear-id-x4.dxf) |
-| P03 | Base plate, 6.35 mm plywood | 1 | Sector 01 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-01-p03-rear-id.dxf) |
-| P04 | Base plate, 6.35 mm plywood | 1 | Sector 02 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-02-p04-rear-id.dxf) |
-| P05 | Base plate, 6.35 mm plywood | 1 | Sector 03 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-03-p05-rear-id.dxf) |
-| P06 | Base plate, 6.35 mm plywood | 1 | Sector 04 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-04-p06-rear-id.dxf) |
-| P07 | Base plate, 6.35 mm plywood | 1 | Sector 05 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-05-p07-rear-id.dxf) |
-| P08 | Base plate, 6.35 mm plywood | 1 | Sector 06 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-06-p08-rear-id.dxf) |
-| P09 | Base plate, 6.35 mm plywood | 1 | Sector 07 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-07-p09-rear-id.dxf) |
-| P10 | Base plate, 6.35 mm plywood | 1 | Sector 08 | [Rear-engraved DXF](../exports/dxf/base-plate-6.35-mm-plywood-sector-08-p10-rear-id.dxf) |
+| P01 | Front retainer, 3 mm plywood backer, type 1 | 4 | Sectors 01, 03, 05, 07 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p01-rear-id-x4.dxf) |
+| P02 | Front retainer, 3 mm plywood backer, type 2 | 4 | Sectors 02, 04, 06, 08 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p02-rear-id-x4.dxf) |
+| P03 | Base plate, 6.35 mm plywood | 1 | Sector 01 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-01-p03-rear-id.dxf) |
+| P04 | Base plate, 6.35 mm plywood | 1 | Sector 02 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-02-p04-rear-id.dxf) |
+| P05 | Base plate, 6.35 mm plywood | 1 | Sector 03 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-03-p05-rear-id.dxf) |
+| P06 | Base plate, 6.35 mm plywood | 1 | Sector 04 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-04-p06-rear-id.dxf) |
+| P07 | Base plate, 6.35 mm plywood | 1 | Sector 05 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-05-p07-rear-id.dxf) |
+| P08 | Base plate, 6.35 mm plywood | 1 | Sector 06 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-06-p08-rear-id.dxf) |
+| P09 | Base plate, 6.35 mm plywood | 1 | Sector 07 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-07-p09-rear-id.dxf) |
+| P10 | Base plate, 6.35 mm plywood | 1 | Sector 08 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-08-p10-rear-id.dxf) |
 
 The four backers in each of the P01 and P02 rows match after rotation in the Fusion model. The two
 types are different and alternate around the retainer. Their sector numbers
@@ -43,25 +43,25 @@ These links are the existing **unmarked** cut files. Do not treat them as labele
 
 | ID | Part / Fusion component | Qty | Existing cut file |
 | --- | --- | ---: | --- |
-| P11 | Bearing tab reinforcement plates - 3 mm plywood | 4 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf](../exports/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf) |
-| P12 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sector | 6 | [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) |
-| P13 | Millisecond 3 mm plywood front retainer plates | 3 | [millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf](../exports/dxf/millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf) |
-| P14 | Millisecond gear - 3 mm plywood bearing track | 6 | [millisecond-plywood-track-sector-01-x6.dxf](../exports/dxf/millisecond-plywood-track-sector-01-x6.dxf) |
-| P15 | Minute drive - 3 mm plywood 360T backer | 7 | [minute-gear-3-mm-plywood-backer-sector-01-x7.dxf](../exports/dxf/minute-gear-3-mm-plywood-backer-sector-01-x7.dxf) |
-| P16 | Minute drive - 3 mm plywood 360T backer | 1 | [minute-gear-3-mm-plywood-backer-sector-08.dxf](../exports/dxf/minute-gear-3-mm-plywood-backer-sector-08.dxf) |
-| P17 | Minute ring - plywood axial retainer plates | 3 | [minute-bearing-1-plywood-axial-retainer-plate-x3.dxf](../exports/dxf/minute-bearing-1-plywood-axial-retainer-plate-x3.dxf) |
-| P18 | Pico wire cavity 3 mm plywood lower cover | 2 | [plywood-cavity-cover-opposite-side-x2.dxf](../exports/dxf/plywood-cavity-cover-opposite-side-x2.dxf) |
-| P19 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-01.dxf](../exports/dxf/rear-retainer-ring-3-mm-plywood-sector-01.dxf) |
-| P20 | Rear retainer ring - eight sectors | 2 | [rear-retainer-ring-3-mm-plywood-sector-02-x2.dxf](../exports/dxf/rear-retainer-ring-3-mm-plywood-sector-02-x2.dxf) |
-| P21 | Rear retainer ring - eight sectors | 2 | [rear-retainer-ring-3-mm-plywood-sector-03-x2.dxf](../exports/dxf/rear-retainer-ring-3-mm-plywood-sector-03-x2.dxf) |
-| P22 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-06.dxf](../exports/dxf/rear-retainer-ring-3-mm-plywood-sector-06.dxf) |
-| P23 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-07.dxf](../exports/dxf/rear-retainer-ring-3-mm-plywood-sector-07.dxf) |
-| P24 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-08.dxf](../exports/dxf/rear-retainer-ring-3-mm-plywood-sector-08.dxf) |
-| P25 | Seconds 3 mm plywood front retainer plates | 3 | [seconds-plywood-retainer-plate-1-x3.dxf](../exports/dxf/seconds-plywood-retainer-plate-1-x3.dxf) |
-| P26 | Seconds gear - 3 mm plywood bearing track | 1 | [seconds-gear-3-mm-plywood-track-sector-01.dxf](../exports/dxf/seconds-gear-3-mm-plywood-track-sector-01.dxf) |
-| P27 | Seconds gear - 3 mm plywood bearing track | 5 | [seconds-gear-3-mm-plywood-track-sector-02-x5.dxf](../exports/dxf/seconds-gear-3-mm-plywood-track-sector-02-x5.dxf) |
-| P28 | Stationary shared minute and seconds scale - plywood | 1 | [shared-minute-second-scale-plywood-half-lower.dxf](../exports/dxf/shared-minute-second-scale-plywood-half-lower.dxf) |
-| P29 | Stationary shared minute and seconds scale - plywood | 1 | [shared-minute-second-scale-plywood-half-upper.dxf](../exports/dxf/shared-minute-second-scale-plywood-half-upper.dxf) |
+| P11 | Bearing tab reinforcement plates - 3 mm plywood | 4 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf](../exports/Fusion/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf) |
+| P12 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sector | 6 | [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) |
+| P13 | Millisecond 3 mm plywood front retainer plates | 3 | [millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf](../exports/Fusion/dxf/millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf) |
+| P14 | Millisecond gear - 3 mm plywood bearing track | 6 | [millisecond-plywood-track-sector-01-x6.dxf](../exports/Fusion/dxf/millisecond-plywood-track-sector-01-x6.dxf) |
+| P15 | Minute drive - 3 mm plywood 360T backer | 7 | [minute-gear-3-mm-plywood-backer-sector-01-x7.dxf](../exports/Fusion/dxf/minute-gear-3-mm-plywood-backer-sector-01-x7.dxf) |
+| P16 | Minute drive - 3 mm plywood 360T backer | 1 | [minute-gear-3-mm-plywood-backer-sector-08.dxf](../exports/Fusion/dxf/minute-gear-3-mm-plywood-backer-sector-08.dxf) |
+| P17 | Minute ring - plywood axial retainer plates | 3 | [minute-bearing-1-plywood-axial-retainer-plate-x3.dxf](../exports/Fusion/dxf/minute-bearing-1-plywood-axial-retainer-plate-x3.dxf) |
+| P18 | Pico wire cavity 3 mm plywood lower cover | 2 | [plywood-cavity-cover-opposite-side-x2.dxf](../exports/Fusion/dxf/plywood-cavity-cover-opposite-side-x2.dxf) |
+| P19 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-01.dxf](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-01.dxf) |
+| P20 | Rear retainer ring - eight sectors | 2 | [rear-retainer-ring-3-mm-plywood-sector-02-x2.dxf](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-02-x2.dxf) |
+| P21 | Rear retainer ring - eight sectors | 2 | [rear-retainer-ring-3-mm-plywood-sector-03-x2.dxf](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-03-x2.dxf) |
+| P22 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-06.dxf](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-06.dxf) |
+| P23 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-07.dxf](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-07.dxf) |
+| P24 | Rear retainer ring - eight sectors | 1 | [rear-retainer-ring-3-mm-plywood-sector-08.dxf](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-08.dxf) |
+| P25 | Seconds 3 mm plywood front retainer plates | 3 | [seconds-plywood-retainer-plate-1-x3.dxf](../exports/Fusion/dxf/seconds-plywood-retainer-plate-1-x3.dxf) |
+| P26 | Seconds gear - 3 mm plywood bearing track | 1 | [seconds-gear-3-mm-plywood-track-sector-01.dxf](../exports/Fusion/dxf/seconds-gear-3-mm-plywood-track-sector-01.dxf) |
+| P27 | Seconds gear - 3 mm plywood bearing track | 5 | [seconds-gear-3-mm-plywood-track-sector-02-x5.dxf](../exports/Fusion/dxf/seconds-gear-3-mm-plywood-track-sector-02-x5.dxf) |
+| P28 | Stationary shared minute and seconds scale - plywood | 1 | [shared-minute-second-scale-plywood-half-lower.dxf](../exports/Fusion/dxf/shared-minute-second-scale-plywood-half-lower.dxf) |
+| P29 | Stationary shared minute and seconds scale - plywood | 1 | [shared-minute-second-scale-plywood-half-upper.dxf](../exports/Fusion/dxf/shared-minute-second-scale-plywood-half-upper.dxf) |
 
 ## Printed parts
 
@@ -74,114 +74,114 @@ These links are the existing **unmarked** STL files. Recesses and updated export
 
 | ID | Part / Fusion component | Qty | Existing print file |
 | --- | --- | ---: | --- |
-| T001 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders | 49 | [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](../exports/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) |
-| T002 | Motor wire retainers - five 1.4 mm channels | 19 | [motor-wire-retainer-five-groove-saddle-x19.stl](../exports/stl/motor-wire-retainer-five-groove-saddle-x19.stl) |
-| T003 | Motor wire retainers - removable grooved top brackets | 19 | [motor-wire-retainer-removable-top-bracket-x19.stl](../exports/stl/motor-wire-retainer-removable-top-bracket-x19.stl) |
-| T004 | Additional visual idler through-bolt support posts | 2 | [additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl](../exports/stl/additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl) |
-| T005 | Bearing M3 rear-flanged axle sleeves | 4 | [outer-bearing-m3-axle-sleeve-01-x4.stl](../exports/stl/outer-bearing-m3-axle-sleeve-01-x4.stl) |
-| T006 | Bearing M3 inner-race and rear washers | 4 | [outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl](../exports/stl/outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl) |
-| T007 | Bearing inner-race spacers - provisional | 4 | [outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl](../exports/stl/outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl) |
-| T008 | French cleat - clock | 1 | [clock-side-french-cleat-rail.stl](../exports/stl/clock-side-french-cleat-rail.stl) |
-| T009 | French cleat - lower spacers | 1 | [lower-wall-spacer-01.stl](../exports/stl/lower-wall-spacer-01.stl) |
-| T010 | French cleat - lower spacers | 1 | [lower-wall-spacer-02.stl](../exports/stl/lower-wall-spacer-02.stl) |
-| T011 | French cleat - wall | 1 | [wall-side-french-cleat-rail.stl](../exports/stl/wall-side-french-cleat-rail.stl) |
-| T012 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-01.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-01.stl) |
-| T013 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-02.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-02.stl) |
-| T014 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-03.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-03.stl) |
-| T015 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-04.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-04.stl) |
-| T016 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-05.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-05.stl) |
-| T017 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-06.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-06.stl) |
-| T018 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-07.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-07.stl) |
-| T019 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-08.stl](../exports/stl/front-retainer-printed-raised-number-face-sector-08.stl) |
-| T020 | Hour 01h Hall sensor arm - printed | 1 | [hour-01h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-01h-printable-sensor-riser-and-arm.stl) |
-| T021 | Hour 07h Hall sensor arm - printed | 1 | [hour-07h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-07h-printable-sensor-riser-and-arm.stl) |
-| T022 | Hour 13h Hall sensor arm - printed | 1 | [hour-13h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-13h-printable-sensor-riser-and-arm.stl) |
-| T023 | Hour 19h Hall sensor arm - printed | 1 | [hour-19h-printable-sensor-riser-and-arm.stl](../exports/stl/hour-19h-printable-sensor-riser-and-arm.stl) |
-| T024 | Hour gear - printed 60-degree tooth sectors | 5 | [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) |
-| T025 | Hour gear - printed 60-degree tooth sector, hand slot and magnet pocket | 1 | [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) |
-| T026 | Hour gear - printed tooth sectors | 1 | [hour-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/stl/hour-gear-magnet-cover-0.3-mm-printed-disk.stl) |
-| T027 | Hour hand - separate glued part | 1 | [hour-hand-with-integral-mounting-tab.stl](../exports/stl/hour-hand-with-integral-mounting-tab.stl) |
-| T028 | Millisecond 008.333ms Hall sensor arm - printed | 1 | [millisecond-008.333ms-printable-sensor-riser-and-arm.stl](../exports/stl/millisecond-008.333ms-printable-sensor-riser-and-arm.stl) |
-| T029 | Millisecond 258.333ms Hall sensor arm - printed | 1 | [millisecond-258.333ms-printable-sensor-riser-and-arm.stl](../exports/stl/millisecond-258.333ms-printable-sensor-riser-and-arm.stl) |
-| T030 | Millisecond 508.333ms Hall sensor arm - printed | 1 | [millisecond-508.333ms-printable-sensor-riser-and-arm.stl](../exports/stl/millisecond-508.333ms-printable-sensor-riser-and-arm.stl) |
-| T031 | Millisecond 623 bearing posts and rear stops | 3 | [millisecond-623-bearing-posts-and-rear-stops-01-x3.stl](../exports/stl/millisecond-623-bearing-posts-and-rear-stops-01-x3.stl) |
-| T032 | Millisecond 758.333ms Hall sensor arm - printed | 1 | [millisecond-758.333ms-printable-sensor-riser-and-arm.stl](../exports/stl/millisecond-758.333ms-printable-sensor-riser-and-arm.stl) |
-| T033 | Millisecond A - 64T and seconds-input 20T | 2 | [seconds-a-compound-gear-20t-input-and-64t-wheel-x2.stl](../exports/stl/seconds-a-compound-gear-20t-input-and-64t-wheel-x2.stl) |
-| T034 | Millisecond A offset input brackets with captive nuts | 2 | [millisecond-a-offset-input-brackets-with-captive-nuts-33.8x24.8x14.0mm-x2.stl](../exports/stl/millisecond-a-offset-input-brackets-with-captive-nuts-33.8x24.8x14.0mm-x2.stl) |
-| T035 | Millisecond B-E through-bolt support posts | 2 | [millisecond-b-e-through-bolt-support-posts-19.8x14.0x14.0mm-x2.stl](../exports/stl/millisecond-b-e-through-bolt-support-posts-19.8x14.0x14.0mm-x2.stl) |
-| T036 | Millisecond B-E through-bolt support posts | 2 | [millisecond-b-e-through-bolt-support-posts-14.8x14.0x14.0mm-x2.stl](../exports/stl/millisecond-b-e-through-bolt-support-posts-14.8x14.0x14.0mm-x2.stl) |
-| T037 | Millisecond B-E through-bolt support posts | 4 | [millisecond-b-e-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl](../exports/stl/millisecond-b-e-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl) |
-| T038 | Millisecond D - 48T and 20T compound gear | 2 | [millisecond-48t-and-20t-compound-gear-x2.stl](../exports/stl/millisecond-48t-and-20t-compound-gear-x2.stl) |
-| T039 | Millisecond E - 20T output compound gear | 2 | [seconds-e-compound-gear-20t-and-20t-x2.stl](../exports/stl/seconds-e-compound-gear-20t-and-20t-x2.stl) |
-| T040 | Millisecond driven visual idler 50T | 4 | [50t-driven-visual-idler-x4.stl](../exports/stl/50t-driven-visual-idler-x4.stl) |
-| T041 | Millisecond driven visual idler 60T | 2 | [60t-driven-visual-idler-x2.stl](../exports/stl/60t-driven-visual-idler-x2.stl) |
-| T042 | Millisecond gear - 240T printed sectors | 1 | [millisecond-magnet-cover-0.3-mm-printed-disk.stl](../exports/stl/millisecond-magnet-cover-0.3-mm-printed-disk.stl) |
-| T043 | Millisecond gear - 240T printed sectors | 1 | [millisecond-printed-sector-01.stl](../exports/stl/millisecond-printed-sector-01.stl) |
-| T044 | Millisecond gear - 240T printed sectors | 5 | [millisecond-printed-sector-02-x5.stl](../exports/stl/millisecond-printed-sector-02-x5.stl) |
-| T045 | Millisecond train sleeves and thrust washers | 2 | [millisecond-train-sleeves-and-thrust-washers-12.8x5.0x5.0mm-x2.stl](../exports/stl/millisecond-train-sleeves-and-thrust-washers-12.8x5.0x5.0mm-x2.stl) |
-| T046 | Millisecond train sleeves and thrust washers | 2 | [millisecond-train-sleeves-and-thrust-washers-20.4x5.0x5.0mm-x2.stl](../exports/stl/millisecond-train-sleeves-and-thrust-washers-20.4x5.0x5.0mm-x2.stl) |
-| T047 | Visual idler sleeves and washers | 6 | [idler-printed-sleeve-5.0x5.0x3.2mm-x6.stl](../exports/stl/idler-printed-sleeve-5.0x5.0x3.2mm-x6.stl) |
-| T048 | Millisecond train sleeves and thrust washers | 6 | [millisecond-train-sleeves-and-thrust-washers-8.2x5.0x5.0mm-x6.stl](../exports/stl/millisecond-train-sleeves-and-thrust-washers-8.2x5.0x5.0mm-x6.stl) |
-| T049 | Minute 00m30s Hall sensor arm - printed | 1 | [minute-00m30s-printable-sensor-riser-and-arm.stl](../exports/stl/minute-00m30s-printable-sensor-riser-and-arm.stl) |
-| T050 | Minute 15m30s Hall sensor arm - printed | 1 | [minute-15m30s-printable-sensor-riser-and-arm.stl](../exports/stl/minute-15m30s-printable-sensor-riser-and-arm.stl) |
-| T051 | Minute 30m30s Hall sensor arm - printed | 1 | [minute-30m30s-printable-sensor-riser-and-arm.stl](../exports/stl/minute-30m30s-printable-sensor-riser-and-arm.stl) |
-| T052 | Minute 45m30s Hall sensor arm - printed | 1 | [minute-45m30s-printable-sensor-riser-and-arm.stl](../exports/stl/minute-45m30s-printable-sensor-riser-and-arm.stl) |
-| T053 | Minute bearing 1 - 623 and lower race spacer | 1 | [minute-bearing-1-lower-inner-race-spacer.stl](../exports/stl/minute-bearing-1-lower-inner-race-spacer.stl) |
-| T054 | Minute bearing 2 - 623 and lower race spacer | 1 | [minute-bearing-2-lower-inner-race-spacer.stl](../exports/stl/minute-bearing-2-lower-inner-race-spacer.stl) |
-| T055 | Minute bearing 3 - 623 and lower race spacer | 1 | [minute-bearing-3-lower-inner-race-spacer.stl](../exports/stl/minute-bearing-3-lower-inner-race-spacer.stl) |
-| T056 | Minute drive - 360T internal output gear sectors | 1 | [minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl](../exports/stl/minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl) |
-| T057 | Minute drive - 360T internal output gear sectors | 7 | [minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl](../exports/stl/minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl) |
-| T058 | Minute drive - 360T internal output gear sectors | 1 | [minute-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/stl/minute-gear-magnet-cover-0.3-mm-printed-disk.stl) |
-| T059 | Minute drive A - 20T hour pinion and 90T | 2 | [minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl](../exports/stl/minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl) |
-| T060 | Minute drive B - 20T and 96T | 2 | [minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl](../exports/stl/minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl) |
-| T061 | Minute drive C - 21T and 20T | 2 | [minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl](../exports/stl/minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl) |
-| T062 | Minute hand - inward pointer | 1 | [minute-inward-pointer-with-mounting-tab.stl](../exports/stl/minute-inward-pointer-with-mounting-tab.stl) |
-| T063 | Minute rim bearing 1 - through-bolt support | 1 | [minute-bearing-1-through-bolt-support-post.stl](../exports/stl/minute-bearing-1-through-bolt-support-post.stl) |
-| T064 | Minute rim bearing 2 - through-bolt support | 1 | [minute-bearing-2-through-bolt-support-post.stl](../exports/stl/minute-bearing-2-through-bolt-support-post.stl) |
-| T065 | Minute rim bearing 3 - through-bolt support | 1 | [minute-bearing-3-through-bolt-support-post.stl](../exports/stl/minute-bearing-3-through-bolt-support-post.stl) |
-| T066 | Minute train axle A - M3 sleeve and washer | 2 | [minute-train-axle-a-axle-sleeve-x2.stl](../exports/stl/minute-train-axle-a-axle-sleeve-x2.stl) |
-| T067 | Minute train axle A - through-bolt post | 2 | [minute-train-axle-a-through-bolt-support-post-x2.stl](../exports/stl/minute-train-axle-a-through-bolt-support-post-x2.stl) |
-| T068 | Minute train axle B - M3 sleeve and washer | 2 | [minute-train-axle-b-axle-sleeve-x2.stl](../exports/stl/minute-train-axle-b-axle-sleeve-x2.stl) |
-| T069 | Minute train axle B - through-bolt post | 2 | [minute-train-axle-b-through-bolt-support-post-x2.stl](../exports/stl/minute-train-axle-b-through-bolt-support-post-x2.stl) |
-| T070 | Minute train axle C - M3 sleeve and washer | 2 | [minute-train-axle-c-axle-sleeve-x2.stl](../exports/stl/minute-train-axle-c-axle-sleeve-x2.stl) |
-| T071 | Minute train axle C - through-bolt post | 2 | [minute-train-axle-c-through-bolt-support-post-x2.stl](../exports/stl/minute-train-axle-c-through-bolt-support-post-x2.stl) |
-| T072 | Motor pinion - module 1 20 teeth | 4 | [motor-pinion-module-1-20t-x4.stl](../exports/stl/motor-pinion-module-1-20t-x4.stl) |
-| T073 | Optional motor mounting brackets - three positions | 6 | [optional-motor-bracket-09-a-x6.stl](../exports/stl/optional-motor-bracket-09-a-x6.stl) |
-| T074 | Pico center - provisional, split pedestal | 1 | [pico-center-pedestal-east-half.stl](../exports/stl/pico-center-pedestal-east-half.stl) |
-| T075 | Pico center - provisional, split pedestal | 1 | [pico-center-pedestal-west-half.stl](../exports/stl/pico-center-pedestal-west-half.stl) |
-| T076 | Removable east guide, 20 wires | 1 | [pico-wire-guide-east-20-channel.stl](../exports/stl/pico-wire-guide-east-20-channel.stl) |
-| T077 | Removable west guide, 20 wires | 1 | [pico-wire-guide-west-20-channel.stl](../exports/stl/pico-wire-guide-west-20-channel.stl) |
-| T078 | East opposing clamp | 1 | [pico-wire-clamp-east.stl](../exports/stl/pico-wire-clamp-east.stl) |
-| T079 | West opposing clamp | 1 | [pico-wire-clamp-west.stl](../exports/stl/pico-wire-clamp-west.stl) |
-| T080 | Pico center - provisional | 1 | [pico-grooved-wire-fan-deck-with-m2-standoffs.stl](../exports/stl/pico-grooved-wire-fan-deck-with-m2-standoffs.stl) |
-| T081 | Pico wire-fan removable retaining bars | 2 | [pico-wire-fan-removable-retaining-bars-1-x2.stl](../exports/stl/pico-wire-fan-removable-retaining-bars-1-x2.stl) |
-| T082 | Rear axle 3 mm spacer sleeves for splice relief | 5 | [rear-axle-3-mm-spacer-01-x5.stl](../exports/stl/rear-axle-3-mm-spacer-01-x5.stl) |
-| T083 | Rear ring base standoffs | 16 | [rear-retainer-ring-base-standoff-01-x16.stl](../exports/stl/rear-retainer-ring-base-standoff-01-x16.stl) |
-| T084 | Rear splice plates - printed X and paired straight bars | 10 | [seam-crossing-bar-x-200-y-0-outer-radial-x10.stl](../exports/stl/seam-crossing-bar-x-200-y-0-outer-radial-x10.stl) |
-| T085 | Rear splice plates - printed X and paired straight bars | 11 | [x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl](../exports/stl/x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl) |
-| T086 | Scale standoffs - four 9.3 mm printed sleeves | 4 | [scale-standoff-sleeve-01-x4.stl](../exports/stl/scale-standoff-sleeve-01-x4.stl) |
-| T087 | Seconds 00s Hall sensor arm - printed | 1 | [seconds-00s-printable-sensor-riser-and-arm.stl](../exports/stl/seconds-00s-printable-sensor-riser-and-arm.stl) |
-| T088 | Seconds 15s Hall sensor arm - printed | 1 | [seconds-15s-printable-sensor-riser-and-arm.stl](../exports/stl/seconds-15s-printable-sensor-riser-and-arm.stl) |
-| T089 | Seconds 30s Hall sensor arm - printed | 1 | [seconds-30s-printable-sensor-riser-and-arm.stl](../exports/stl/seconds-30s-printable-sensor-riser-and-arm.stl) |
-| T090 | Seconds 45s Hall sensor arm - printed | 1 | [seconds-45s-printable-sensor-riser-and-arm.stl](../exports/stl/seconds-45s-printable-sensor-riser-and-arm.stl) |
-| T091 | Seconds gear - 300T printed sectors | 1 | [seconds-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/stl/seconds-gear-magnet-cover-0.3-mm-printed-disk.stl) |
-| T092 | Seconds gear - 300T printed sectors | 1 | [seconds-gear-printed-sector-01-50-teeth.stl](../exports/stl/seconds-gear-printed-sector-01-50-teeth.stl) |
-| T093 | Seconds gear - 300T printed sectors | 5 | [seconds-gear-printed-sector-02-50-teeth-x5.stl](../exports/stl/seconds-gear-printed-sector-02-50-teeth-x5.stl) |
-| T094 | Seconds hand - inward pointer | 1 | [seconds-inward-pointer-with-mounting-tab.stl](../exports/stl/seconds-inward-pointer-with-mounting-tab.stl) |
-| T095 | Seconds radial bearing posts with rear stops | 3 | [seconds-bearing-post-1-with-rear-axial-stop-x3.stl](../exports/stl/seconds-bearing-post-1-with-rear-axial-stop-x3.stl) |
-| T096 | Seconds train A - 20T input and 64T wheel | 2 | [seconds-a-compound-gear-20t-input-and-64t-wheel-x2-2.stl](../exports/stl/seconds-a-compound-gear-20t-input-and-64t-wheel-x2-2.stl) |
-| T097 | Seconds train B - 50T and 20T compound gear | 4 | [seconds-b-compound-gear-50t-and-20t-x4.stl](../exports/stl/seconds-b-compound-gear-50t-and-20t-x4.stl) |
-| T098 | Seconds train C - 50T and 20T compound gear | 4 | [seconds-c-compound-gear-50t-and-20t-x4.stl](../exports/stl/seconds-c-compound-gear-50t-and-20t-x4.stl) |
-| T099 | Seconds train D - 50T and 20T compound gear | 2 | [seconds-d-compound-gear-50t-and-20t-x2.stl](../exports/stl/seconds-d-compound-gear-50t-and-20t-x2.stl) |
-| T100 | Seconds train E - 20T and 20T compound gear | 2 | [seconds-e-compound-gear-20t-and-20t-x2-2.stl](../exports/stl/seconds-e-compound-gear-20t-and-20t-x2-2.stl) |
-| T101 | Seconds train axle sleeves and thrust washers | 2 | [seconds-a-printed-axle-sleeve-primary-x2.stl](../exports/stl/seconds-a-printed-axle-sleeve-primary-x2.stl) |
-| T102 | Seconds train axle sleeves and thrust washers | 6 | [seconds-b-printed-axle-sleeve-primary-x6.stl](../exports/stl/seconds-b-printed-axle-sleeve-primary-x6.stl) |
-| T103 | Seconds train axle sleeves and thrust washers | 2 | [seconds-e-printed-axle-sleeve-primary-x2.stl](../exports/stl/seconds-e-printed-axle-sleeve-primary-x2.stl) |
-| T104 | Seconds train through-bolt support posts | 2 | [seconds-a-m3-support-post-primary-x2.stl](../exports/stl/seconds-a-m3-support-post-primary-x2.stl) |
-| T105 | Seconds train through-bolt support posts | 2 | [seconds-b-m3-support-post-primary-x2.stl](../exports/stl/seconds-b-m3-support-post-primary-x2.stl) |
-| T106 | Seconds train through-bolt support posts | 2 | [seconds-c-m3-support-post-primary-x2.stl](../exports/stl/seconds-c-m3-support-post-primary-x2.stl) |
-| T107 | Seconds train through-bolt support posts | 4 | [seconds-d-m3-support-post-primary-x4.stl](../exports/stl/seconds-d-m3-support-post-primary-x4.stl) |
-| T108 | Visual idler through-bolt support posts | 4 | [visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl](../exports/stl/visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl) |
+| T001 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders | 49 | [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](../exports/Fusion/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) |
+| T002 | Motor wire retainers - five 1.4 mm channels | 19 | [motor-wire-retainer-five-groove-saddle-x19.stl](../exports/Fusion/stl/motor-wire-retainer-five-groove-saddle-x19.stl) |
+| T003 | Motor wire retainers - removable grooved top brackets | 19 | [motor-wire-retainer-removable-top-bracket-x19.stl](../exports/Fusion/stl/motor-wire-retainer-removable-top-bracket-x19.stl) |
+| T004 | Additional visual idler through-bolt support posts | 2 | [additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl](../exports/Fusion/stl/additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl) |
+| T005 | Bearing M3 rear-flanged axle sleeves | 4 | [outer-bearing-m3-axle-sleeve-01-x4.stl](../exports/Fusion/stl/outer-bearing-m3-axle-sleeve-01-x4.stl) |
+| T006 | Bearing M3 inner-race and rear washers | 4 | [outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl](../exports/Fusion/stl/outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl) |
+| T007 | Bearing inner-race spacers - provisional | 4 | [outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl](../exports/Fusion/stl/outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl) |
+| T008 | French cleat - clock | 1 | [clock-side-french-cleat-rail.stl](../exports/Fusion/stl/clock-side-french-cleat-rail.stl) |
+| T009 | French cleat - lower spacers | 1 | [lower-wall-spacer-01.stl](../exports/Fusion/stl/lower-wall-spacer-01.stl) |
+| T010 | French cleat - lower spacers | 1 | [lower-wall-spacer-02.stl](../exports/Fusion/stl/lower-wall-spacer-02.stl) |
+| T011 | French cleat - wall | 1 | [wall-side-french-cleat-rail.stl](../exports/Fusion/stl/wall-side-french-cleat-rail.stl) |
+| T012 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-01.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-01.stl) |
+| T013 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-02.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-02.stl) |
+| T014 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-03.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-03.stl) |
+| T015 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-04.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-04.stl) |
+| T016 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-05.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-05.stl) |
+| T017 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-06.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-06.stl) |
+| T018 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-07.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-07.stl) |
+| T019 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-08.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-08.stl) |
+| T020 | Hour 01h Hall sensor arm - printed | 1 | [hour-01h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-01h-printable-sensor-riser-and-arm.stl) |
+| T021 | Hour 07h Hall sensor arm - printed | 1 | [hour-07h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-07h-printable-sensor-riser-and-arm.stl) |
+| T022 | Hour 13h Hall sensor arm - printed | 1 | [hour-13h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-13h-printable-sensor-riser-and-arm.stl) |
+| T023 | Hour 19h Hall sensor arm - printed | 1 | [hour-19h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-19h-printable-sensor-riser-and-arm.stl) |
+| T024 | Hour gear - printed 60-degree tooth sectors | 5 | [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) |
+| T025 | Hour gear - printed 60-degree tooth sector, hand slot and magnet pocket | 1 | [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) |
+| T026 | Hour gear - printed tooth sectors | 1 | [hour-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/Fusion/stl/hour-gear-magnet-cover-0.3-mm-printed-disk.stl) |
+| T027 | Hour hand - separate glued part | 1 | [hour-hand-with-integral-mounting-tab.stl](../exports/Fusion/stl/hour-hand-with-integral-mounting-tab.stl) |
+| T028 | Millisecond 008.333ms Hall sensor arm - printed | 1 | [millisecond-008.333ms-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/millisecond-008.333ms-printable-sensor-riser-and-arm.stl) |
+| T029 | Millisecond 258.333ms Hall sensor arm - printed | 1 | [millisecond-258.333ms-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/millisecond-258.333ms-printable-sensor-riser-and-arm.stl) |
+| T030 | Millisecond 508.333ms Hall sensor arm - printed | 1 | [millisecond-508.333ms-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/millisecond-508.333ms-printable-sensor-riser-and-arm.stl) |
+| T031 | Millisecond 623 bearing posts and rear stops | 3 | [millisecond-623-bearing-posts-and-rear-stops-01-x3.stl](../exports/Fusion/stl/millisecond-623-bearing-posts-and-rear-stops-01-x3.stl) |
+| T032 | Millisecond 758.333ms Hall sensor arm - printed | 1 | [millisecond-758.333ms-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/millisecond-758.333ms-printable-sensor-riser-and-arm.stl) |
+| T033 | Millisecond A - 64T and seconds-input 20T | 2 | [seconds-a-compound-gear-20t-input-and-64t-wheel-x2.stl](../exports/Fusion/stl/seconds-a-compound-gear-20t-input-and-64t-wheel-x2.stl) |
+| T034 | Millisecond A offset input brackets with captive nuts | 2 | [millisecond-a-offset-input-brackets-with-captive-nuts-33.8x24.8x14.0mm-x2.stl](../exports/Fusion/stl/millisecond-a-offset-input-brackets-with-captive-nuts-33.8x24.8x14.0mm-x2.stl) |
+| T035 | Millisecond B-E through-bolt support posts | 2 | [millisecond-b-e-through-bolt-support-posts-19.8x14.0x14.0mm-x2.stl](../exports/Fusion/stl/millisecond-b-e-through-bolt-support-posts-19.8x14.0x14.0mm-x2.stl) |
+| T036 | Millisecond B-E through-bolt support posts | 2 | [millisecond-b-e-through-bolt-support-posts-14.8x14.0x14.0mm-x2.stl](../exports/Fusion/stl/millisecond-b-e-through-bolt-support-posts-14.8x14.0x14.0mm-x2.stl) |
+| T037 | Millisecond B-E through-bolt support posts | 4 | [millisecond-b-e-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl](../exports/Fusion/stl/millisecond-b-e-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl) |
+| T038 | Millisecond D - 48T and 20T compound gear | 2 | [millisecond-48t-and-20t-compound-gear-x2.stl](../exports/Fusion/stl/millisecond-48t-and-20t-compound-gear-x2.stl) |
+| T039 | Millisecond E - 20T output compound gear | 2 | [seconds-e-compound-gear-20t-and-20t-x2.stl](../exports/Fusion/stl/seconds-e-compound-gear-20t-and-20t-x2.stl) |
+| T040 | Millisecond driven visual idler 50T | 4 | [50t-driven-visual-idler-x4.stl](../exports/Fusion/stl/50t-driven-visual-idler-x4.stl) |
+| T041 | Millisecond driven visual idler 60T | 2 | [60t-driven-visual-idler-x2.stl](../exports/Fusion/stl/60t-driven-visual-idler-x2.stl) |
+| T042 | Millisecond gear - 240T printed sectors | 1 | [millisecond-magnet-cover-0.3-mm-printed-disk.stl](../exports/Fusion/stl/millisecond-magnet-cover-0.3-mm-printed-disk.stl) |
+| T043 | Millisecond gear - 240T printed sectors | 1 | [millisecond-printed-sector-01.stl](../exports/Fusion/stl/millisecond-printed-sector-01.stl) |
+| T044 | Millisecond gear - 240T printed sectors | 5 | [millisecond-printed-sector-02-x5.stl](../exports/Fusion/stl/millisecond-printed-sector-02-x5.stl) |
+| T045 | Millisecond train sleeves and thrust washers | 2 | [millisecond-train-sleeves-and-thrust-washers-12.8x5.0x5.0mm-x2.stl](../exports/Fusion/stl/millisecond-train-sleeves-and-thrust-washers-12.8x5.0x5.0mm-x2.stl) |
+| T046 | Millisecond train sleeves and thrust washers | 2 | [millisecond-train-sleeves-and-thrust-washers-20.4x5.0x5.0mm-x2.stl](../exports/Fusion/stl/millisecond-train-sleeves-and-thrust-washers-20.4x5.0x5.0mm-x2.stl) |
+| T047 | Visual idler sleeves and washers | 6 | [idler-printed-sleeve-5.0x5.0x3.2mm-x6.stl](../exports/Fusion/stl/idler-printed-sleeve-5.0x5.0x3.2mm-x6.stl) |
+| T048 | Millisecond train sleeves and thrust washers | 6 | [millisecond-train-sleeves-and-thrust-washers-8.2x5.0x5.0mm-x6.stl](../exports/Fusion/stl/millisecond-train-sleeves-and-thrust-washers-8.2x5.0x5.0mm-x6.stl) |
+| T049 | Minute 00m30s Hall sensor arm - printed | 1 | [minute-00m30s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/minute-00m30s-printable-sensor-riser-and-arm.stl) |
+| T050 | Minute 15m30s Hall sensor arm - printed | 1 | [minute-15m30s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/minute-15m30s-printable-sensor-riser-and-arm.stl) |
+| T051 | Minute 30m30s Hall sensor arm - printed | 1 | [minute-30m30s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/minute-30m30s-printable-sensor-riser-and-arm.stl) |
+| T052 | Minute 45m30s Hall sensor arm - printed | 1 | [minute-45m30s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/minute-45m30s-printable-sensor-riser-and-arm.stl) |
+| T053 | Minute bearing 1 - 623 and lower race spacer | 1 | [minute-bearing-1-lower-inner-race-spacer.stl](../exports/Fusion/stl/minute-bearing-1-lower-inner-race-spacer.stl) |
+| T054 | Minute bearing 2 - 623 and lower race spacer | 1 | [minute-bearing-2-lower-inner-race-spacer.stl](../exports/Fusion/stl/minute-bearing-2-lower-inner-race-spacer.stl) |
+| T055 | Minute bearing 3 - 623 and lower race spacer | 1 | [minute-bearing-3-lower-inner-race-spacer.stl](../exports/Fusion/stl/minute-bearing-3-lower-inner-race-spacer.stl) |
+| T056 | Minute drive - 360T internal output gear sectors | 1 | [minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl](../exports/Fusion/stl/minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl) |
+| T057 | Minute drive - 360T internal output gear sectors | 7 | [minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl](../exports/Fusion/stl/minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl) |
+| T058 | Minute drive - 360T internal output gear sectors | 1 | [minute-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/Fusion/stl/minute-gear-magnet-cover-0.3-mm-printed-disk.stl) |
+| T059 | Minute drive A - 20T hour pinion and 90T | 2 | [minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl](../exports/Fusion/stl/minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl) |
+| T060 | Minute drive B - 20T and 96T | 2 | [minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl](../exports/Fusion/stl/minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl) |
+| T061 | Minute drive C - 21T and 20T | 2 | [minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl](../exports/Fusion/stl/minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl) |
+| T062 | Minute hand - inward pointer | 1 | [minute-inward-pointer-with-mounting-tab.stl](../exports/Fusion/stl/minute-inward-pointer-with-mounting-tab.stl) |
+| T063 | Minute rim bearing 1 - through-bolt support | 1 | [minute-bearing-1-through-bolt-support-post.stl](../exports/Fusion/stl/minute-bearing-1-through-bolt-support-post.stl) |
+| T064 | Minute rim bearing 2 - through-bolt support | 1 | [minute-bearing-2-through-bolt-support-post.stl](../exports/Fusion/stl/minute-bearing-2-through-bolt-support-post.stl) |
+| T065 | Minute rim bearing 3 - through-bolt support | 1 | [minute-bearing-3-through-bolt-support-post.stl](../exports/Fusion/stl/minute-bearing-3-through-bolt-support-post.stl) |
+| T066 | Minute train axle A - M3 sleeve and washer | 2 | [minute-train-axle-a-axle-sleeve-x2.stl](../exports/Fusion/stl/minute-train-axle-a-axle-sleeve-x2.stl) |
+| T067 | Minute train axle A - through-bolt post | 2 | [minute-train-axle-a-through-bolt-support-post-x2.stl](../exports/Fusion/stl/minute-train-axle-a-through-bolt-support-post-x2.stl) |
+| T068 | Minute train axle B - M3 sleeve and washer | 2 | [minute-train-axle-b-axle-sleeve-x2.stl](../exports/Fusion/stl/minute-train-axle-b-axle-sleeve-x2.stl) |
+| T069 | Minute train axle B - through-bolt post | 2 | [minute-train-axle-b-through-bolt-support-post-x2.stl](../exports/Fusion/stl/minute-train-axle-b-through-bolt-support-post-x2.stl) |
+| T070 | Minute train axle C - M3 sleeve and washer | 2 | [minute-train-axle-c-axle-sleeve-x2.stl](../exports/Fusion/stl/minute-train-axle-c-axle-sleeve-x2.stl) |
+| T071 | Minute train axle C - through-bolt post | 2 | [minute-train-axle-c-through-bolt-support-post-x2.stl](../exports/Fusion/stl/minute-train-axle-c-through-bolt-support-post-x2.stl) |
+| T072 | Motor pinion - module 1 20 teeth | 4 | [motor-pinion-module-1-20t-x4.stl](../exports/Fusion/stl/motor-pinion-module-1-20t-x4.stl) |
+| T073 | Optional motor mounting brackets - three positions | 6 | [optional-motor-bracket-09-a-x6.stl](../exports/Fusion/stl/optional-motor-bracket-09-a-x6.stl) |
+| T074 | Pico center - provisional, split pedestal | 1 | [pico-center-pedestal-east-half.stl](../exports/Fusion/stl/pico-center-pedestal-east-half.stl) |
+| T075 | Pico center - provisional, split pedestal | 1 | [pico-center-pedestal-west-half.stl](../exports/Fusion/stl/pico-center-pedestal-west-half.stl) |
+| T076 | Removable east guide, 20 wires | 1 | [pico-wire-guide-east-20-channel.stl](../exports/Fusion/stl/pico-wire-guide-east-20-channel.stl) |
+| T077 | Removable west guide, 20 wires | 1 | [pico-wire-guide-west-20-channel.stl](../exports/Fusion/stl/pico-wire-guide-west-20-channel.stl) |
+| T078 | East opposing clamp | 1 | [pico-wire-clamp-east.stl](../exports/Fusion/stl/pico-wire-clamp-east.stl) |
+| T079 | West opposing clamp | 1 | [pico-wire-clamp-west.stl](../exports/Fusion/stl/pico-wire-clamp-west.stl) |
+| T080 | Pico center - provisional | 1 | [pico-grooved-wire-fan-deck-with-m2-standoffs.stl](../exports/Fusion/stl/pico-grooved-wire-fan-deck-with-m2-standoffs.stl) |
+| T081 | Pico wire-fan removable retaining bars | 2 | [pico-wire-fan-removable-retaining-bars-1-x2.stl](../exports/Fusion/stl/pico-wire-fan-removable-retaining-bars-1-x2.stl) |
+| T082 | Rear axle 3 mm spacer sleeves for splice relief | 5 | [rear-axle-3-mm-spacer-01-x5.stl](../exports/Fusion/stl/rear-axle-3-mm-spacer-01-x5.stl) |
+| T083 | Rear ring base standoffs | 16 | [rear-retainer-ring-base-standoff-01-x16.stl](../exports/Fusion/stl/rear-retainer-ring-base-standoff-01-x16.stl) |
+| T084 | Rear splice plates - printed X and paired straight bars | 10 | [seam-crossing-bar-x-200-y-0-outer-radial-x10.stl](../exports/Fusion/stl/seam-crossing-bar-x-200-y-0-outer-radial-x10.stl) |
+| T085 | Rear splice plates - printed X and paired straight bars | 11 | [x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl](../exports/Fusion/stl/x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl) |
+| T086 | Scale standoffs - four 9.3 mm printed sleeves | 4 | [scale-standoff-sleeve-01-x4.stl](../exports/Fusion/stl/scale-standoff-sleeve-01-x4.stl) |
+| T087 | Seconds 00s Hall sensor arm - printed | 1 | [seconds-00s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/seconds-00s-printable-sensor-riser-and-arm.stl) |
+| T088 | Seconds 15s Hall sensor arm - printed | 1 | [seconds-15s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/seconds-15s-printable-sensor-riser-and-arm.stl) |
+| T089 | Seconds 30s Hall sensor arm - printed | 1 | [seconds-30s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/seconds-30s-printable-sensor-riser-and-arm.stl) |
+| T090 | Seconds 45s Hall sensor arm - printed | 1 | [seconds-45s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/seconds-45s-printable-sensor-riser-and-arm.stl) |
+| T091 | Seconds gear - 300T printed sectors | 1 | [seconds-gear-magnet-cover-0.3-mm-printed-disk.stl](../exports/Fusion/stl/seconds-gear-magnet-cover-0.3-mm-printed-disk.stl) |
+| T092 | Seconds gear - 300T printed sectors | 1 | [seconds-gear-printed-sector-01-50-teeth.stl](../exports/Fusion/stl/seconds-gear-printed-sector-01-50-teeth.stl) |
+| T093 | Seconds gear - 300T printed sectors | 5 | [seconds-gear-printed-sector-02-50-teeth-x5.stl](../exports/Fusion/stl/seconds-gear-printed-sector-02-50-teeth-x5.stl) |
+| T094 | Seconds hand - inward pointer | 1 | [seconds-inward-pointer-with-mounting-tab.stl](../exports/Fusion/stl/seconds-inward-pointer-with-mounting-tab.stl) |
+| T095 | Seconds radial bearing posts with rear stops | 3 | [seconds-bearing-post-1-with-rear-axial-stop-x3.stl](../exports/Fusion/stl/seconds-bearing-post-1-with-rear-axial-stop-x3.stl) |
+| T096 | Seconds train A - 20T input and 64T wheel | 2 | [seconds-a-compound-gear-20t-input-and-64t-wheel-x2-2.stl](../exports/Fusion/stl/seconds-a-compound-gear-20t-input-and-64t-wheel-x2-2.stl) |
+| T097 | Seconds train B - 50T and 20T compound gear | 4 | [seconds-b-compound-gear-50t-and-20t-x4.stl](../exports/Fusion/stl/seconds-b-compound-gear-50t-and-20t-x4.stl) |
+| T098 | Seconds train C - 50T and 20T compound gear | 4 | [seconds-c-compound-gear-50t-and-20t-x4.stl](../exports/Fusion/stl/seconds-c-compound-gear-50t-and-20t-x4.stl) |
+| T099 | Seconds train D - 50T and 20T compound gear | 2 | [seconds-d-compound-gear-50t-and-20t-x2.stl](../exports/Fusion/stl/seconds-d-compound-gear-50t-and-20t-x2.stl) |
+| T100 | Seconds train E - 20T and 20T compound gear | 2 | [seconds-e-compound-gear-20t-and-20t-x2-2.stl](../exports/Fusion/stl/seconds-e-compound-gear-20t-and-20t-x2-2.stl) |
+| T101 | Seconds train axle sleeves and thrust washers | 2 | [seconds-a-printed-axle-sleeve-primary-x2.stl](../exports/Fusion/stl/seconds-a-printed-axle-sleeve-primary-x2.stl) |
+| T102 | Seconds train axle sleeves and thrust washers | 6 | [seconds-b-printed-axle-sleeve-primary-x6.stl](../exports/Fusion/stl/seconds-b-printed-axle-sleeve-primary-x6.stl) |
+| T103 | Seconds train axle sleeves and thrust washers | 2 | [seconds-e-printed-axle-sleeve-primary-x2.stl](../exports/Fusion/stl/seconds-e-printed-axle-sleeve-primary-x2.stl) |
+| T104 | Seconds train through-bolt support posts | 2 | [seconds-a-m3-support-post-primary-x2.stl](../exports/Fusion/stl/seconds-a-m3-support-post-primary-x2.stl) |
+| T105 | Seconds train through-bolt support posts | 2 | [seconds-b-m3-support-post-primary-x2.stl](../exports/Fusion/stl/seconds-b-m3-support-post-primary-x2.stl) |
+| T106 | Seconds train through-bolt support posts | 2 | [seconds-c-m3-support-post-primary-x2.stl](../exports/Fusion/stl/seconds-c-m3-support-post-primary-x2.stl) |
+| T107 | Seconds train through-bolt support posts | 4 | [seconds-d-m3-support-post-primary-x4.stl](../exports/Fusion/stl/seconds-d-m3-support-post-primary-x4.stl) |
+| T108 | Visual idler through-bolt support posts | 4 | [visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl](../exports/Fusion/stl/visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl) |
 
 ## Purchased hardware and supplies
 

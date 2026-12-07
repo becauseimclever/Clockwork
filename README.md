@@ -27,9 +27,11 @@ cad/
 docs/
   project-spec.md  Design requirements and working parts list
 exports/
-  animation/       Motion previews
-  dxf/             Laser-cutting exports
-  stl/             3D-printing exports
+  Fusion/          Exported Fusion source-derived outputs
+    animation/     Motion previews
+    dxf/           Laser-cutting exports
+    stl/           3D-printing exports
+  FreeCAD/         Native FreeCAD documents and future FreeCAD exports
 firmware/          Firmware and firmware-specific documentation
 LICENSE
 README.md
@@ -76,7 +78,7 @@ The seconds C and D axle screws must be installed before the seconds ring.
 The existing
 [Fusion layout script](cad/fusion/scripts/primary_drive_layout/primary_drive_layout.py)
 represents the superseded NEMA 17 concept, not the new clock layout. There are
-test-print STLs for the pinion and one tooth sector in [exports/stl](exports/stl),
+test-print STLs for the pinion and one tooth sector in [exports/Fusion/stl](exports/Fusion/stl),
 but they predate the alignment lips, the 60-degree hour gear sectors and the
 pinion backlash relief. There are no fabrication-ready
 exports or runnable firmware yet.

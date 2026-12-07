@@ -370,10 +370,10 @@ DXF is 93.3 x 242.0 mm as exported, both within the 200 x 300 mm laser
 envelope. A 60-degree printed sector is 226 x 45 mm along its chord, so it
 must be placed diagonally on a 210 x 210 mm bed, where it takes about
 164 x 164 mm. Current exports are
-[hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf),
-[hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl),
-[hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl)
-and the relieved [motor pinion](../exports/stl/motor-pinion-module-1-20t-x4.stl).
+[hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf),
+[hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl),
+[hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl)
+and the relieved [motor pinion](../exports/Fusion/stl/motor-pinion-module-1-20t-x4.stl).
 The older single-sector and pinion test STLs predate the lips, the 60-degree
 sectors and the backlash relief.
 

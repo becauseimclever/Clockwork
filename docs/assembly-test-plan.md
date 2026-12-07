@@ -8,8 +8,8 @@ revise before committing more material.
 Assembly-order constraints come from the
 [millisecond experiment notes](millisecond-experiment.md), the
 [project specification](project-spec.md) and the
-[hardware list](hardware-bom.md). Files are in [exports/stl](../exports/stl)
-and [exports/dxf](../exports/dxf); see the notes beside them for quantities.
+[hardware list](hardware-bom.md). Files are in [exports/Fusion/stl](../exports/Fusion/stl)
+and [exports/Fusion/dxf](../exports/Fusion/dxf); see the notes beside them for quantities.
 
 ## Stage 0: Parts to have on hand
 
@@ -73,7 +73,7 @@ Run these while the large parts print and cut.
 
 - **Gear mesh:** print one hour-gear tooth sector and the motor pinion. Set the
   200 mm centre distance with a jig, as described in the
-  [tooth-sector test note](../exports/stl/hour-gear-tooth-sector-test-v21.md).
+  [tooth-sector test note](../exports/Fusion/stl/hour-gear-tooth-sector-test-v21.md).
   Check binding and backlash.
 - **Kerf:** cut one small plywood part and measure it. The DXFs are not kerf
   compensated (laser kerf 0.1 mm).
@@ -92,7 +92,7 @@ flat and the glue joint holds.
 
 ### Sectors 1 and 2 test-fit set
 
-The [quarter-assembly exports](../exports/test-fit-sectors-01-02/) are a
+The [quarter-assembly exports](../exports/Fusion/test-fit-sectors-01-02/) are a
 snapshot of saved Fusion v23, plus the 12 overlapping v24 LED wire clips,
 for base sectors 01 and 02 (the upper-right
 quarter, X > 0 and Y > 0). The folder contains only fabrication files:
@@ -117,7 +117,7 @@ and `ENGRAVE` layers on the two scale halves.
 
 ### LED clip fit coupon (v24)
 
-Print one [three-wire LED clip](../exports/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl)
+Print one [three-wire LED clip](../exports/Fusion/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl)
 glue-face down as exported. Check all three 0.8 mm channels with the actual
 insulated 30 AWG wire: the 0.6 mm throats must admit and retain it without
 cutting insulation or needing excessive force. Do not glue all 49 until grip
