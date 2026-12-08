@@ -128,11 +128,11 @@ to the mounted drive. Open the USB serial port for connection, synchronization,
 and fault messages. The last two flash sectors are reserved for redundant
 configuration records; an update checks that the binary does not overlap them.
 
-### Motor and Hall sensor bench test
+### Motor, Hall sensor, and RTC bench test
 
-`build/clockwork_hardware_test.uf2` is a standalone proof of concept that does
-not use the clock configuration, Wi-Fi, homing or calibration. After a 2-second
-delay it continuously half-steps the 28BYJ-48 forward on GP16-19 every 3 ms
+`build/clockwork_hardware_test.uf2` is a bench proof of concept; it does not use
+the clock's motion control, homing or calibration. After a 2-second delay it
+continuously half-steps the 28BYJ-48 forward on GP16-19 every 3 ms
 (about 12 s per motor revolution) and polls all 16 A3144 inputs (GP0-15,
 internal pull-ups, active low). The onboard LED is lit while any sensor sees a
 magnet.
@@ -144,8 +144,36 @@ a 3.3 V USB-serial adapter RX and ground. The default UART pins GP0/GP1 are
 used by hour sensors. The motor runs as soon as the delay ends, so keep hands
 clear and disconnect the mechanism if it is not ready to turn.
 
+With power disconnected, wire the Adafruit PCF8523 breakout as follows:
+
+| PCF8523 breakout | Pico 2 W |
+| --- | --- |
+| VCC | 3V3(OUT), physical pin 36 |
+| GND | GND, for example physical pin 33 |
+| SDA | GP26, physical pin 31 |
+| SCL | GP27, physical pin 32 |
+| SQW | Leave unconnected |
+
+Power the breakout from **3.3 V**, not 5 V, so its I2C signals are safe for
+the Pico. Install a suitable coin cell for backup timekeeping; a coin cell
+does not replace the VCC and GND connections.
+
+The POC reuses the saved Wi-Fi/NTP configuration and the open setup portal
+described above. If no configuration is saved, connect to **Clockwork Setup**,
+open `http://192.168.4.1/`, and save the network and NTP settings; the Pico
+restarts after saving. The portal is **unencrypted and unauthenticated**:
+nearby users can change settings and observe submitted Wi-Fi credentials.
+After each successful NTP synchronization, the POC sets the RTC to **UTC**,
+enables battery switchover, and reports RTC time over USB and UART. It retries
+failed RTC writes. A stopped oscillator, invalid time, or I2C failure is
+reported rather than treated as valid time. The RTC is read while offline,
+but this bench test does not use it to control the motor or synchronize the
+production firmware. Sensor changes can be missed while networking, I2C, or
+serial output is being handled.
+
 Host-side simulations cover form validation, DHCP/DNS/HTTP, NTP responses,
-motor/sensor behavior and millisecond sensor event handling. With a native C
+motor/sensor behavior, millisecond sensor event handling, and RTC register
+handling. With a native C
 compiler and CMake:
 
 ```sh

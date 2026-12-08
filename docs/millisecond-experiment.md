@@ -189,17 +189,22 @@ The printed deck has 40 grooves on 2.54 mm pitch, 1.5 mm wide and 1.2 mm
 deep, for the measured 1.25 mm insulated wire. Removable bars retain the
 straight wire-fan references; the modeled nominal compression is 0.05 mm.
 A two-piece 3 mm plywood lower cover forms an underside storage cavity.
-Four integral 3 mm thick radial spokes on the pedestal halves replace the separate
-spacing sleeves. The four M3 x 30 keeper screws also fasten the shared scale,
-as described above, and align the deck to the pedestal; no glue is specified.
+Four integral 3 mm thick spokes on the pedestal halves replace the separate
+spacing sleeves. Following breakage during build-plate removal, T074 and T075
+have straight bars in the z 29-32 mm layer, forming an H in top view instead
+of diagonal arms. Each bar is 12.2 mm wide in Y, with rounded keeper eyelets
+preserved. The existing top and bottom levels are unchanged so the plywood
+cover remains below the bars and the deck sits flush.
+The four M3 x 30 keeper screws also fasten the shared scale, as described
+above, and align the deck to the pedestal; no glue is specified.
 The spokes occupy part of the cavity and divide the available space, so wire
 storage and routing still need to be designed around them.
 The pedestal is rectangular: a 26 x 56 mm post (hollow 20 x 50 mm) on a
 32 x 62 x 3 mm base flange with a 45 degree taper. The N/S walls are solid.
-On the +X and -X sides, 50 mm wide gaps are open at the top (z 29-32, the
-3 mm layer between the plywood cover and the deck underside, closed by the
-deck) so the wires enter the pedestal without the plywood in the way. 50 mm
-wide by 5 mm high base exits (z 3-8) on the same sides lead the wires out
+On the +X and -X sides, the H bars reduce the effective top wire-entry
+width from approximately 50 mm to 36.8 mm at z 29-32, the 3 mm layer
+between the plywood cover and the deck underside. The deck closes the top.
+50 mm wide by 5 mm high base exits (z 3-8) on the same sides lead the wires out
 over the base plate. The pedestal floor is open; the plywood base beneath it
 remains solid. Final routing and bends are not yet modeled.
 
@@ -240,8 +245,12 @@ bridge. Print the pedestal halves upside down with the arm tops on the bed.
 Inspect guide and clamp orientation and supports in the slicer, and test the
 grooves and clamping with actual wire before fitting the full set. The base
 flange has a nominal 45-degree taper; only the base exit notches may need
-short bridges, so verify them with the intended
-printer, material and orientation. The revised parts have not been test printed.
+short bridges, so verify them with the intended printer, material and
+orientation. The reinforced halves have not been test printed. Let the bed
+cool and release the parts without prying on the arms; check strength, cover
+fit, wire routing, and base-screw tool access during assembly. The base
+mounting and keeper holes were checked open in the model, but tool access has
+not been validated.
 
 The four-hole mounting choice places plastic and metal near the Pico W
 antenna, despite a shallow recess. It does not satisfy the manufacturer's

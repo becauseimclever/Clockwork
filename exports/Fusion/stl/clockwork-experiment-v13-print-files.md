@@ -117,8 +117,8 @@
 | [minute-train-axle-c-through-bolt-support-post-x2.stl](minute-train-axle-c-through-bolt-support-post-x2.stl) | 2 | 24.8 x 18 x 18 | Minute train axle C - through-bolt post |
 | [motor-pinion-module-1-20t-x4.stl](motor-pinion-module-1-20t-x4.stl) | 4 | 21.6 x 21.6 x 7.3 | Motor pinion - module 1 20 teeth, 0.1 mm flank backlash relief |
 | [optional-motor-bracket-09-a-x6.stl](optional-motor-bracket-09-a-x6.stl) | 6 | 38 x 10 x 4.7 | Optional motor mounting brackets - three positions |
-| [pico-center-pedestal-east-half.stl](pico-center-pedestal-east-half.stl) | 1 | 31 x 63 x 32 | Pico center - provisional, split pedestal |
-| [pico-center-pedestal-west-half.stl](pico-center-pedestal-west-half.stl) | 1 | 31 x 63 x 32 | Pico center - provisional, split pedestal |
+| [pico-center-pedestal-east-t074-h-bars-x1.stl](pico-center-pedestal-east-t074-h-bars-x1.stl) | 1 | 31 x 63 x 32 | T074 east pedestal, marked H-bar revision from Fusion v17 |
+| [pico-center-pedestal-west-t075-h-bars-x1.stl](pico-center-pedestal-west-t075-h-bars-x1.stl) | 1 | 31 x 63 x 32 | T075 west pedestal, marked H-bar revision from Fusion v17 |
 | [pico-wire-guide-east-20-channel.stl](pico-wire-guide-east-20-channel.stl) | 1 | 3.9 x 49.6 x 18 | Removable east guide, 20 wires |
 | [pico-wire-guide-west-20-channel.stl](pico-wire-guide-west-20-channel.stl) | 1 | 3.9 x 49.6 x 18 | Removable west guide, 20 wires |
 | [pico-wire-clamp-east.stl](pico-wire-clamp-east.stl) | 1 | 4.45 x 49.6 x 18 | East opposing clamp |

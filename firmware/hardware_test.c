@@ -5,8 +5,14 @@
 
 #include "hardware/gpio.h"
 #include "hardware/uart.h"
+#include "hardware/watchdog.h"
 #include "pico/cyw43_arch.h"
 #include "pico/stdlib.h"
+
+#include "config.h"
+#include "pcf8523.h"
+#include "portal.h"
+#include "time_sync.h"
 
 /* Bench wiring, independent of the clock firmware configuration. */
 #define MOTOR_PINS { 16, 17, 18, 19 }
@@ -32,6 +38,25 @@ static const char direction_names[4] = {'N', 'E', 'S', 'W'};
 static uint32_t activations[SENSOR_COUNT];
 static volatile uint32_t steps;
 
+typedef enum { NETWORK_OFF, NETWORK_CONNECTING, NETWORK_ONLINE, NETWORK_SETUP } network_state_t;
+static network_state_t network_state;
+static clock_config_t network_config;
+static absolute_time_t connect_deadline;
+
+static void report(const char *format, ...);
+
+static void start_setup(void)
+{
+    cyw43_arch_disable_sta_mode();
+    if (portal_start()) {
+        network_state = NETWORK_SETUP;
+        report("Wi-Fi setup AP: Clockwork Setup, http://192.168.4.1/\r\n");
+    } else {
+        network_state = NETWORK_OFF;
+        report("Wi-Fi setup failed; motor and RTC test continue offline.\r\n");
+    }
+}
+
 static bool step_motor(repeating_timer_t *timer)
 {
     static unsigned sequence;
@@ -53,6 +78,59 @@ static void report(const char *format, ...)
     va_end(args);
     fputs(line, stdout);
     uart_puts(TEST_UART, line);
+}
+
+static void network_start(void)
+{
+    if (!config_load(&network_config)) {
+        start_setup();
+        return;
+    }
+    cyw43_arch_enable_sta_mode();
+    uint32_t auth = network_config.password[0] ? CYW43_AUTH_WPA2_AES_PSK : CYW43_AUTH_OPEN;
+    if (cyw43_arch_wifi_connect_async(network_config.ssid, network_config.password, auth) != 0) {
+        start_setup();
+        return;
+    }
+    network_state = NETWORK_CONNECTING;
+    connect_deadline = make_timeout_time_ms(20000);
+    report("Connecting to configured Wi-Fi.\r\n");
+}
+
+static void network_poll(void)
+{
+    if (network_state == NETWORK_OFF) return;
+    cyw43_arch_poll();
+    time_sync_poll();
+    if (network_state == NETWORK_CONNECTING) {
+        int status = cyw43_tcpip_link_status(&cyw43_state, CYW43_ITF_STA);
+        if (status == CYW43_LINK_UP) {
+            report("Wi-Fi connected; starting NTP.\r\n");
+            time_sync_start(&network_config);
+            network_state = NETWORK_ONLINE;
+        } else if (status < 0 || time_reached(connect_deadline)) {
+            report("Wi-Fi unavailable; starting setup AP.\r\n");
+            start_setup();
+        }
+    } else if (network_state == NETWORK_ONLINE) {
+        if (cyw43_tcpip_link_status(&cyw43_state, CYW43_ITF_STA) != CYW43_LINK_UP) {
+            report("Wi-Fi disconnected; starting setup AP.\r\n");
+            time_sync_stop();
+            start_setup();
+        }
+    } else {
+        clock_config_t updated;
+        if (portal_take_config(&updated)) {
+            report("Configuration saved; restarting in two seconds.\r\n");
+            absolute_time_t deadline = make_timeout_time_ms(2000);
+            while (!time_reached(deadline)) {
+                cyw43_arch_poll();
+                sleep_ms(5);
+            }
+            watchdog_reboot(0, 0, 0);
+            for (;;) tight_loop_contents();
+        }
+    }
 }
 
 static uint16_t read_sensors(void)
@@ -88,7 +166,8 @@ int main(void)
     sleep_ms(2000);
     report("\r\nClockwork hardware test: motor + Hall sensors\r\n");
     bool led_available = cyw43_arch_init() == 0;
-    if (!led_available) report("Onboard LED unavailable: CYW43 init failed.\r\n");
+    if (!led_available) report("Onboard LED and Wi-Fi unavailable: CYW43 init failed.\r\n");
+    pcf8523_init();
 
     for (unsigned i = 0; i < 4; ++i) {
         gpio_init(motor_pins[i]);
@@ -127,8 +206,12 @@ int main(void)
         for (;;) tight_loop_contents();
     }
 
+    if (led_available) network_start();
     uint64_t next_status = time_us_64() + TEST_STATUS_INTERVAL_US;
+    uint64_t next_rtc_attempt = 0;
+    uint32_t rtc_revision = 0;
     for (;;) {
+        network_poll();
         uint64_t now = time_us_64();
         uint16_t active = read_sensors();
         if (active != previous) {
@@ -158,7 +241,31 @@ int main(void)
                    (unsigned long)(total % TEST_HALF_STEPS_PER_REV * 100u /
                                    TEST_HALF_STEPS_PER_REV),
                    text);
+            pcf8523_time_t rtc;
+            pcf8523_result_t result = pcf8523_read(&rtc);
+            if (result == PCF8523_OK) {
+                report("RTC UTC: %04u-%02u-%02u %02u:%02u:%02u\r\n",
+                       rtc.year, rtc.month, rtc.day, rtc.hour, rtc.minute, rtc.second);
+            } else if (result == PCF8523_STOPPED) {
+                report("RTC: oscillator stopped or lost power; awaiting NTP.\r\n");
+            } else if (result == PCF8523_INVALID_TIME) {
+                report("RTC: invalid time or 12-hour mode; awaiting NTP.\r\n");
+            } else {
+                report("RTC: I2C read failed; check wiring and power.\r\n");
+            }
             next_status += TEST_STATUS_INTERVAL_US;
+        }
+        uint32_t revision = time_sync_revision();
+        if (revision != rtc_revision && now >= next_rtc_attempt) {
+            int64_t unix_us;
+            if (time_sync_unix_us(&unix_us) &&
+                pcf8523_set_unix(unix_us / 1000000) == PCF8523_OK) {
+                rtc_revision = revision;
+                report("RTC updated from NTP (UTC).\r\n");
+            } else {
+                report("RTC: NTP update failed; retrying in 5 seconds.\r\n");
+                next_rtc_attempt = now + 5000000u;
+            }
         }
     }
 }

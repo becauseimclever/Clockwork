@@ -38,13 +38,15 @@ pico_enable_stdio_usb(clockwork 1)
 pico_enable_stdio_uart(clockwork 0)
 pico_add_extra_outputs(clockwork)
 
-# Standalone bench POC: steps the motor and reports Hall sensors on UART/USB/LED.
-add_executable(clockwork_hardware_test hardware_test.c)
-set_source_files_properties(hardware_test.c PROPERTIES
+# Bench POC with motor, Hall sensors, RTC, and Wi-Fi setup.
+add_executable(clockwork_hardware_test hardware_test.c pcf8523.c config.c
+    config_parse.c portal.c time_sync.c)
+target_include_directories(clockwork_hardware_test PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
+set_source_files_properties(hardware_test.c pcf8523.c PROPERTIES
     COMPILE_OPTIONS "-Wall;-Wextra;-Wpedantic;-Werror"
 )
 target_link_libraries(clockwork_hardware_test PRIVATE pico_stdlib hardware_uart
-    pico_cyw43_arch_none)
+    hardware_i2c pico_cyw43_arch_lwip_poll pico_rand hardware_flash pico_flash)
 pico_enable_stdio_usb(clockwork_hardware_test 1)
 pico_enable_stdio_uart(clockwork_hardware_test 0)
 pico_add_extra_outputs(clockwork_hardware_test)

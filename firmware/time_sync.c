@@ -20,6 +20,7 @@ static uint32_t generation;
 typedef enum { IDLE, RESOLVING, AWAITING_REPLY } ntp_state_t;
 static ntp_state_t state;
 static bool synchronized;
+static uint32_t sync_revision;
 static uint64_t deadline;
 static uint64_t sync_monotonic_us;
 static int64_t sync_unix_us;
@@ -97,6 +98,7 @@ static void receive_ntp(void *arg, struct udp_pcb *pcb, struct pbuf *p,
     sync_monotonic_us = received_at;
     sync_unix_us = transmitted + (int64_t)(transit / 2);
     synchronized = true;
+    ++sync_revision;
     state = IDLE;
     ++generation;
     deadline = sync_monotonic_us + NTP_UPDATE_US;
@@ -201,4 +203,9 @@ bool time_sync_unix_us(int64_t *result)
     if (!synchronized || result == NULL) return false;
     *result = sync_unix_us + (int64_t)(time_us_64() - sync_monotonic_us);
     return true;
+}
+
+uint32_t time_sync_revision(void)
+{
+    return sync_revision;
 }

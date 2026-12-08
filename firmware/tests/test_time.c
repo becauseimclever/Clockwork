@@ -93,6 +93,7 @@ int main(void)
     response[1] = 16;
     deliver(response, &expected_address);
     assert(!time_sync_unix_us(&actual));
+    assert(time_sync_revision() == 0);
     response[1] = 1;
     response[24] ^= 1;
     deliver(response, &expected_address);
@@ -101,6 +102,7 @@ int main(void)
     now += 200000;
     deliver(response, &expected_address);
     assert(time_sync_unix_us(&actual) && actual == 1704067200600000LL);
+    assert(time_sync_revision() == 1);
     now += 1000000;
     assert(time_sync_unix_us(&actual) && actual == 1704067201600000LL);
     time_sync_stop();
@@ -120,6 +122,7 @@ int main(void)
     memcpy(response + 32, response + 40, 8);
     deliver(response, &expected_address);
     assert(time_sync_unix_us(&actual) && actual == 2085978497000000LL);
+    assert(time_sync_revision() == 2);
     time_sync_stop();
 
     defer_dns = true;

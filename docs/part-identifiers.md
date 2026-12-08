@@ -1,37 +1,49 @@
 # Part identifiers
 
 Working inventory for the editable Fusion copy of `Clockwork - experiment
-v25`, saved as `Clockwork - experiment v5`. Quantities are per clock unless
+v25`, now saved as `Clockwork - experiment v17`. Quantities are per clock unless
 noted. P identifies plywood, T identifies printed parts, and H identifies
 purchased hardware or supplies. Identifiers identify part types, not positions.
 The export inventories are provisional snapshots, so their groupings and
 quantities must still be reconciled with the current model before fabrication.
 
-## Completed plywood labels
+## Plywood labels under review
+
+Use the files linked below, not the older P01/P02 rear-ID DXFs: the older
+files put all entities on layer `0`. The earlier failed P01/P02 emboss
+features have been removed and replaced with verified shallow recesses.
+The linked P03-P10 files supersede the earlier rear-ID exports.
 
 | ID | Part | Qty | Fusion bodies | Fabrication file |
 | --- | --- | ---: | --- | --- |
-| P01 | Front retainer, 3 mm plywood backer, type 1 | 4 | Sectors 01, 03, 05, 07 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p01-rear-id-x4.dxf) |
-| P02 | Front retainer, 3 mm plywood backer, type 2 | 4 | Sectors 02, 04, 06, 08 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p02-rear-id-x4.dxf) |
-| P03 | Base plate, 6.35 mm plywood | 1 | Sector 01 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-01-p03-rear-id.dxf) |
-| P04 | Base plate, 6.35 mm plywood | 1 | Sector 02 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-02-p04-rear-id.dxf) |
-| P05 | Base plate, 6.35 mm plywood | 1 | Sector 03 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-03-p05-rear-id.dxf) |
-| P06 | Base plate, 6.35 mm plywood | 1 | Sector 04 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-04-p06-rear-id.dxf) |
-| P07 | Base plate, 6.35 mm plywood | 1 | Sector 05 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-05-p07-rear-id.dxf) |
-| P08 | Base plate, 6.35 mm plywood | 1 | Sector 06 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-06-p08-rear-id.dxf) |
-| P09 | Base plate, 6.35 mm plywood | 1 | Sector 07 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-07-p09-rear-id.dxf) |
-| P10 | Base plate, 6.35 mm plywood | 1 | Sector 08 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-08-p10-rear-id.dxf) |
+| P01 | Front retainer, 3 mm plywood backer, type 1 | 4 | Sectors 01, 03, 05, 07 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf) |
+| P02 | Front retainer, 3 mm plywood backer, type 2 | 4 | Sectors 02, 04, 06, 08 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf) |
+| P03 | Base plate, 6.35 mm plywood | 1 | Sector 01 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-01-p03-rear-id-verified.dxf) |
+| P04 | Base plate, 6.35 mm plywood | 1 | Sector 02 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-02-p04-rear-id-verified.dxf) |
+| P05 | Base plate, 6.35 mm plywood | 1 | Sector 03 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-03-p05-rear-id-verified.dxf) |
+| P06 | Base plate, 6.35 mm plywood | 1 | Sector 04 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-04-p06-rear-id-verified.dxf) |
+| P07 | Base plate, 6.35 mm plywood | 1 | Sector 05 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-05-p07-rear-id-verified.dxf) |
+| P08 | Base plate, 6.35 mm plywood | 1 | Sector 06 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-06-p08-rear-id-verified.dxf) |
+| P09 | Base plate, 6.35 mm plywood | 1 | Sector 07 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-07-p09-rear-id-verified.dxf) |
+| P10 | Base plate, 6.35 mm plywood | 1 | Sector 08 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-08-p10-rear-id-verified.dxf) |
+| P11 | Bearing tab reinforcement plate, 3 mm plywood | 4 | Plates 01-04 | [Rear-engraved DXF](../exports/Fusion/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf) |
 
 The four backers in each of the P01 and P02 rows match after rotation in the Fusion model. The two
 types are different and alternate around the retainer. Their sector numbers
 are Fusion placement identifiers, not additional fabrication identifiers.
-Each backer and base sector has an editable rear-face identifier sketch in Fusion.
-The DXFs are viewed from the rear and are mirrored and, for some base sectors,
-rotated relative to the original front-view cut-only files. Use `ENGRAVE` for a shallow fill/raster mark with even-odd
-island handling and `CUT` for through cuts; engrave the rear face before
-cutting. Test the 3 mm text and laser settings on scrap. The mark areas were
-checked against the modeled face and nearby geometry, but assembly and
-clearances remain provisional.
+Each backer and base sector has a 3 mm-high identifier recessed 0.2 mm into
+its rear face. The linked DXFs use the same rear-face identifier sketches
+and projected profiles, with one part per file. Engraving contours are closed;
+sampled clearances to the outer profile and holes are at least 6.4 mm for
+P01/P02 and 8.8 mm for P03-P10. Use `ENGRAVE` for a shallow fill/raster
+mark with even-odd island handling and `CUT` for through cuts; engrave the
+rear face before cutting. Test text and laser settings on scrap.
+
+P11 has a 2 mm-high identifier recessed 0.2 mm into each rear face. Its DXF
+contains one rear-view profile with three holes on `CUT` and identifier
+outlines on `ENGRAVE`; make four. The exported profile differs from the
+previous cut file's approximation by less than 0.01 mm, and the identifier
+outlines clear the profile and holes by at least 9 mm.
 
 Except for the explicitly listed small-part body-name labels below, the remaining
 identifiers are assignments only: Fusion placement, clearances and labeled
@@ -43,7 +55,6 @@ These links are the existing **unmarked** cut files. Do not treat them as labele
 
 | ID | Part / Fusion component | Qty | Existing cut file |
 | --- | --- | ---: | --- |
-| P11 | Bearing tab reinforcement plates - 3 mm plywood | 4 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf](../exports/Fusion/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-01-x4.dxf) |
 | P12 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sector | 6 | [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) |
 | P13 | Millisecond 3 mm plywood front retainer plates | 3 | [millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf](../exports/Fusion/dxf/millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf) |
 | P14 | Millisecond gear - 3 mm plywood bearing track | 6 | [millisecond-plywood-track-sector-01-x6.dxf](../exports/Fusion/dxf/millisecond-plywood-track-sector-01-x6.dxf) |
@@ -147,8 +158,8 @@ These links are the existing **unmarked** STL files. Recesses and updated export
 | T071 | Minute train axle C - through-bolt post | 2 | [minute-train-axle-c-through-bolt-support-post-x2.stl](../exports/Fusion/stl/minute-train-axle-c-through-bolt-support-post-x2.stl) |
 | T072 | Motor pinion - module 1 20 teeth | 4 | [motor-pinion-module-1-20t-x4.stl](../exports/Fusion/stl/motor-pinion-module-1-20t-x4.stl) |
 | T073 | Optional motor mounting brackets - three positions | 6 | [optional-motor-bracket-09-a-x6.stl](../exports/Fusion/stl/optional-motor-bracket-09-a-x6.stl) |
-| T074 | Pico center - provisional, split pedestal | 1 | [pico-center-pedestal-east-half.stl](../exports/Fusion/stl/pico-center-pedestal-east-half.stl) |
-| T075 | Pico center - provisional, split pedestal | 1 | [pico-center-pedestal-west-half.stl](../exports/Fusion/stl/pico-center-pedestal-west-half.stl) |
+| T074 | Pico center pedestal, east half | 1 | [H-bar, marked STL](../exports/Fusion/stl/pico-center-pedestal-east-t074-h-bars-x1.stl) |
+| T075 | Pico center pedestal, west half | 1 | [H-bar, marked STL](../exports/Fusion/stl/pico-center-pedestal-west-t075-h-bars-x1.stl) |
 | T076 | Removable east guide, 20 wires | 1 | [pico-wire-guide-east-20-channel.stl](../exports/Fusion/stl/pico-wire-guide-east-20-channel.stl) |
 | T077 | Removable west guide, 20 wires | 1 | [pico-wire-guide-west-20-channel.stl](../exports/Fusion/stl/pico-wire-guide-west-20-channel.stl) |
 | T078 | East opposing clamp | 1 | [pico-wire-clamp-east.stl](../exports/Fusion/stl/pico-wire-clamp-east.stl) |
