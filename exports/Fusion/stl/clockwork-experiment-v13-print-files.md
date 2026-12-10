@@ -1,4 +1,9 @@
-# 3D-print STL files, experiment v13
+# 3D-print STL files
+
+This inventory originated with experiment v13 and includes later replacements.
+The [part identifier inventory](../../../docs/part-identifiers.md) is the
+current source for fabrication quantities and identifier status. Bounding
+boxes below are historical and may not reflect the orientation of replacements.
 
 - Source: Fusion `Clockwork - experiment v13`, saved model. Every body with the
   black-plastic appearance (plus the colored hands, Hall sensor arms and magnet
@@ -20,7 +25,7 @@
   the rest. The clip STL is normalized with the flat glue face on the bed,
   channels upward; it is the exception to the assembly-coordinate exports.
   The 24 floating LED carrier envelopes are references, not printed holders.
-- 108 STL files cover 339 printed parts. Identical parts are exported once; the `-xN` suffix
+- Identical parts are exported once; the `-xN` suffix
   is the quantity to print. Where a count says `x1`, that part is unique or its siblings differ
   slightly (e.g. hole pattern).
 - Binary STL, millimeters, import at 100% scale. Fusion mesh refinement: High.
@@ -39,14 +44,14 @@
   all thrust washers (minute, seconds, millisecond and idler: purchased nylon M3
   washers, 0.95 mm thick), motor and Pico references, and wire references.
   The 6 idler sleeves (5 x 3.2 mm) are printed and included.
-  See [the hardware list](../../docs/hardware-bom.md).
+  See [the hardware list](../../../docs/hardware-bom.md).
 - Provisional design: gear mesh, clearances and strength are unverified.
 
 | File | Qty | Bounding box (mm) | Component |
 | --- | ---: | --- | --- |
 | [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) | 49 | 6 x 8 x 1.7 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders |
-| [motor-wire-retainer-five-groove-saddle-x19.stl](motor-wire-retainer-five-groove-saddle-x19.stl) | 19 | 24 x 8 x 2.6 | Motor wire retainers - five 1.4 mm channels |
-| [motor-wire-retainer-removable-top-bracket-x19.stl](motor-wire-retainer-removable-top-bracket-x19.stl) | 19 | 24 x 8 x 2 | Motor wire retainers - removable grooved top brackets |
+| [motor-wire-retainer-five-groove-saddle-t002-id-x19.stl](motor-wire-retainer-five-groove-saddle-t002-id-x19.stl) | 19 | 24 x 8 x 2.6 | Motor wire retainers - five 1.4 mm channels |
+| [motor-wire-retainer-removable-top-bracket-t003-id-x19.stl](motor-wire-retainer-removable-top-bracket-t003-id-x19.stl) | 19 | 24 x 8 x 2 | Motor wire retainers - removable grooved top brackets |
 | [additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl](additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl) | 2 | 14 x 14 x 9.8 | Additional visual idler through-bolt support posts |
 | [outer-bearing-m3-axle-sleeve-01-x4.stl](outer-bearing-m3-axle-sleeve-01-x4.stl) | 4 | 15.8 x 14 x 14 | Bearing M3 rear-flanged axle sleeves |
 | [outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl](outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl) | 4 | 28 x 28 x 1.5 | Bearing M3 inner-race and rear washers |
@@ -55,14 +60,14 @@
 | [lower-wall-spacer-01.stl](lower-wall-spacer-01.stl) | 1 | 50 x 40 x 15 | French cleat - lower spacers |
 | [lower-wall-spacer-02.stl](lower-wall-spacer-02.stl) | 1 | 50 x 40 x 15 | French cleat - lower spacers |
 | [wall-side-french-cleat-rail.stl](wall-side-french-cleat-rail.stl) | 1 | 200 x 25 x 10 | French cleat - wall |
-| [front-retainer-printed-raised-number-face-sector-01.stl](front-retainer-printed-raised-number-face-sector-01.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-02.stl](front-retainer-printed-raised-number-face-sector-02.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-03.stl](front-retainer-printed-raised-number-face-sector-03.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-04.stl](front-retainer-printed-raised-number-face-sector-04.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-05.stl](front-retainer-printed-raised-number-face-sector-05.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-06.stl](front-retainer-printed-raised-number-face-sector-06.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-07.stl](front-retainer-printed-raised-number-face-sector-07.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
-| [front-retainer-printed-raised-number-face-sector-08.stl](front-retainer-printed-raised-number-face-sector-08.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-01-id-verified.stl](front-retainer-printed-raised-number-face-sector-01-id-verified.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-02-id-verified.stl](front-retainer-printed-raised-number-face-sector-02-id-verified.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-03-id-verified.stl](front-retainer-printed-raised-number-face-sector-03-id-verified.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-04-id-verified.stl](front-retainer-printed-raised-number-face-sector-04-id-verified.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-05-id-verified.stl](front-retainer-printed-raised-number-face-sector-05-id-verified.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-06-id-verified.stl](front-retainer-printed-raised-number-face-sector-06-id-verified.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-07-id-verified.stl](front-retainer-printed-raised-number-face-sector-07-id-verified.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
+| [front-retainer-printed-raised-number-face-sector-08-id-verified.stl](front-retainer-printed-raised-number-face-sector-08-id-verified.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
 | [hour-01h-printable-sensor-riser-and-arm.stl](hour-01h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 01h Hall sensor arm - printed |
 | [hour-07h-printable-sensor-riser-and-arm.stl](hour-07h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 23.72 x 12.41 | Hour 07h Hall sensor arm - printed |
 | [hour-13h-printable-sensor-riser-and-arm.stl](hour-13h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 13h Hall sensor arm - printed |
@@ -96,26 +101,25 @@
 | [minute-15m30s-printable-sensor-riser-and-arm.stl](minute-15m30s-printable-sensor-riser-and-arm.stl) | 1 | 30.9 x 17.88 x 14.22 | Minute 15m30s Hall sensor arm - printed |
 | [minute-30m30s-printable-sensor-riser-and-arm.stl](minute-30m30s-printable-sensor-riser-and-arm.stl) | 1 | 30.9 x 17.88 x 14.22 | Minute 30m30s Hall sensor arm - printed |
 | [minute-45m30s-printable-sensor-riser-and-arm.stl](minute-45m30s-printable-sensor-riser-and-arm.stl) | 1 | 30.9 x 16.75 x 7.5 | Minute 45m30s Hall sensor arm - printed |
-| [minute-bearing-1-lower-inner-race-spacer.stl](minute-bearing-1-lower-inner-race-spacer.stl) | 1 | 4.8 x 4.8 x 1 | Minute bearing 1 - 623 and lower race spacer |
-| [minute-bearing-2-lower-inner-race-spacer.stl](minute-bearing-2-lower-inner-race-spacer.stl) | 1 | 4.8 x 4.8 x 1 | Minute bearing 2 - 623 and lower race spacer |
-| [minute-bearing-3-lower-inner-race-spacer.stl](minute-bearing-3-lower-inner-race-spacer.stl) | 1 | 4.8 x 4.8 x 1 | Minute bearing 3 - 623 and lower race spacer |
-| [minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl](minute-gear-360t-printed-toothed-sector-and-bearing-track-01.stl) | 1 | 141.48 x 72.37 x 10.6 | Minute drive - 360T internal output gear sectors |
-| [minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl](minute-gear-360t-printed-toothed-sector-and-bearing-track-02-x7.stl) | 7 | 141.32 x 72.83 x 10.6 | Minute drive - 360T internal output gear sectors |
-| [minute-gear-magnet-cover-0.3-mm-printed-disk.stl](minute-gear-magnet-cover-0.3-mm-printed-disk.stl) | 1 | 6.15 x 6.15 x 0.3 | Minute drive - 360T internal output gear sectors |
-| [minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl](minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-x2.stl) | 2 | 92 x 92 x 12 | Minute drive A - 20T hour pinion (0.1 mm flank backlash relief) and 90T |
-| [minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl](minute-train-b-compound-gear-20t-and-96t-wheels-x2.stl) | 2 | 98 x 98 x 7.8 | Minute drive B - 20T and 96T |
-| [minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl](minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-x2.stl) | 2 | 22.97 x 22.92 x 9.8 | Minute drive C - 21T and 20T |
+| [minute-bearing-1-lower-race-spacer-t053-name-only-x1.stl](minute-bearing-1-lower-race-spacer-t053-name-only-x1.stl) | 1 | 4.8 x 4.8 x 1 | Minute bearing 1 - 623 and lower race spacer |
+| [minute-bearing-2-lower-race-spacer-t054-name-only-x1.stl](minute-bearing-2-lower-race-spacer-t054-name-only-x1.stl) | 1 | 4.8 x 4.8 x 1 | Minute bearing 2 - 623 and lower race spacer |
+| [minute-bearing-3-lower-race-spacer-t055-name-only-x1.stl](minute-bearing-3-lower-race-spacer-t055-name-only-x1.stl) | 1 | 4.8 x 4.8 x 1 | Minute bearing 3 - 623 and lower race spacer |
+| [minute-gear-toothed-sector-01-t056-id-x1.stl](minute-gear-toothed-sector-01-t056-id-x1.stl) | 1 | 141.48 x 72.37 x 10.6 | Minute drive - 360T internal output gear sectors |
+| [minute-gear-toothed-sector-02-t057-id-x7.stl](minute-gear-toothed-sector-02-t057-id-x7.stl) | 7 | 141.32 x 72.83 x 10.6 | Minute drive - 360T internal output gear sectors |
+| [minute-gear-magnet-cover-t058-name-only-x1.stl](minute-gear-magnet-cover-t058-name-only-x1.stl) | 1 | 6.15 x 6.15 x 0.3 | Minute drive - 360T internal output gear sectors |
+| [minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-t059-id-x2.stl](minute-train-a-compound-gear-20t-hour-pinion-and-90t-wheel-t059-id-x2.stl) | 2 | 92 x 92 x 12 | Minute drive A - 20T hour pinion (0.1 mm flank backlash relief) and 90T |
+| [minute-train-b-compound-gear-20t-and-96t-wheels-t060-id-x2.stl](minute-train-b-compound-gear-20t-and-96t-wheels-t060-id-x2.stl) | 2 | 98 x 98 x 7.8 | Minute drive B - 20T and 96T |
+| [minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-t061-id-x2.stl](minute-train-c-compound-gear-21t-wheel-and-20t-minute-pinion-t061-id-x2.stl) | 2 | 22.97 x 22.92 x 9.8 | Minute drive C - 21T and 20T |
 | [minute-inward-pointer-with-mounting-tab.stl](minute-inward-pointer-with-mounting-tab.stl) | 1 | 81.13 x 28.2 x 25.11 | Minute hand - inward pointer |
-| [minute-bearing-1-through-bolt-support-post.stl](minute-bearing-1-through-bolt-support-post.stl) | 1 | 37.3 x 18 x 18 | Minute rim bearing 1 - through-bolt support |
-| [minute-bearing-2-through-bolt-support-post.stl](minute-bearing-2-through-bolt-support-post.stl) | 1 | 37.3 x 18 x 18 | Minute rim bearing 2 - through-bolt support |
-| [minute-bearing-3-through-bolt-support-post.stl](minute-bearing-3-through-bolt-support-post.stl) | 1 | 37.3 x 18 x 18 | Minute rim bearing 3 - through-bolt support |
-| [minute-train-axle-a-axle-sleeve-x2.stl](minute-train-axle-a-axle-sleeve-x2.stl) | 2 | 12.4 x 5 x 5 | Minute train axle A - M3 sleeve and washer |
-| [minute-train-axle-a-through-bolt-support-post-x2.stl](minute-train-axle-a-through-bolt-support-post-x2.stl) | 2 | 19.8 x 18 x 18 | Minute train axle A - through-bolt post |
-| [minute-train-axle-b-axle-sleeve-x2.stl](minute-train-axle-b-axle-sleeve-x2.stl) | 2 | 8.2 x 5 x 5 | Minute train axle B - M3 sleeve and washer |
-| [minute-train-axle-b-through-bolt-support-post-x2.stl](minute-train-axle-b-through-bolt-support-post-x2.stl) | 2 | 19.8 x 18 x 18 | Minute train axle B - through-bolt post |
-| [minute-train-axle-c-axle-sleeve-x2.stl](minute-train-axle-c-axle-sleeve-x2.stl) | 2 | 10.2 x 5 x 5 | Minute train axle C - M3 sleeve and washer |
-| [minute-train-axle-c-through-bolt-support-post-x2.stl](minute-train-axle-c-through-bolt-support-post-x2.stl) | 2 | 24.8 x 18 x 18 | Minute train axle C - through-bolt post |
-| [motor-pinion-module-1-20t-x4.stl](motor-pinion-module-1-20t-x4.stl) | 4 | 21.6 x 21.6 x 7.3 | Motor pinion - module 1 20 teeth, 0.1 mm flank backlash relief |
+| [minute-bearing-1-support-post-t063-id-x1.stl](minute-bearing-1-support-post-t063-id-x1.stl) | 1 | 37.3 x 18 x 18 | Minute rim bearing 1 - through-bolt support |
+| [minute-bearing-2-support-post-t064-id-x1.stl](minute-bearing-2-support-post-t064-id-x1.stl) | 1 | 37.3 x 18 x 18 | Minute rim bearing 2 - through-bolt support |
+| [minute-bearing-3-support-post-t065-id-x1.stl](minute-bearing-3-support-post-t065-id-x1.stl) | 1 | 37.3 x 18 x 18 | Minute rim bearing 3 - through-bolt support |
+| [minute-train-axle-a-sleeve-name-only-t066-x2.stl](minute-train-axle-a-sleeve-name-only-t066-x2.stl) | 2 | 12.4 x 5 x 5 | Minute train axle A - M3 sleeve and washer |
+| [minute-train-axle-ab-shared-support-post-t067-id-x4.stl](minute-train-axle-ab-shared-support-post-t067-id-x4.stl) | 4 | 19.8 x 18 x 18 | Minute train axles A and B - shared through-bolt post |
+| [minute-train-axle-b-sleeve-name-only-t068-x2.stl](minute-train-axle-b-sleeve-name-only-t068-x2.stl) | 2 | 8.2 x 5 x 5 | Minute train axle B - M3 sleeve and washer |
+| [minute-train-axle-c-sleeve-name-only-t070-x2.stl](minute-train-axle-c-sleeve-name-only-t070-x2.stl) | 2 | 10.2 x 5 x 5 | Minute train axle C - M3 sleeve and washer |
+| [minute-train-axle-c-support-post-t071-through-hole-id-x2.stl](minute-train-axle-c-support-post-t071-through-hole-id-x2.stl) | 2 | 24.8 x 18 x 18 | Minute train axle C - through-bolt post |
+| [motor-pinion-module-1-20t-t072-id-x4.stl](motor-pinion-module-1-20t-t072-id-x4.stl) | 4 | 21.6 x 21.6 x 7.3 | Motor pinion - module 1 20 teeth, 0.1 mm flank backlash relief |
 | [optional-motor-bracket-09-a-x6.stl](optional-motor-bracket-09-a-x6.stl) | 6 | 38 x 10 x 4.7 | Optional motor mounting brackets - three positions |
 | [pico-center-pedestal-east-t074-h-bars-x1.stl](pico-center-pedestal-east-t074-h-bars-x1.stl) | 1 | 31 x 63 x 32 | T074 east pedestal, marked H-bar revision from Fusion v17 |
 | [pico-center-pedestal-west-t075-h-bars-x1.stl](pico-center-pedestal-west-t075-h-bars-x1.stl) | 1 | 31 x 63 x 32 | T075 west pedestal, marked H-bar revision from Fusion v17 |

@@ -95,9 +95,13 @@ flat and the glue joint holds.
 The [quarter-assembly exports](../exports/Fusion/test-fit-sectors-01-02/) are a
 snapshot of saved Fusion v23, plus the 12 overlapping v24 LED wire clips,
 for base sectors 01 and 02 (the upper-right
-quarter, X > 0 and Y > 0). The folder contains only fabrication files:
-111 STL files and 25 DXF files, **one physical part per file**. Print or cut
-each file once, including separately named instances of identical parts.
+quarter, X > 0 and Y > 0). The folder contains 110 STL files and 24 DXF
+files. Print or cut each file once, except cut the
+[minute bearing retainer plate](../exports/Fusion/test-fit-sectors-01-02/dxf/minute-bearing-1-plywood-axial-retainer-plate.dxf)
+twice: it also serves as the identical seconds retainer plate. Print one
+[minute pointer](../exports/Fusion/stl/minute-inward-pointer-with-mounting-tab.stl)
+from the main exports; it is identical to the former test-fit copy. Other
+separately named instances are still required once each.
 
 Whole parts with solid overlap in that quarter are included, not cropped
 pieces: the hour, minute, seconds and millisecond ring sections, front and

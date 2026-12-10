@@ -373,7 +373,7 @@ must be placed diagonally on a 210 x 210 mm bed, where it takes about
 [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf),
 [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl),
 [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl)
-and the relieved [motor pinion](../exports/Fusion/stl/motor-pinion-module-1-20t-x4.stl).
+and the relieved, labeled [motor pinion](../exports/Fusion/stl/motor-pinion-module-1-20t-t072-id-x4.stl).
 The older single-sector and pinion test STLs predate the lips, the 60-degree
 sectors and the backlash relief.
 
@@ -467,6 +467,13 @@ their axle centers and the base; the offset mounting flanges and their
 plates. Five axle centers lie on base-sector seams, so verify how their
 washers clamp the adjoining plywood sectors.
 
+The A, B and C minute-train support posts have continuous 3.4 mm axle holes;
+their unused underside hexagonal recesses have been filled. Axle C's separate
+rear captive-nut pockets in the cleat and spacer are retained.
+The A and B positions use the same T067 post, with an 18 mm diameter base
+6.4 mm thick and a 19.8 mm overall height; make four for both trains.
+The T071 C post remains distinct.
+
 The two C-axle bolts pass through the clock-side cleat and a lower spacer.
 Each existing 6.6 mm diameter, 4 mm deep rear recess continues into a 2 mm
 deep, 5.6 mm across-flats captive-nut pocket. The wall rail has a 7 mm wide
@@ -510,7 +517,8 @@ The speed increase amplifies required input torque and sensitivity to friction
 and backlash. Measure motor torque and validate the complete drive, including
 the seconds stage. The widened minute gear sectors have nominal
 bounding boxes up to approximately 141.5 x 72.9 mm on the 210 x 210 mm bed.
-No manufacturing exports have been made for these parts.
+See the [part inventory](part-identifiers.md) for the status of minute-ring
+fabrication exports.
 
 ### Provisional minute-to-seconds gear train
 

@@ -83,7 +83,8 @@ superseded by the audit in entry 8. Do not reproduce the claimed recesses yet.
 - **Geometry:** The existing `P03` identifier sketch and DXF were retained.
   An actual recess in the body and the DXF geometry have not been verified.
 - **Fusion body:** `P03 Base plate 6.35 mm plywood sector 01`.
-- **Fabrication export:** Existing P03 rear-ID DXF remains:
+- **Fabrication export:** The then-existing P03 rear-ID DXF, later superseded
+  and removed, was:
   `exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-01-p03-rear-id.dxf`.
 - **FreeCAD follow-up:** Apply the body-name prefix and existing P03 rear
   identifier to the sector 01 base plate in `Clockwork_Assembly` when
@@ -311,3 +312,252 @@ superseded by the audit in entry 8. Do not reproduce the claimed recesses yet.
   still require physical testing.
 - **Export:** The quantity-one H-bar STLs linked in the part inventory
   supersede the straight-lip pedestal exports.
+
+### 18. Labeled and showed the next Pico-center parts in Fusion
+
+- **Time:** 2026-12-08 15:38-18:02 -06:00.
+- **Objects:** T076 east 20-wire guide, T077 west 20-wire guide,
+  T078 east opposing clamp, T079 west opposing clamp, T080 Pico center
+  deck, and T081 retaining bars 1-2 in `Pico center - provisional`.
+- **Change:** Prefixed the seven visible solids with their inventory IDs,
+  turned on their body visibility, and saved the Fusion document. The T081
+  retaining-bar occurrence was hidden, so the bars did not appear even though
+  their bodies were on; its parent occurrence is now visible and saved.
+  The two extremely small T076-T079 parts and T081 bars are identified by
+  their Fusion body names only; no geometry was changed.
+- **Verification:** All seven solids are present, solid, and named with T076
+  through T081 prefixes. The T081 parent occurrence is visible, and both
+  retaining bars are now visible across the center deck in the assembly.
+- **FreeCAD follow-up:** Name the corresponding bodies with the same
+  identifiers and visibility. No geometry follow-up is required for this
+  label-and-visibility-only batch.
+
+### 19. Added outer-retainer identifiers in Fusion
+
+- **Time:** 2026-12-08 18:44 -06:00.
+- **Objects:** P19-P24 rear plywood sectors 01, 02, 03, 06, 07, and 08; and
+  T012-T019 printed 24-hour face sectors 01-08.
+- **Change:** Added 3 mm-high, 0.2 mm-deep rear recesses for P19-P24 and
+  verified 0.2 mm identifier recesses for T012-T019. Prefixed the Fusion body
+  names with their IDs, made the printed-face component visible, and saved the
+  model.
+- **Exports:** Created six quantity-aware DXFs with original cut geometry
+  preserved on `CUT` and only identifier contours on `ENGRAVE`; P20 and P21
+  remain quantity two. Refreshed the eight T012-T019 binary STL exports.
+- **Verification:** DXF engraving contours are closed and clear cut profiles
+  and holes by at least 6.0 mm; all source `CUT` geometry is unchanged. The
+  eight exported STL meshes are closed and have no non-manifold edges.
+- **FreeCAD follow-up:** Add the matching identifiers and recesses to P19-P24
+  and T012-T019, preserving the sector orientations.
+
+### 20. Completed hour-ring retainer-group identifiers in Fusion
+
+- **Time:** 2026-12-09.
+- **Objects:** P12 hour gear plywood bearing-track sectors 01-06; T024 printed
+  hour gear tooth sectors 01 and 03-06; T025 tooth sector 02; T026 hour gear
+  magnet cover; and T027 hour hand.
+- **Change:** Prefixed all P12, T024, T025, T026, and T027 Fusion bodies with
+  their part identifiers. Added 3 mm block-form P12 identifier recesses,
+  0.2 mm-deep T024/T025/T027 rear recesses, and retained T026 as a body-name-only
+  extremely-small part.
+- **Verification:** P12 bearing-track sectors remain six solids and the P12
+  recess features are present. T024/T025 tooth-sector recess features and the
+  T027 hand recess feature are present in the active Fusion document.
+- **Fabrication follow-up:** Refresh the P12 quantity-aware DXF and the T024,
+  T025, T027 STL exports. T026 remains name-only and requires no geometry.
+- **FreeCAD follow-up:** Name the corresponding bodies with P12/T024/T025/
+  T026/T027 prefixes and reproduce the shallow recesses after the Fusion
+  exports are verified.
+
+### 21. Refreshed hour-ring fabrication exports
+
+- **Time:** 2026-12-09.
+- **Objects:** P12, T024, T025, T026, and T027.
+- **Change:** Re-exported the T024 representative tooth-sector STL, T025
+  hand-slot/magnet-pocket tooth-sector STL, T026 magnet-cover STL, and T027
+  hour-hand STL from the updated Fusion bodies. Replaced the P12 x6 DXF with
+  a rear-view sector-01 profile containing `CUT` and `ENGRAVE` entity layers.
+- **Verification:** Recession features remain present on P12 sectors 01-06,
+  T024/T025 tooth sectors, and T027; T026 remains name-only. STL exports and
+  the P12 DXF were written to the standard `exports/Fusion/stl` and
+  `exports/Fusion/dxf` directories.
+- **FreeCAD follow-up:** Synchronize the P12/T024/T025/T027 labels and recesses,
+  and retain T026 as a body-name-only identifier.
+
+### 22. Identified hour-retainer outer bearing assemblies
+
+- **Time:** 2026-12-09.
+- **Objects:** T005 rear-flanged M3 axle sleeves, T006 upper inner-race
+  spacers/front axial stops, and T007 lower inner-race spacers/rear axial
+  stops.
+- **Change:** Added T005/T006/T007 prefixes to the four corresponding printed
+  bodies in each assembly, enabled the assemblies and bodies, and added shallow
+  rear identifier recesses.
+- **Exports:** Re-exported and merged the four bodies for each assembly into
+  `outer-bearing-m3-axle-sleeve-01-x4.stl`,
+  `outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl`, and
+  `outer-bearing-lower-inner-race-spacer-and-rear-axial-stop-01-x4.stl`.
+- **FreeCAD follow-up:** Add the matching T005/T006/T007 body names and recessed
+  identifiers to the corresponding outer-bearing parts.
+
+### 23. Identified rear-retainer support standoffs
+
+- **Time:** 2026-12-09.
+- **Objects:** T083 rear ring base standoffs 01-16.
+- **Change:** Added T083 prefixes to all 16 standoff body names, made the
+  standoff assembly and bodies visible, and added 0.2 mm rear T083 recess
+  identifiers.
+- **Export:** Re-exported and merged all 16 updated bodies into
+  `rear-retainer-ring-base-standoff-01-x16.stl`.
+- **FreeCAD follow-up:** Add matching T083 names and shallow recesses to the
+  corresponding rear-ring base standoff objects.
+
+### 24. Show installed motor and outer bearings
+
+- **Time:** 2026-12-09 10:55 -06:00.
+- **Objects:** Original 28BYJ-48 motor reference and four outer 608 bearing
+  envelopes.
+- **Change:** Enabled the motor and bearing occurrence and body visibility;
+  the three optional motor occurrences remain hidden. No geometry changed.
+- **FreeCAD follow-up:** Show the corresponding installed motor and four outer
+  bearing references when synchronizing the assembly view.
+
+### 25. Identified motor pinion and wire retainers
+
+- **Time:** 2026-12-09 11:04 -06:00.
+- **Objects:** T072 20-tooth motor pinion; 19 T002 five-channel saddles and
+  19 T003 removable top brackets across the south, north, west and east routes.
+- **Change:** Prefixed the printed body names and cut 2 mm-high identifiers
+  0.2 mm deep on the pinion's front hub, the saddles' flat undersides, and
+  the brackets' flat exteriors. Enabled the installed pinion and all four
+  retainer routes; the three optional pinion occurrences remain hidden.
+- **Exports:** Re-exported one representative of each type as the quantity-aware
+  T002 x19, T003 x19 and T072 x4 STLs linked from the part inventory.
+- **Verification:** All 39 identifier features are healthy and removed
+  material from their intended solid. The three exported meshes have no
+  unpaired or non-manifold edges. The x4 pinion quantity includes the three
+  optional motors.
+- **FreeCAD follow-up:** Apply the matching names, shallow text recesses and
+  visibility to the corresponding pinion and retainer bodies.
+
+### 26. Identified primary minute-drive gears
+
+- **Time:** 2026-12-09 11:13 -06:00.
+- **Objects:** T059 minute train A compound gear, T060 train B compound gear,
+  and T061 train C compound gear. Each shared component has one occurrence in
+  the primary train and one in the opposite train.
+- **Change:** Prefixed each body name and recessed its 2 mm-high identifier
+  0.2 mm into its rear-facing flat gear face. The text is centered 5.5 mm
+  from the axle center, clear of bores, openings and teeth. Enabled the primary
+  train and its three gear occurrences; the opposite train remains hidden.
+- **Exports:** Exported one labeled solid per STL, with quantity x2 in each
+  filename, as linked in the part inventory.
+- **Verification:** All three text cuts are healthy and removed material from
+  their intended solids. The exports each form one closed mesh without
+  degenerate triangles or non-manifold edges.
+- **FreeCAD follow-up:** Reproduce the three body prefixes and rear-face
+  recesses on both train instances, and show the primary gears for review.
+
+### 27. Identified minute-train axle supports and showed both trains
+
+- **Time:** 2026-12-09 12:00 -06:00.
+- **Objects:** T067, T069 and T071 through-bolt support posts; T066, T068
+  and T070 axle sleeves; and the purchased M3 nylon thrust washers.
+  Each shared component appears once in each minute train.
+- **Change:** Prefixed the printed body names. Recessed 2 mm-high post
+  identifiers 0.2 mm into the underside, centered 6.5 mm in the component's
+  positive Y direction from the axle center. The small sleeves remain
+  name-only, and the purchased washers remain unmarked. Enabled both trains'
+  gear, post, sleeve and washer occurrences.
+- **Exports:** Exported one post or sleeve per quantity-x2 STL, linked from
+  the part inventory. Washer geometry is not included.
+- **Verification:** All three cuts are healthy and removed material from
+  their intended solids. Both trains and their supports are effectively
+  visible. All six exported meshes are single closed solids without
+  degenerate triangles or non-manifold edges.
+- **FreeCAD follow-up:** Apply the matching prefixes and post recesses to
+  the corresponding objects in both trains; keep the sleeves name-only and
+  show the gears and support assemblies.
+
+### 28. Identified minute gear sectors and bearing posts
+
+- **Time:** 2026-12-09 14:59 -06:00.
+- **Objects:** T056 minute gear sector 01, T057 sectors 02-08, the tiny T058
+  magnet cover, and T063-T065 minute-rim bearing support posts.
+- **Change:** Prefixed the printed body names and recessed 2 mm-high text
+  0.2 mm into each gear sector's rear face at radius 184.5 mm and the middle
+  of its 45-degree span, oriented tangentially. Recessed the same size text
+  on each post underside, centered 6.5 mm in positive Y from its axle.
+  The magnet cover remains name-only. Enabled the printed gear sectors,
+  magnet cover, magnet reference and three support posts for review.
+- **Exports:** Exported one labeled representative each for T056 x1 and
+  T057 x7, one unmarked T058 x1 cover, and one labeled STL for each of
+  T063-T065 x1. The plywood backers and bearing assemblies were not changed.
+- **Verification:** All 11 identifier cuts are healthy and removed material
+  from their intended solids. After rotation, T057 sectors 02-08 match by
+  solid intersection. All six exported meshes are single closed solids
+  without degenerate triangles or non-manifold edges.
+- **FreeCAD follow-up:** Apply the matching prefixes, recessed identifiers and
+  visibility to the corresponding minute gear sectors and bearing posts; keep
+  T058 name-only.
+
+### 29. Identified minute plywood and bearing assemblies
+
+- **Time:** 2026-12-09 15:09 -06:00.
+- **Objects:** P15 plywood backer sectors 01-07, P16 sector 08, P17 axial
+  retaining plates 1-3, T053-T055 lower inner-race spacers, and the three
+  purchased 623 bearing references.
+- **Change:** Prefixed the fabricated bodies. Added 3 mm-high identifiers
+  recessed 0.2 mm into the rear of each backer at radius 182.5 mm, centered
+  tangentially in its sector. Added 1.5 mm-high P17 rear recesses 0.2 mm deep,
+  centered 4.6 mm in positive Y from each plate's axle. The 4.8 mm spacers
+  remain name-only, and the purchased bearings remain unmarked. Enabled the
+  backers, retaining plates, spacers and bearings for review.
+- **Exports:** Produced one rear-view, quantity-aware DXF each for P15 x7,
+  P16 x1 and P17 x3, with separate closed `CUT` and `ENGRAVE` contours. Exported
+  one name-only spacer STL each for T053-T055 x1; bearings are not included.
+- **Verification:** All 11 identifier cuts are healthy. The seven P15 sectors
+  and three P17 plates respectively match after alignment. DXF cut profiles
+  match the finished Fusion faces; sampled label clearance is at least 5.9 mm
+  for the backers and 1.3 mm for the plates. All three spacer STLs are single
+  closed meshes without degenerate triangles or non-manifold edges.
+- **FreeCAD follow-up:** Apply the body prefixes and rear-face recesses to
+  the corresponding plywood parts, keep the small spacers name-only, and show
+  the backers, retaining plates and bearing assemblies.
+
+### 30. Removed unused minute-train post nut recesses
+
+- **Time:** 2026-12-09 20:12 -06:00.
+- **Objects:** Shared T067 axle A, T069 axle B and T071 axle C support posts,
+  used in both minute trains.
+- **Change:** Filled the obsolete hexagonal underside recess through each
+  post's foot while retaining a continuous 3.4 mm diameter axle hole and the
+  existing recessed identifier. The separate rear C-axle captive-nut pockets
+  in the cleat and spacer were not changed.
+- **Exports:** Re-exported one labeled, quantity-x2 STL for each post; the
+  part inventory links the new through-hole versions.
+- **Verification:** Each post remains a single solid with a continuous
+  3.4 mm bore and healthy identifier. Added volumes match the hex-pocket
+  area less the round bore, over the corresponding foot height. All three
+  exports are single closed meshes without degenerate or non-manifold edges.
+- **FreeCAD follow-up:** Fill the corresponding hexagonal recesses on both
+  train instances without closing the axle holes; retain the C rear pockets.
+
+### 31. Standardized minute-train A and B support posts
+
+- **Time:** 2026-12-09 20:19 -06:00.
+- **Objects:** Both A and both B minute-train support post instances.
+- **Change:** Increased the A post's 18 mm diameter base thickness from 5.6 to
+  6.4 mm to match B. Renamed and remarked the B post T067, retiring T069.
+  The two native Fusion components retain their assembly placements but now
+  represent the same T067 part, with a continuous 3.4 mm bore.
+- **Export:** Replaced the inventory links for the old T067 and T069 post
+  variants with one labeled T067 STL containing one part; print four.
+  The older variants were subsequently removed during export cleanup.
+- **Verification:** After alignment, the complete A and B solids including
+  their identifier recesses coincide by solid intersection. The added A
+  base material has no modeled interference at either A position. The
+  exported mesh is one closed solid without degenerate or non-manifold edges.
+  This is a nominal CAD check; test the fit of a print.
+- **FreeCAD follow-up:** Standardize all four A/B posts to T067, including
+  the 6.4 mm base, through-hole and T067 marking; retire T069.
