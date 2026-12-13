@@ -5,7 +5,7 @@
 The reset design is a wall-mounted clock with a 500 mm primary gear contact
 diameter. The provisional rear retainer's main ring is 500 mm OD, with
 outboard bearing tabs extending beyond it. A solid circular base plate,
-assembled from laser-cut pieces using bolted plywood splice plates, supports the
+assembled from laser-cut pieces using bolted printed splice plates, supports the
 mechanism. Each laser-cut piece must fit the 200 x 300 mm cutting envelope.
 
 The **5 V 28BYJ-48** motor is mounted to the rear retainer ring for the

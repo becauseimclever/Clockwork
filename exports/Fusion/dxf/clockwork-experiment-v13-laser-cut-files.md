@@ -7,7 +7,7 @@ below are historical and may not reflect the orientation of replacement files.
 
 - Source: Fusion `Clockwork - experiment v13`, saved model. Every body with the
   light-wood appearance, except reference hardware, is exported.
-- The base sectors and Pico cavity cover reflect the pedestal redesign in
+- The base plate and Pico cavity cover reflect the pedestal redesign in
   `Clockwork - experiment v19`.
 - Base sectors 01, 02, 03, 05 and 07 additionally reflect the motor-wire
   retainers in saved `Clockwork - experiment v21`: respectively 10, 1, 7, 10
@@ -28,8 +28,10 @@ below are historical and may not reflect the orientation of replacement files.
   The model opening is 26.4 x 56.4 mm; test the revised fit before cutting.
 - The four pedestal mounting holes moved to (+-20, +-26) mm in base sectors
   02, 03, 06 and 07. Older base and cavity-cover cuts do not match.
-- Fit: every part fits the TwoTrees TS3 200 x 300 mm envelope, with the 250 x 177 mm
-  base plate sectors the largest. Orient them landscape and nest in your laser software.
+- Fit: the new base quarters require the upgraded 12 x 12 inch
+  (304.8 x 304.8 mm) cutting area. The largest is 258 x 258 mm before
+  kerf and machine margins; check actual usable travel and sheet size.
+  The older parts were laid out for the 200 x 300 mm TS3 envelope.
 - Layers: `CUT` (through-cut outlines) and `ENGRAVE` for identifiers or,
   in the scale halves, tick marks and numerals.
   Each `ENGRAVE` shape is a closed outline of the area to fill; use a fill/raster
@@ -42,30 +44,24 @@ below are historical and may not reflect the orientation of replacement files.
   Fill/raster
   `ENGRAVE` with even-odd island handling on the rear face before through
   cutting `CUT`; test the small lettering and laser settings on scrap.
-- The base sectors also have rear-view identifier files:
-  [P03](base-plate-6.35-mm-plywood-sector-01-p03-rear-id-verified.dxf),
-  [P04](base-plate-6.35-mm-plywood-sector-02-p04-rear-id-verified.dxf),
-  [P05](base-plate-6.35-mm-plywood-sector-03-p05-rear-id-verified.dxf),
-  [P06](base-plate-6.35-mm-plywood-sector-04-p06-rear-id-verified.dxf),
-  [P07](base-plate-6.35-mm-plywood-sector-05-p07-rear-id-verified.dxf),
-  [P08](base-plate-6.35-mm-plywood-sector-06-p08-rear-id-verified.dxf),
-  [P09](base-plate-6.35-mm-plywood-sector-07-p09-rear-id-verified.dxf), and
-  [P10](base-plate-6.35-mm-plywood-sector-08-p10-rear-id-verified.dxf), one each.
+- The four new base quarters have rear-view identifier files listed below,
+  one of each. Each quarter carries both former sector IDs.
+  Their 32 obsolete diagonal splice-bolt holes have been removed; the 32
+  fastener holes for the remaining joints and all other modeled holes remain.
   Engrave the rear `ENGRAVE` layer before cutting `CUT`, using the
-  same even-odd fill and scrap test as for the backers.
+  same even-odd fill and scrap test as for the backers. The stepped joints
+  are nominally zero-clearance and are not kerf-compensated: test them in the
+  actual plywood before cutting the set. The old individual-sector LightBurn
+  jobs and the v23 quarter test-fit base DXFs are obsolete for this design.
 - Provisional design: fit, strength and clearances are unverified. See the
   [project specification](../../../docs/project-spec.md).
 
 | File | Qty | Thickness (mm) | Size (mm) | Component |
 | --- | ---: | ---: | --- | --- |
-| [base-plate-6.35-mm-plywood-sector-01-p03-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-01-p03-rear-id-verified.dxf) | 1 | 6.35 | 250.0 x 176.8 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-02-p04-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-02-p04-rear-id-verified.dxf) | 1 | 6.35 | 176.8 x 250.0 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-03-p05-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-03-p05-rear-id-verified.dxf) | 1 | 6.35 | 176.8 x 250.0 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-04-p06-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-04-p06-rear-id-verified.dxf) | 1 | 6.35 | 250.0 x 176.8 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-05-p07-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-05-p07-rear-id-verified.dxf) | 1 | 6.35 | 250.0 x 176.8 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-06-p08-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-06-p08-rear-id-verified.dxf) | 1 | 6.35 | 176.8 x 250.0 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-07-p09-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-07-p09-rear-id-verified.dxf) | 1 | 6.35 | 176.8 x 250.0 | Base plate - eight provisional sectors |
-| [base-plate-6.35-mm-plywood-sector-08-p10-rear-id-verified.dxf](base-plate-6.35-mm-plywood-sector-08-p10-rear-id-verified.dxf) | 1 | 6.35 | 250.0 x 176.8 | Base plate - eight provisional sectors |
+| [base-plate-quarter-p03-p04-x1.dxf](base-plate-quarter-p03-p04-x1.dxf) | 1 | 6.35 | 258 x 258 | Base plate keyed quarter 01 |
+| [base-plate-quarter-p05-p06-x1.dxf](base-plate-quarter-p05-p06-x1.dxf) | 1 | 6.35 | 258 x 258 | Base plate keyed quarter 02 |
+| [base-plate-quarter-p07-p08-x1.dxf](base-plate-quarter-p07-p08-x1.dxf) | 1 | 6.35 | 250 x 250 | Base plate keyed quarter 03 |
+| [base-plate-quarter-p09-p10-x1.dxf](base-plate-quarter-p09-p10-x1.dxf) | 1 | 6.35 | 257 x 250 | Base plate keyed quarter 04 |
 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf](outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf) | 4 | 3 | 49.4 x 40.7 | Bearing tab reinforcement plates - 3 mm plywood |
 | [front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf](front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf) | 4 | 3 | 100.6 x 176.8 | Front retainer - 3 mm plywood backer |
 | [front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf](front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf) | 4 | 3 | 176.8 x 94.4 | Front retainer - 3 mm plywood backer |

@@ -68,10 +68,10 @@ boxes below are historical and may not reflect the orientation of replacements.
 | [front-retainer-printed-raised-number-face-sector-06-id-verified.stl](front-retainer-printed-raised-number-face-sector-06-id-verified.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
 | [front-retainer-printed-raised-number-face-sector-07-id-verified.stl](front-retainer-printed-raised-number-face-sector-07-id-verified.stl) | 1 | 169.62 x 122.21 x 2.8 | Front retainer - printed 24 hour face |
 | [front-retainer-printed-raised-number-face-sector-08-id-verified.stl](front-retainer-printed-raised-number-face-sector-08-id-verified.stl) | 1 | 184.82 x 75.46 x 2.8 | Front retainer - printed 24 hour face |
-| [hour-01h-printable-sensor-riser-and-arm.stl](hour-01h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 01h Hall sensor arm - printed |
-| [hour-07h-printable-sensor-riser-and-arm.stl](hour-07h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 23.72 x 12.41 | Hour 07h Hall sensor arm - printed |
-| [hour-13h-printable-sensor-riser-and-arm.stl](hour-13h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 13h Hall sensor arm - printed |
-| [hour-19h-printable-sensor-riser-and-arm.stl](hour-19h-printable-sensor-riser-and-arm.stl) | 1 | 24.7 x 22.75 x 7.5 | Hour 19h Hall sensor arm - printed |
+| [hour-01h-sensor-riser-and-arm-t020-id-x1.stl](hour-01h-sensor-riser-and-arm-t020-id-x1.stl) | 1 | 24.7 x 22.75 x 7.5 | T020 hour 01h Hall sensor arm - printed |
+| [hour-07h-sensor-riser-and-arm-t021-id-x1.stl](hour-07h-sensor-riser-and-arm-t021-id-x1.stl) | 1 | 24.7 x 23.72 x 12.41 | T021 hour 07h Hall sensor arm - printed |
+| [hour-13h-sensor-riser-and-arm-t022-id-x1.stl](hour-13h-sensor-riser-and-arm-t022-id-x1.stl) | 1 | 24.7 x 22.75 x 7.5 | T022 hour 13h Hall sensor arm - printed |
+| [hour-19h-sensor-riser-and-arm-t023-id-x1.stl](hour-19h-sensor-riser-and-arm-t023-id-x1.stl) | 1 | 24.7 x 22.75 x 7.5 | T023 hour 19h Hall sensor arm - printed |
 | [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) | 5 | 226 x 44.4 x 5.3 along chord; place diagonally | Hour gear - printed 60-degree tooth sectors (replaced from saved `Clockwork - experiment v5`) |
 | [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) | 1 | 226 x 44.7 x 5.3 along chord; place diagonally | Hour gear - printed 60-degree tooth sector with hand slot and magnet pocket |
 | [hour-gear-magnet-cover-0.3-mm-printed-disk.stl](hour-gear-magnet-cover-0.3-mm-printed-disk.stl) | 1 | 6.15 x 6.15 x 0.3 | Hour gear - printed tooth sectors |
@@ -129,10 +129,10 @@ boxes below are historical and may not reflect the orientation of replacements.
 | [pico-wire-clamp-west.stl](pico-wire-clamp-west.stl) | 1 | 4.45 x 49.6 x 18 | West opposing clamp |
 | [pico-grooved-wire-fan-deck-with-m2-standoffs.stl](pico-grooved-wire-fan-deck-with-m2-standoffs.stl) | 1 | 86 x 86 x 10 | Pico center - provisional |
 | [pico-wire-fan-removable-retaining-bars-1-x2.stl](pico-wire-fan-removable-retaining-bars-1-x2.stl) | 2 | 63 x 6 x 1.5 | Pico wire-fan removable retaining bars |
-| [rear-axle-3-mm-spacer-01-x5.stl](rear-axle-3-mm-spacer-01-x5.stl) | 5 | 6.8 x 6.8 x 3 | Rear axle 3 mm spacer sleeves for splice relief |
+| [rear-axle-3-mm-spacer-02-x3.stl](rear-axle-3-mm-spacer-02-x3.stl) | 3 | 6.8 x 6.8 x 3 | Rear axle 3 mm spacer sleeves for retained splice relief |
 | [rear-retainer-ring-base-standoff-01-x16.stl](rear-retainer-ring-base-standoff-01-x16.stl) | 16 | 25 x 16 x 16 | Rear ring base standoffs |
-| [seam-crossing-bar-x-200-y-0-outer-radial-x10.stl](seam-crossing-bar-x-200-y-0-outer-radial-x10.stl) | 10 | 40 x 13 x 3 | Rear splice plates - printed X and paired straight bars |
-| [x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl](x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl) | 11 | 40 x 40 x 3 | Rear splice plates - printed X and paired straight bars |
+| [seam-crossing-bar-x-200-y-0-outer-radial-x6.stl](seam-crossing-bar-x-200-y-0-outer-radial-x6.stl) | 6 | 40 x 13 x 3 | Rear splice plates - paired straight bars |
+| [x-shaped-printed-rear-splice-at-seam-x-90-y-0-x5.stl](x-shaped-printed-rear-splice-at-seam-x-90-y-0-x5.stl) | 5 | 40 x 40 x 3 | Rear splice plates - printed X |
 | [scale-standoff-sleeve-01-x4.stl](scale-standoff-sleeve-01-x4.stl) | 4 | 9.3 x 7 x 7 | Scale standoffs - four 9.3 mm printed sleeves |
 | [seconds-00s-printable-sensor-riser-and-arm.stl](seconds-00s-printable-sensor-riser-and-arm.stl) | 1 | 72.98 x 34.5 x 18.98 | Seconds 00s Hall sensor arm - printed |
 | [seconds-15s-printable-sensor-riser-and-arm.stl](seconds-15s-printable-sensor-riser-and-arm.stl) | 1 | 34.5 x 17.93 x 10.86 | Seconds 15s Hall sensor arm - printed |

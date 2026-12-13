@@ -79,8 +79,9 @@ Run these while the large parts print and cut.
   compensated (laser kerf 0.1 mm).
 - **Bearings:** press a 608 into its sleeve and spacer in a reinforcement plate,
   and a 623 into its post.
-- **Splice:** bolt two base sectors with one X plate and one bar. Check the
-  holes and relief notch.
+- **Splice:** test-cut a stepped base-quarter joint in the actual plywood.
+  Check kerf, fit, flatness, hole edge distances and alignment, then bolt it
+  with the existing X plates and bars. The joint remains removable.
 - **Glue joint:** dry-fit two adjacent 60-degree plywood track sectors by their
   dovetail and check that the outside edge is flush; sand the key if it is too
   tight. Then glue one printed gear sector across that seam, using the
@@ -96,7 +97,10 @@ The [quarter-assembly exports](../exports/Fusion/test-fit-sectors-01-02/) are a
 snapshot of saved Fusion v23, plus the 12 overlapping v24 LED wire clips,
 for base sectors 01 and 02 (the upper-right
 quarter, X > 0 and Y > 0). The folder contains 110 STL files and 24 DXF
-files. Print or cut each file once, except cut the
+files. Its two base-sector DXFs and diagonal splice and spacer STLs are
+obsolete: use the current P03-P04 quarter DXF and current splice quantities
+instead. Other parts remain historical snapshots and require
+reconciliation with the current model. Print or cut each applicable file once, except cut the
 [minute bearing retainer plate](../exports/Fusion/test-fit-sectors-01-02/dxf/minute-bearing-1-plywood-axial-retainer-plate.dxf)
 twice: it also serves as the identical seconds retainer plate. Print one
 [minute pointer](../exports/Fusion/stl/minute-inward-pointer-with-mounting-tab.stl)
@@ -116,8 +120,8 @@ STLs are millimeters in assembly coordinates; center and drop each whole
 part onto the print bed. The outer-bearing sleeve includes the v23 rear
 flange and uses an M3 x 30 axle screw. DXFs are millimeters with the
 lower-left of each part at 0,0, uncompensated for kerf: use 6.35 mm plywood
-for the two base sectors and 3 mm for the other parts. Preserve the `CUT`
-and `ENGRAVE` layers on the two scale halves.
+for the current base quarter and 3 mm for the other parts. Preserve the `CUT`
+and `ENGRAVE` layers on the base quarter and the two scale halves.
 
 ### LED clip fit coupon (v24)
 
@@ -145,7 +149,7 @@ Start once Stage 3 passes, running laser and printer in parallel.
 
 | Laser | Print |
 | --- | --- |
-| Eight base plate sectors | 11 X splice plates and 10 bars |
+| Four keyed base plate quarters | 5 X splice plates and 6 bars |
 | Eight rear retainer ring sectors | 16 rear ring base standoffs |
 | Eight front retainer backers | Front retainer number-face sectors |
 | Hour, minute, seconds and millisecond bearing tracks and backers | Matching printed gear sectors |
@@ -153,9 +157,9 @@ Start once Stage 3 passes, running laser and printer in parallel.
 
 ## Stage 5: Assembly order
 
-1. **Base:** bolt the eight sectors together with the X plates and bars,
-   64 x M3 x 14 with heads at the front and washers and nuts behind. Place the
-   five 3 mm axle spacers first. Check flatness.
+1. **Base:** fit the four keyed quarters and bolt them with the retained X plates and bars,
+   32 x M3 x 14 with heads at the front and washers and nuts behind. Place the
+   three remaining 3 mm axle spacers first. Check flatness.
 2. **Clock-side French cleat** (4 x M3 x 25) and the two lower
    spacers.
 3. **Hall mounts**, before the rings and rear retainer block access: hour and

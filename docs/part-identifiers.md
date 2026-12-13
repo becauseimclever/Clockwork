@@ -17,14 +17,10 @@ emboss features were replaced with verified shallow recesses.
 | --- | --- | ---: | --- | --- |
 | P01 | Front retainer, 3 mm plywood backer, type 1 | 4 | Sectors 01, 03, 05, 07 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf) |
 | P02 | Front retainer, 3 mm plywood backer, type 2 | 4 | Sectors 02, 04, 06, 08 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf) |
-| P03 | Base plate, 6.35 mm plywood | 1 | Sector 01 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-01-p03-rear-id-verified.dxf) |
-| P04 | Base plate, 6.35 mm plywood | 1 | Sector 02 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-02-p04-rear-id-verified.dxf) |
-| P05 | Base plate, 6.35 mm plywood | 1 | Sector 03 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-03-p05-rear-id-verified.dxf) |
-| P06 | Base plate, 6.35 mm plywood | 1 | Sector 04 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-04-p06-rear-id-verified.dxf) |
-| P07 | Base plate, 6.35 mm plywood | 1 | Sector 05 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-05-p07-rear-id-verified.dxf) |
-| P08 | Base plate, 6.35 mm plywood | 1 | Sector 06 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-06-p08-rear-id-verified.dxf) |
-| P09 | Base plate, 6.35 mm plywood | 1 | Sector 07 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-07-p09-rear-id-verified.dxf) |
-| P10 | Base plate, 6.35 mm plywood | 1 | Sector 08 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-6.35-mm-plywood-sector-08-p10-rear-id-verified.dxf) |
+| P03-P04 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 01-02 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p03-p04-x1.dxf) |
+| P05-P06 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 03-04 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p05-p06-x1.dxf) |
+| P07-P08 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 05-06 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p07-p08-x1.dxf) |
+| P09-P10 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 07-08 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p09-p10-x1.dxf) |
 | P11 | Bearing tab reinforcement plate, 3 mm plywood | 4 | Plates 01-04 | [Rear-engraved DXF](../exports/Fusion/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf) |
 | P12 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sector | 6 | Sectors 01-06 | [Rear-engraved DXF](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) |
 | P15 | Minute gear, 3 mm plywood backer | 7 | Sectors 01-07 | [Rear-engraved DXF](../exports/Fusion/dxf/minute-gear-plywood-backer-p15-rear-id-x7.dxf) |
@@ -40,11 +36,13 @@ emboss features were replaced with verified shallow recesses.
 The four backers in each of the P01 and P02 rows match after rotation in the Fusion model. The two
 types are different and alternate around the retainer. Their sector numbers
 are Fusion placement identifiers, not additional fabrication identifiers.
-Each backer and base sector has a 3 mm-high identifier recessed 0.2 mm into
-its rear face. The linked DXFs use the same rear-face identifier sketches
+Each backer and each former base sector has a 3 mm-high identifier recessed
+0.2 mm into its rear face. Each new quarter retains both of its former sector
+marks: together they identify the one quarter, not two separate pieces.
+The linked DXFs use the same rear-face identifiers
 and projected profiles, with one part per file. Engraving contours are closed;
 sampled clearances to the outer profile and holes are at least 6.4 mm for
-P01/P02 and 8.8 mm for P03-P10. Use `ENGRAVE` for a shallow fill/raster
+P01/P02 and 8.8 mm for the base quarters. Use `ENGRAVE` for a shallow fill/raster
 mark with even-odd island handling and `CUT` for through cuts; engrave the
 rear face before cutting. Test text and laser settings on scrap.
 
@@ -125,6 +123,10 @@ identified in their body names only; the M3 nylon thrust washers are purchased
 parts and are not included in the STL files. Each support or sleeve STL
 contains one part; print the quantity in the table for each part.
 
+T020-T023 have 1.8 mm-high identifiers recessed 0.2 mm into the side of
+each hour sensor post. Each STL contains one printed arm, without the A3144
+sensor reference; print one of each.
+
 | ID | Part / Fusion component | Qty | Print file |
 | --- | --- | ---: | --- |
 | T001 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders | 49 | [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](../exports/Fusion/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) |
@@ -146,10 +148,10 @@ contains one part; print the quantity in the table for each part.
 | T017 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-06-id-verified.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-06-id-verified.stl) |
 | T018 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-07-id-verified.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-07-id-verified.stl) |
 | T019 | Front retainer - printed 24 hour face | 1 | [front-retainer-printed-raised-number-face-sector-08-id-verified.stl](../exports/Fusion/stl/front-retainer-printed-raised-number-face-sector-08-id-verified.stl) |
-| T020 | Hour 01h Hall sensor arm - printed | 1 | [hour-01h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-01h-printable-sensor-riser-and-arm.stl) |
-| T021 | Hour 07h Hall sensor arm - printed | 1 | [hour-07h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-07h-printable-sensor-riser-and-arm.stl) |
-| T022 | Hour 13h Hall sensor arm - printed | 1 | [hour-13h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-13h-printable-sensor-riser-and-arm.stl) |
-| T023 | Hour 19h Hall sensor arm - printed | 1 | [hour-19h-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/hour-19h-printable-sensor-riser-and-arm.stl) |
+| T020 | Hour 01h Hall sensor arm - printed | 1 | [Labeled arm STL](../exports/Fusion/stl/hour-01h-sensor-riser-and-arm-t020-id-x1.stl) |
+| T021 | Hour 07h Hall sensor arm - printed | 1 | [Labeled arm STL](../exports/Fusion/stl/hour-07h-sensor-riser-and-arm-t021-id-x1.stl) |
+| T022 | Hour 13h Hall sensor arm - printed | 1 | [Labeled arm STL](../exports/Fusion/stl/hour-13h-sensor-riser-and-arm-t022-id-x1.stl) |
+| T023 | Hour 19h Hall sensor arm - printed | 1 | [Labeled arm STL](../exports/Fusion/stl/hour-19h-sensor-riser-and-arm-t023-id-x1.stl) |
 | T024 | Hour gear - printed 60-degree tooth sectors | 5 | [Refreshed STL](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) |
 | T025 | Hour gear - printed 60-degree tooth sector, hand slot and magnet pocket | 1 | [Refreshed STL](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) |
 | T026 | Hour gear - printed tooth sectors | 1 | [Refreshed STL](../exports/Fusion/stl/hour-gear-magnet-cover-0.3-mm-printed-disk.stl) |
@@ -207,10 +209,10 @@ contains one part; print the quantity in the table for each part.
 | T079 | West opposing clamp | 1 | [pico-wire-clamp-west.stl](../exports/Fusion/stl/pico-wire-clamp-west.stl) |
 | T080 | Pico center - provisional | 1 | [pico-grooved-wire-fan-deck-with-m2-standoffs.stl](../exports/Fusion/stl/pico-grooved-wire-fan-deck-with-m2-standoffs.stl) |
 | T081 | Pico wire-fan removable retaining bars | 2 | [pico-wire-fan-removable-retaining-bars-1-x2.stl](../exports/Fusion/stl/pico-wire-fan-removable-retaining-bars-1-x2.stl) |
-| T082 | Rear axle 3 mm spacer sleeves for splice relief | 5 | [rear-axle-3-mm-spacer-01-x5.stl](../exports/Fusion/stl/rear-axle-3-mm-spacer-01-x5.stl) |
+| T082 | Rear axle 3 mm spacer sleeves for splice relief | 3 | [rear-axle-3-mm-spacer-02-x3.stl](../exports/Fusion/stl/rear-axle-3-mm-spacer-02-x3.stl) |
 | T083 | Rear ring base standoffs | 16 | [Refreshed labeled STL](../exports/Fusion/stl/rear-retainer-ring-base-standoff-01-x16.stl) |
-| T084 | Rear splice plates - printed X and paired straight bars | 10 | [seam-crossing-bar-x-200-y-0-outer-radial-x10.stl](../exports/Fusion/stl/seam-crossing-bar-x-200-y-0-outer-radial-x10.stl) |
-| T085 | Rear splice plates - printed X and paired straight bars | 11 | [x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl](../exports/Fusion/stl/x-shaped-printed-rear-splice-at-seam-x-90-y-0-x11.stl) |
+| T084 | Rear splice plates - paired straight bars | 6 | [seam-crossing-bar-x-200-y-0-outer-radial-x6.stl](../exports/Fusion/stl/seam-crossing-bar-x-200-y-0-outer-radial-x6.stl) |
+| T085 | Rear splice plates - printed X | 5 | [x-shaped-printed-rear-splice-at-seam-x-90-y-0-x5.stl](../exports/Fusion/stl/x-shaped-printed-rear-splice-at-seam-x-90-y-0-x5.stl) |
 | T086 | Scale standoffs - four 9.3 mm printed sleeves | 4 | [scale-standoff-sleeve-01-x4.stl](../exports/Fusion/stl/scale-standoff-sleeve-01-x4.stl) |
 | T087 | Seconds 00s Hall sensor arm - printed | 1 | [seconds-00s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/seconds-00s-printable-sensor-riser-and-arm.stl) |
 | T088 | Seconds 15s Hall sensor arm - printed | 1 | [seconds-15s-printable-sensor-riser-and-arm.stl](../exports/Fusion/stl/seconds-15s-printable-sensor-riser-and-arm.stl) |
@@ -247,7 +249,7 @@ empty optional motor brackets. TBD items are not finalized selections.
 | H01 | M3 x 8 socket-head screw | 6 | Optional bracket anchors; motor-ear solution unresolved |
 | H02 | M3 x 10 socket-head screw | 8 | |
 | H03 | M3 x 12 socket-head screw | 4 | |
-| H04 | M3 x 14 socket-head screw | 64 | |
+| H04 | M3 x 14 socket-head screw | 32 | |
 | H05 | M3 x 15 socket-head screw | 4 | |
 | H06 | M3 x 16 socket-head screw | 38 | |
 | H07 | M3 x 20 socket-head screw | 10 | |
@@ -259,8 +261,8 @@ empty optional motor brackets. TBD items are not finalized selections.
 | H13 | M3 x 50 socket-head screw | 9 | |
 | H14 | M3 x 55 socket-head screw | 5 | |
 | H15 | M3 x 60 socket-head screw | 3 | |
-| H16 | M3 hex nut | 218 plus 2 provisional | Motor-ear pair depends on unresolved mount |
-| H17 | 7 x 0.5 mm M3 washer | 159 plus 2 provisional | Motor-ear pair depends on unresolved mount |
+| H16 | M3 hex nut | 186 plus 2 provisional | Motor-ear pair depends on unresolved mount |
+| H17 | 7 x 0.5 mm M3 washer | 127 plus 2 provisional | Motor-ear pair depends on unresolved mount |
 | H18 | 7 x 1 mm M3 washer | 20 | |
 | H19 | 6 x 1 mm M3 washer | 27 | |
 | H20 | 5 x 0.5 mm M3 inner-race washer | 12 | |

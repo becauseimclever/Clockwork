@@ -15,7 +15,8 @@ The v21 motor-wire retainer update adds 19 two-piece retainers for all four
 motor positions: 38 M3 x 16 socket screws, 38 nuts and 38 rear washers.
 These additions are included below; the other joints have not been re-audited.
 
-The counts below combine the documented joints with the v13 Fusion references.
+The counts below combine the documented joints with the v13 Fusion references
+and the later base-quarter splice cleanup.
 Some screws are drawn as separate head and shaft bodies, and some references
 are hidden; neither body count nor visibility alone is a parts count. Screw
 lengths are nominal under-head lengths, in millimeters, for fully threaded
@@ -32,7 +33,7 @@ motor-bracket anchor heads face rearward with nuts forward.
 
 | Joint | Screws | M3 nuts | Notes |
 | --- | --- | ---: | --- |
-| Base splice plates | 64 x M3 x 14 | 64 | 11 printed X plates and 10 printed bars reuse the original 64 fastener locations. |
+| Base splice plates | 32 x M3 x 14 | 32 | Five printed X plates and six printed bars secure the four remaining seams. |
 | Clock-side cleat | 4 x M3 x 25 | 4 | Stock length replaces the former 21 mm candidate; one screw also secures the seconds Hall foot and reuses its cleat nut (no extra nut). |
 | Lower wall spacers | 8 x M3 x 20 | 8 | Rear washers and nuts in recesses. |
 | Rear-retainer standoffs | 16 x M3 x 40 | 16 | Connect rear ring to base. |
@@ -52,7 +53,7 @@ motor-bracket anchor heads face rearward with nuts forward.
 | Scale, wire bars and deck keepers | 4 x M3 x 30 | 4 | These replace the old M3 x 16 keepers; do not add the old screws. |
 | Hall mounts, independent fasteners | 8 x M3 x 35; 4 x M3 x 40; 3 x M3 x 45 | 15 | Four hour and four millisecond at 35; four minute at 40; three seconds at 45. The fourth seconds mount is in the cleat row. |
 | Motor-wire retainers | 38 x M3 x 16 | 38 | Two per removable top bracket, through saddle and 6.35 mm base; standard socket heads forward, washers and nuts rearward. Includes routes for all four motor positions. |
-| **Socket-head candidate subtotal** | **218 screws** | **218** | Includes all three empty additional motor brackets and all four wire routes. |
+| **Socket-head candidate subtotal** | **186 screws** | **186** | Includes all three empty additional motor brackets and all four wire routes. |
 | Original motor ears | **2 x M3 x 8 countersunk references** | 2 | Existing model conflicts with the standard socket-head requirement. Resolve the mount and recheck length; do not treat these countersunk screws as approved. |
 
 ### Consolidated socket-head candidates
@@ -62,7 +63,7 @@ motor-bracket anchor heads face rearward with nuts forward.
 | 8 | 6 | Additional motor-bracket anchors |
 | 10 | 8 | Bearing-tab reinforcement |
 | 12 | 4 | Pico wire clamps |
-| 14 | 64 | Base splices |
+| 14 | 32 | Base splices |
 | 15 | 4 | Pico pedestal |
 | 16 | 38 | Motor-wire retainers |
 | 20 | 10 | 8 lower spacers + 2 millisecond input-bracket anchors |
@@ -74,10 +75,10 @@ motor-bracket anchor heads face rearward with nuts forward.
 | 50 | 9 | 2 minute train + 4 seconds train + 3 millisecond bearings |
 | 55 | 5 | 2 minute train + 3 seconds bearings |
 | 60 | 3 | Minute bearings |
-| **Total** | **218** | Excludes the unresolved original motor-ear screws and M2 Pico screws. |
+| **Total** | **186** | Excludes the unresolved original motor-ear screws and M2 Pico screws. |
 
-Allow **218 M3 hex nuts** for those screws, plus **2 M3 nuts** for the
-original motor ears once that mount is resolved: **220 modeled joint locations**
+Allow **186 M3 hex nuts** for those screws, plus **2 M3 nuts** for the
+original motor ears once that mount is resolved: **188 modeled joint locations**
 in total. The references generally use a 5.5 mm across-flats, 2.4 mm thick
 M3 nut; check the captive pockets and recesses against actual nuts. The pinion
 set screw, if retained, is separate and does not have a modeled nut.
@@ -91,7 +92,7 @@ ordinary thicker or wider M3 washers. Counts are individual pieces.
 
 | Modeled washer | Quantity | Placement |
 | --- | ---: | --- |
-| 7 x 0.5 | 159 | 64 splice, 8 lower spacer, 16 standoff, 8 reinforcement, 7 minute axle/bearing rear, 3 seconds-bearing rear, 15 independent Hall rear, 38 motor-wire retainer rear. |
+| 7 x 0.5 | 127 | 32 splice, 8 lower spacer, 16 standoff, 8 reinforcement, 7 minute axle/bearing rear, 3 seconds-bearing rear, 15 independent Hall rear, 38 motor-wire retainer rear. |
 | 7 x 0.5, motor ears | 2 | Original motor-ear rear washers; retain only if the redesigned socket-head mount needs them. |
 | 7 x 1 | 20 | 4 outer-bearing rear, 10 seconds-train rear, 6 additional motor-bracket anchor heads. |
 | 6 x 1 | 27 | 3 millisecond-bearing rear, 10 millisecond train/bracket rear, 6 idler rear, 4 Pico pedestal rear, 4 scale/deck keeper rear. |
@@ -102,7 +103,7 @@ The four cleat screws and the two minute-train C screws use captive nuts
 without separate rear washers in these references. The 608 front and rear
 inner-race spacers are modeled as printed pieces with integral axial stops,
 not eight additional purchased washers. The original motor-ear washer row is
-separate from the 159-piece subtotal.
+separate from the 127-piece subtotal.
 
 The four outer-bearing axle sleeves have integral 14 mm OD x 2 mm rear
 flanges, which capture the rear plywood at its 8.2 mm holes. The existing

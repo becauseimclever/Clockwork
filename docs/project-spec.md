@@ -19,17 +19,17 @@ The solid base remains behind the open mechanism.
 ## Structure and fabrication
 
 - Assemble a solid, round base plate from multiple laser-cut pieces, joined with
-  bolted plywood splice plates. The assembled plate supports the rest of the
+  bolted printed splice plates. The assembled plate supports the rest of the
   clock.
-- Size each individual laser-cut piece to fit the TwoTrees TS3's 200 x 300 mm
+- The upgraded laser provides a nominal 12 x 12 inch (304.8 x 304.8 mm)
   work envelope. The 500 mm base is smaller than the outboard bearing tabs.
-- The provisional Fusion base is 500 mm in diameter, made of eight 45-degree
-  sectors in nominal 6.35 mm plywood. Each sector's nominal bounding dimensions
-  are approximately 250 x 176.8 mm, fitting the 200 x 300 mm work envelope
-  when oriented appropriately. The pieces meet at the center.
-- The first-pass joint uses two removable 3 mm plywood splice plates behind
-  each seam, with M3 through-bolts and nuts. The base and splice plates have
-  matching nominal clearance holes. A provisional French cleat and lower
+- The provisional Fusion base is 500 mm in diameter, made of four keyed
+  quarters in nominal 6.35 mm plywood. Each merges two former 45-degree
+  sectors and is at most 258 x 258 mm. Stepped joints align the quarters and
+  route around holes near the remaining seams. The pieces meet at the center.
+- The existing removable printed X and bar reinforcements and M3 through-bolts
+  remain modeled, including those now crossing former seams. The base retains
+  their clearance holes. A provisional French cleat and lower
   spacers provide a 15 mm nominal gap behind the plywood. Splice fasteners are
   modeled; verify assembly access, alignment, strength, and flatness.
 - Use M3 hardware for all clock fasteners; wall-rail screws and their drywall
@@ -92,8 +92,8 @@ a validated implementation. Firmware will be designed later; see the
 | --- | --- |
 | 28BYJ-48 stepper motor, 5 V | Selected; verify the actual unit and torque |
 | ULN2003 motor driver | Selected; verify the actual board and wiring |
-| Laser-cut base plate pieces | Eight nominal 6.35 mm plywood sectors modeled; verify for fabrication |
-| Laser-cut base plate joinery | Sixteen provisional 3 mm plywood splice plates modeled; strength and fit TBD |
+| Laser-cut base plate pieces | Four nominal 6.35 mm plywood keyed quarters modeled; verify for fabrication |
+| Base plate joinery | Five printed X splices and six bars retained; joint strength and fit TBD |
 | M3 bolts, washers, and nuts | Provisional candidates and modeled minute-stage axle and support hardware; see the hardware audit below |
 | French cleat and wall supports | Two printed cleat rails and two lower spacers modeled; fasteners and drywall anchors TBD |
 | Rear retainer ring and base standoffs | Eight 3 mm plywood sectors and 16 standoffs modeled; fit and strength TBD |
@@ -110,11 +110,13 @@ a validated implementation. Firmware will be designed later; see the
 
 ## Fusion base model
 
-The provisional base is in Fusion document `Clockwork`, project `Clockwork`,
-folder `Clockwork`, component `Base plate - eight provisional sectors`. Its
-diameter and thickness are driven by `cw_plate_diameter` and
-`cw_plate_thickness`. It consists of a fully constrained sector and a circular
-body pattern. No cut files have been exported.
+The current Fusion document `Clockwork - experiment` has a visible
+`Base plate - four removable keyed quarters` component and retains the
+original eight-sector component hidden. The new base-feature bodies are
+derived copies, not parametrically linked to the old sector pattern or its
+diameter and thickness parameters. Rebuild and re-export the quarters if the
+source geometry changes. The four quantity-one DXFs are in the
+[laser inventory](../exports/Fusion/dxf/clockwork-experiment-v13-laser-cut-files.md).
 
 ### Rear retainer and motor
 
@@ -463,9 +465,11 @@ and glue serve that purpose.
 
 The six train posts and three bearing posts use nine M3 bolts passing through
 their axle centers and the base; the offset mounting flanges and their
-18 holes were removed. Three axle holes also pass through existing rear splice
-plates. Five axle centers lie on base-sector seams, so verify how their
-washers clamp the adjoining plywood sectors.
+18 holes were removed. One bearing axle remains between a pair of rear splice
+bars with a 3 mm spacer; the two A axles now clamp directly to the base.
+The former base-sector seams passed through five axle centers; the new
+quarter seams avoid all modeled base holes. Verify the resulting joints and
+washers in the physical assembly.
 
 The A, B and C minute-train support posts have continuous 3.4 mm axle holes;
 their unused underside hexagonal recesses have been filled. Axle C's separate
@@ -605,14 +609,14 @@ dimensions, plywood thickness, and print before selecting lengths.
 
 | Joint | Count | Nominal clamped material | Candidate bolt | Notes |
 | --- | ---: | --- | --- | --- |
-| Base splice plates | 64 | 6.35 mm base + 3 mm plate | M3 x 14 | Head at front; rear nut, 1.75 mm thread projection and 7.35 mm wall clearance |
+| Base splice plates | 32 | 6.35 mm base + 3 mm plate | M3 x 14 | Head at front; rear nut, 1.75 mm thread projection and 7.35 mm wall clearance |
 | Clock cleat | 4 | 6.35 mm base + 12.3 mm cleat to nut seat | M3 x 25 | Stock length; head bears directly on base front; 2.35 mm nominal thread engagement; the tip protrudes about 3.65 mm past the nut seat, which is acceptable given the rear clearance (verify against the wall rail) |
 | Lower spacers | 8 | 6.35 mm base + 10 mm printed material at recess | M3 x 20 | Front head; rear washer and nut in recess; 0.75 mm thread projection and 1.35 mm wall clearance |
 | Rear-ring standoffs | 16 | 6.35 mm base + 25 mm standoff + 3 mm ring | M3 x 40 | Front head; rear nut, 2.75 mm thread projection and 9.35 mm wall clearance |
 | Bearing-tab reinforcement | 8 | 3 mm ring + 3 mm plate | M3 x 10 | Front head; rear nut and 1.1 mm thread projection |
 | Motor ears to ring tabs | 2 | 3 mm ring + 1 mm motor ear | M3 x 8 countersunk | Modeled 5.8 mm head recessed 0.1 mm, rear 0.5 mm washer and nut; 1.2 mm nominal thread beyond nut |
 | Bearing axles | 4 | 2 mm sleeve flange + 6 mm rear plywood + 1 mm lower spacer + 7 mm bearing + 1 mm upper spacer + 3 mm front plywood + 2 mm printed face + 1 mm rear washer | M3 x 30 | Front head, rear 2.4 mm nut; 4.6 mm nominal thread beyond nut. Sleeve tip has 0.2 mm relief; verify actual stack and adhesion |
-| Minute train axle A | 2 | Splice, base, post and gear sleeve | M3 x 50 | Front head, rear washer and nut; 4.55 mm thread projection and 4.55 mm wall clearance |
+| Minute train axle A | 2 | Base, post and gear sleeve | M3 x 50 | Front head, rear washer and nut; 7.55 mm thread projection and 4.55 mm wall clearance |
 | Minute train axle B | 2 | Base, post and gear sleeve | M3 x 40 | Front head, rear washer and nut; 1.75 mm thread projection |
 | Minute train axle C | 2 | Recessed cleat or spacer, base, post and gear sleeve | M3 x 55 | Front head and rear captive nut; 1.25 mm thread projection and 2.35 mm wall clearance |
 | Minute bearing axle 1 | 1 | Splice, base, post, 623 bearing and plywood retainer | M3 x 60 | Front head, rear washer and nut; 1.75 mm thread projection |
@@ -624,13 +628,13 @@ dimensions, plywood thickness, and print before selecting lengths.
 | Seconds train axle E | 2 | Base, post and gear sleeve | M3 x 50 | Front head, 1 mm rear washer and nut; 1.25 mm thread projection |
 | Seconds bearing axles | 3 | Base, post, 623 bearing and plywood retainer | M3 x 55 | Front head, 0.5 mm rear washer and nut; 0.85 mm thread projection |
 
-The 64 splice, 12 clock-side wall mount, 16 standoff, 8 reinforcement and
+The 32 splice, 12 clock-side wall mount, 16 standoff, 8 reinforcement and
 2 motor-ear locations have 3.4 mm nominal M3 clearance holes. The reference
 motor ears are slotted, approximately 4 mm wide; use washers and verify the
 actual motor's slots. The 8.2 mm bearing-tab holes are for the printed sleeves,
 whose 3.4 mm bores clear the M3 axle bolts; they are not M8 bolt holes.
-The nine new axle-center holes are nominally 3.4 mm; three continue through
-splice plates and two through the cleat or spacer. The minute-axle lengths
+The nine new axle-center holes are nominally 3.4 mm; one passes between a
+pair of splice bars and two through the cleat or wall spacer. The minute-axle lengths
 are modeled candidates; confirm that the required standard screws are
 available. Check thread engagement and use appropriate smooth bearing surfaces rather than
 assuming threads are suitable as bearing journals. The closest new and
@@ -658,15 +662,13 @@ hardware requirement and must not be treated as selected hardware.
 
 ### Provisional rear joinery
 
-The `Rear splice plates - 16 x 40 mm - 3 mm plywood` component has two 40 x 40 x 3 mm
-plates across each of the eight seams, centered 90 mm and 200 mm from the
-clock axis. Each has four 3.4 mm through-holes on a 24 x 24 mm square pattern;
-the eight plywood sectors have 64 matching through-holes. Three plates also
-have a new hole for a through-axle bolt. These are nominal clearance holes for
-M3 bolts, not threaded holes. The splice bolts, rear nuts, washers, and
-their protrusions are represented. Select hardware and bolt lengths after
-measuring the actual plywood and plate thickness; account for front-side clock hardware
-and rear wall clearance.
+The `Rear splice plates - printed X and paired straight bars` component now
+contains five X plates and six bars at the four remaining seams. The 32
+associated M3 clearance holes and fasteners remain; 32 holes, 10 splice
+pieces and their fasteners were removed from the former diagonal seams.
+Three axle spacers remain at the retained bar pairs. Select hardware and bolt
+lengths after measuring the actual plywood and printed plate thickness;
+account for front-side clock hardware and rear wall clearance.
 
 The splice and hole layout is fixed for the present 500 mm base and does not
 automatically resize or reposition if the diameter parameter changes. It is
@@ -674,7 +676,7 @@ for visualization and fit testing, not yet a validated structural or
 fabrication design. Test one joint in scrap plywood, including laser-cut hole
 accuracy, grain orientation, edge distances, strength, and tolerance, before
 producing the set.
-The eight sector tips meet at the center without a dedicated hub; assess
+The four quarter tips meet at the center without a dedicated hub; assess
 support there and interference with later clock components.
 
 For a 0.1 mm full kerf, an ideal centered laser path is offset 0.05 mm into

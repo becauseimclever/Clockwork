@@ -561,3 +561,83 @@ superseded by the audit in entry 8. Do not reproduce the claimed recesses yet.
   This is a nominal CAD check; test the fit of a print.
 - **FreeCAD follow-up:** Standardize all four A/B posts to T067, including
   the 6.4 mm base, through-hole and T067 marking; retire T069.
+
+### 32. Identified hour Hall sensor posts
+
+- **Time:** 2026-12-10 14:33 -06:00.
+- **Objects:** T020 01h, T021 07h, T022 13h and T023 19h printed hour Hall
+  sensor risers and arms, and their A3144 reference bodies.
+- **Change:** Prefixed each printed body and component name and recessed its
+  1.8 mm-high identifier 0.2 mm into a post side. Enabled the hour arm
+  occurrences and their sensor references; other sensor arms remain hidden.
+- **Exports:** Replaced the four prior STLs with labeled, quantity-one files
+  linked in the part inventory. Each contains the printed arm only.
+- **Verification:** All four cuts are healthy, remove material from their
+  intended solid and leave the sensor reference unchanged. Each STL is one
+  closed mesh without degenerate triangles or non-manifold edges. Sensor
+  detection and physical fit remain to be tested.
+- **FreeCAD follow-up:** Apply the matching names, post-side recesses and
+  visibility to the four hour sensor arms and their references.
+
+## 2026-12-11
+
+### 33. Replaced base sectors with removable keyed quarters
+
+- **Time:** 2026-12-11 20:22 -06:00.
+- **Objects:** P03-P10 base plate, original eight-sector component, and
+  existing rear printed splice and hardware components.
+- **Change:** Created four visible 6.35 mm plywood base-feature solids,
+  joining former sectors 01-02, 03-04, 05-06 and 07-08. Preserved the original
+  sector component hidden, the existing rear reinforcements, and both former
+  rear identifiers on each quarter. The new solids are not parametrically
+  linked to the source bodies. Stepped, removable joints offset the remaining
+  seams around nearby holes; no base glue is specified.
+- **Geometry:** The stepped transfers are: on +X, X=115-135 and 155-175 mm
+  to Y=-8 mm, and X=195-210.5 mm to Y=-7 mm; on -X, X=-172 to -158 mm
+  to Y=-8 mm; on -Y, Y=-172 to -160 mm to X=-7 mm; on +Y, Y=52-68 mm
+  to X=-8 mm and Y=142-158 mm to X=+8 mm. Other portions follow the axes.
+  Dimensions are model coordinates, before kerf compensation.
+- **Exports:** Four rear-view quantity-one DXFs are linked in the part
+  inventory. Each carries both former sector identifiers on `ENGRAVE` and
+  the quarter outline and through-holes on `CUT`.
+- **Verification:** Four single solids, no nominal overlap, identical total
+  volume to the eight originals, and all 192 unique modeled cylindrical
+  hole centers retained as complete through-holes. Minimum modeled
+  hole-edge-to-seam distance is 3.19 mm; quarter bounds are at most
+  258 x 258 mm. DXF net-area errors are 0.027 mm² or less and sampled
+  identifier clearance is at least 8.8 mm. Kerf, material margins, assembly
+  and strength still require physical testing.
+- **FreeCAD follow-up:** Replace the eight visible base sectors with the
+  four keyed quarters, preserving the holes, both identifiers per quarter,
+  and existing rear reinforcement; retain a reference to the old sectors.
+
+### 34. Removed obsolete diagonal base splices
+
+- **Time:** 2026-12-11 20:40 -06:00.
+- **Objects:** The four P03-P10 keyed quarters, T084/T085 rear splices,
+  T082 axle spacers, base-splice hardware references and two minute A axle
+  rear washers and nuts.
+- **Change:** Filled 32 former diagonal-splice clearance holes, eight per
+  quarter; removed six X pieces, four bars, their 32 M3 x 14 bolt/washer/nut
+  sets, and the two 3 mm spacers at the diagonal minute A axles. Retained
+  five X pieces, six bars, 32 bolt sets and three axle spacers at the four
+  remaining seams. Moved both minute A rear washers and nuts 3 mm forward to
+  bear on the base; their stock M3 x 50 screws are unchanged.
+- **Hole locations:** At each former diagonal seam at 45, 135, 225 and 315
+  degrees, fill the four holes at each radial station 90 and 200 mm. In local
+  radial/tangential coordinates their offsets from each station are
+  (+/-12, +/-12) mm; hole diameter was 3.4 mm. Preserve the separate axle
+  holes and all other mounting holes.
+- **Exports:** Replaced the four quarter DXFs and refreshed the T082 x3,
+  T084 x6 and T085 x5 STLs. Labels and quarter outlines are unchanged.
+- **Verification:** Four healthy single solids retain 160 full circular
+  holes, exactly the prior set less the 32 selected holes. Each filled quarter
+  gained 461.224 mm³; the DXFs match the remaining model holes. The three
+  STL meshes are closed and their volumes match their Fusion solids within
+  0.04%. Reseated washers and nuts have no nominal solid interference.
+  Thread engagement, joints, wall clearance and fit still require physical
+  verification.
+- **FreeCAD follow-up:** Fill the same 32 holes in the four quarters; remove
+  the ten diagonal splice pieces, their hardware and two diagonal axle
+  spacers. Reposition the two minute A rear washers and nuts 3 mm toward the
+  base, retaining the axle holes and stock screws.

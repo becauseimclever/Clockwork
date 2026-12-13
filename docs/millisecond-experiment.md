@@ -156,6 +156,10 @@ automatically.
 
 ## Rear splice revision
 
+This section records the earlier eight-sector design. The subsequent
+four-quarter base cleanup retained five X pieces, six bars and three axle
+spacers; use the [current part inventory](part-identifiers.md).
+
 The 16 former plywood splice plates are now two repeatable printed shapes:
 11 identical X-shaped pieces and 10 identical straight bars, used in five
 pairs. The X pieces are 40 x 40 x 3 mm. Each bar is 40 x 13 x 3 mm, with
