@@ -641,3 +641,62 @@ superseded by the audit in entry 8. Do not reproduce the claimed recesses yet.
   the ten diagonal splice pieces, their hardware and two diagonal axle
   spacers. Reposition the two minute A rear washers and nuts 3 mm toward the
   base, retaining the axle holes and stock screws.
+
+## 2026-12-12
+
+### 35. Replaced hour retainer sectors with notched quarters
+
+- **Time:** 2026-12-12 21:55 -06:00.
+- **Fusion source:** `Clockwork - experiment v52`.
+- **Objects:** Front P01/P02 plywood backer, rear P19-P24 retainer, and their
+  original eight-sector components. The eight printed numbered face sectors,
+  bearing hardware, motor tabs, standoffs and other supports remain unchanged.
+- **Change:** Joined each pair of successive 45-degree sectors into a quarter
+  and hid the originals. The visible derived solids are not parametrically
+  linked to them. Each cardinal seam has an 8 mm radial by 5 mm tangential
+  rectangular transfer at radii 231-239 mm. At each seam the material is
+  transferred from the clockwise quarter to the counterclockwise quarter.
+  The existing paired rear identifier recesses remain on each quarter.
+- **Fabrication:** Four identical P01-P02 front quarters and four distinct
+  rear quarters; rear-view DXFs, quantities and labels are in the part
+  inventory. No kerf compensation or additional glue is specified.
+- **Verification:** Eight single solids, unchanged total volume for each
+  ring, no positive-volume overlap at adjacent seams, and front quarters
+  identical under rotation. All four front and 38 rear through-hole profiles
+  match the original sectors. Model-derived cut and
+  engraving contours match the saved solids; DXF net-area errors are at most
+  0.039 mm². The maximum nominal piece bounding box is 256.14 x 255 mm,
+  within the buffered 279.4 mm square. Notch fit, placement with compensated
+  paths, joint strength and assembly remain to be tested physically.
+- **FreeCAD follow-up:** Replace both eight-sector plywood retainers with the
+  four notched quarters each, preserving all holes, motor features and paired
+  rear labels. Keep the printed face and existing mounting hardware.
+
+### 36. Repartitioned the hour gear bearing track
+
+- **Time:** 2026-12-12 22:10 -06:00.
+- **Fusion source:** `Clockwork - experiment v53`.
+- **Objects:** P12 plywood bearing track. The six printed tooth sectors, hour
+  hand, magnet, gear teeth and supporting hardware remain unchanged.
+- **Change:** United the six former 60-degree sectors and split the ring into
+  four identical 90-degree quarters with seams at 14.5714 + 90k degrees.
+  Reused the original dovetail profile at each new seam: 8 mm neck, 12 mm
+  head, 7 mm deep, centered at radius 237 mm. The printed seam stagger is
+  at least 15 degrees. The original component remains hidden; the new
+  base-feature solids are not linked to it.
+- **Identifiers:** Each quarter has a 3 mm-high, 0.2 mm-deep rear P12 recess
+  centered at radius 235 mm and halfway between its seams, with 0.4 mm block
+  strokes. The inspected original P12 solids had no shallow rear recesses,
+  despite the earlier feature-presence claims in entries 20 and 21.
+- **Fabrication:** Four of the same rear-view P12 DXF, 257 x 250 mm in its
+  exported orientation; it fits the buffered 279.4 mm square. The 60-degree
+  LightBurn jobs are obsolete. No additional dovetail glue is approved.
+- **Verification:** Four single solids and no positive-volume adjacent
+  overlaps; identical under 90-degree rotation. All 24 original printed-lip
+  cutouts match, and the ring volume before adding the P12 recesses is
+  unchanged. Each modeled mark removes 1.384 mm³. The DXF has six cutouts
+  and matches the section area within 0.032 mm². Check the dovetail, kerf,
+  flatness, bond and bearing-track continuity physically.
+- **FreeCAD follow-up:** Replace the six P12 sectors with these four quarters,
+  retaining all lip cutouts and the 500 mm bearing surface, adding the four
+  rear P12 marks, and leaving the printed tooth sectors unchanged.

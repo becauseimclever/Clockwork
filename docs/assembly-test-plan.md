@@ -82,7 +82,7 @@ Run these while the large parts print and cut.
 - **Splice:** test-cut a stepped base-quarter joint in the actual plywood.
   Check kerf, fit, flatness, hole edge distances and alignment, then bolt it
   with the existing X plates and bars. The joint remains removable.
-- **Glue joint:** dry-fit two adjacent 60-degree plywood track sectors by their
+- **Glue joint:** dry-fit two adjacent 90-degree plywood track quarters by their
   dovetail and check that the outside edge is flush; sand the key if it is too
   tight. Then glue one printed gear sector across that seam, using the
   2.5 mm alignment lips, and cure it flat. Spin it against a 608 and confirm
@@ -150,8 +150,8 @@ Start once Stage 3 passes, running laser and printer in parallel.
 | Laser | Print |
 | --- | --- |
 | Four keyed base plate quarters | 5 X splice plates and 6 bars |
-| Eight rear retainer ring sectors | 16 rear ring base standoffs |
-| Eight front retainer backers | Front retainer number-face sectors |
+| Four notched rear retainer quarters | 16 rear ring base standoffs |
+| Four notched front retainer backers | Front retainer number-face sectors |
 | Hour, minute, seconds and millisecond bearing tracks and backers | Matching printed gear sectors |
 | Bearing-tab reinforcement plates | Gear trains, support posts, sleeves and brackets |
 

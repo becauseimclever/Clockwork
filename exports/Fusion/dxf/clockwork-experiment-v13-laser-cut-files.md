@@ -18,6 +18,8 @@ below are historical and may not reflect the orientation of replacement files.
   is the quantity to cut. Parts that differ slightly (hole patterns, tabs) have separate files.
 - Units: millimeters. One closed outline per loop on layer `CUT`.
   Circles are true circles; arcs and splines are polylines with 0.005 mm chord deviation.
+  Exception: the new hour-retainer and hour-gear quarters use closed polylines
+  for all cut and engraving contours, sampled to 0.001 mm chord deviation.
 - Thickness: 6.35 mm for base plate sectors; 3 mm for everything else. The
   thickness is not stored in the DXF.
 - Kerf: **not compensated.** The files are nominal finished geometry; the stated
@@ -38,9 +40,14 @@ below are historical and may not reflect the orientation of replacement files.
   engrave on that layer, with island shapes such as the inside of 0, 6, 8 and 9
   handled by even-odd fill. Everything else is through-cut. Countersinks and other
   non-through features are not in these files.
-- The front-retainer backers use rear-view identifier files:
-  [P01](front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf) and
-  [P02](front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf), four each.
+- The front and rear hour-retainer backers now use notched quarters, replacing
+  their former eight-sector files. Each fits within 256.14 x 255 mm and the
+  279.4 mm square usable area after the 12.7 mm edge buffer. The front
+  [P01-P02 quarter](front-retainer-quarter-p01-p02-rear-x4.dxf) is cut four
+  times; cut each of the four rear quarters once. Their notches are nominally
+  zero-clearance and not kerf-compensated: test them on scrap.
+  The old `rear-retainer-ring-3-mm-plywood-sector-01_backup.lbrn2` job is
+  obsolete and must not be used for the redesigned quarters.
   Fill/raster
   `ENGRAVE` with even-odd island handling on the rear face before through
   cutting `CUT`; test the small lettering and laser settings on scrap.
@@ -53,6 +60,11 @@ below are historical and may not reflect the orientation of replacement files.
   are nominally zero-clearance and are not kerf-compensated: test them in the
   actual plywood before cutting the set. The old individual-sector LightBurn
   jobs and the v23 quarter test-fit base DXFs are obsolete for this design.
+- The [P12 hour-track quarter](hour-gear-p12-dovetail-quarter-rear-x4.dxf)
+  replaces the six 60-degree sectors; cut four. Its rear P12 identifier is
+  on `ENGRAVE`, and its six printed-lip cutouts are on `CUT`. The nominal
+  dovetails are not kerf-compensated; test them in the actual plywood.
+  The old P12 sector LightBurn jobs are obsolete.
 - Provisional design: fit, strength and clearances are unverified. See the
   [project specification](../../../docs/project-spec.md).
 
@@ -63,21 +75,18 @@ below are historical and may not reflect the orientation of replacement files.
 | [base-plate-quarter-p07-p08-x1.dxf](base-plate-quarter-p07-p08-x1.dxf) | 1 | 6.35 | 250 x 250 | Base plate keyed quarter 03 |
 | [base-plate-quarter-p09-p10-x1.dxf](base-plate-quarter-p09-p10-x1.dxf) | 1 | 6.35 | 257 x 250 | Base plate keyed quarter 04 |
 | [outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf](outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf) | 4 | 3 | 49.4 x 40.7 | Bearing tab reinforcement plates - 3 mm plywood |
-| [front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf](front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf) | 4 | 3 | 100.6 x 176.8 | Front retainer - 3 mm plywood backer |
-| [front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf](front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf) | 4 | 3 | 176.8 x 94.4 | Front retainer - 3 mm plywood backer |
-| [hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) | 6 | 3 | 93.3 x 242.0 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sectors (replaced from saved `Clockwork - experiment v5`; outlines are bulge arcs) |
+| [front-retainer-quarter-p01-p02-rear-x4.dxf](front-retainer-quarter-p01-p02-rear-x4.dxf) | 4 | 3 | 256.14 x 255 | Front retainer - notched plywood quarter |
+| [hour-gear-p12-dovetail-quarter-rear-x4.dxf](hour-gear-p12-dovetail-quarter-rear-x4.dxf) | 4 | 3 | 257 x 250 | Hour gear - dovetailed plywood bearing-track quarter |
 | [millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf](millisecond-3-mm-plywood-front-retainer-plates-01-x3.dxf) | 3 | 3 | 18.0 x 18.0 | Millisecond 3 mm plywood front retainer plates |
 | [millisecond-plywood-track-sector-01-x6.dxf](millisecond-plywood-track-sector-01-x6.dxf) | 6 | 3 | 30.5 x 130.0 | Millisecond gear - 3 mm plywood bearing track |
 | [minute-gear-plywood-backer-p15-rear-id-x7.dxf](minute-gear-plywood-backer-p15-rear-id-x7.dxf) | 7 | 3 | 108.6 x 108.6 | Minute drive - 3 mm plywood 360T backer |
 | [minute-gear-plywood-backer-p16-rear-id-x1.dxf](minute-gear-plywood-backer-p16-rear-id-x1.dxf) | 1 | 3 | 28.3 x 145.4 | Minute drive - 3 mm plywood 360T backer |
 | [minute-ring-axial-retainer-p17-rear-id-x3.dxf](minute-ring-axial-retainer-p17-rear-id-x3.dxf) | 3 | 3 | 14.0 x 14.0 | Minute ring - plywood axial retainer plates |
 | [plywood-cavity-cover-opposite-side-x2.dxf](plywood-cavity-cover-opposite-side-x2.dxf) | 2 | 3 | 86.0 x 43.0 | Pico wire cavity 3 mm plywood lower cover |
-| [rear-retainer-ring-3-mm-plywood-sector-01-id-verified.dxf](rear-retainer-ring-3-mm-plywood-sector-01-id-verified.dxf) | 1 | 3 | 100.6 x 176.8 | Rear retainer ring - eight sectors |
-| [rear-retainer-ring-3-mm-plywood-sector-02-x2-id-verified.dxf](rear-retainer-ring-3-mm-plywood-sector-02-x2-id-verified.dxf) | 2 | 3 | 176.8 x 94.4 | Rear retainer ring - eight sectors |
-| [rear-retainer-ring-3-mm-plywood-sector-03-x2-id-verified.dxf](rear-retainer-ring-3-mm-plywood-sector-03-x2-id-verified.dxf) | 2 | 3 | 176.8 x 100.6 | Rear retainer ring - eight sectors |
-| [rear-retainer-ring-3-mm-plywood-sector-06-id-verified.dxf](rear-retainer-ring-3-mm-plywood-sector-06-id-verified.dxf) | 1 | 3 | 176.8 x 94.4 | Rear retainer ring - eight sectors |
-| [rear-retainer-ring-3-mm-plywood-sector-07-id-verified.dxf](rear-retainer-ring-3-mm-plywood-sector-07-id-verified.dxf) | 1 | 3 | 176.8 x 100.6 | Rear retainer ring - eight sectors |
-| [rear-retainer-ring-3-mm-plywood-sector-08-id-verified.dxf](rear-retainer-ring-3-mm-plywood-sector-08-id-verified.dxf) | 1 | 3 | 94.4 x 176.8 | Rear retainer ring - eight sectors |
+| [rear-retainer-quarter-p19-p20-rear-x1.dxf](rear-retainer-quarter-p19-p20-rear-x1.dxf) | 1 | 3 | 256.14 x 255 | Rear retainer - notched plywood quarter |
+| [rear-retainer-quarter-p20-p21-rear-x1.dxf](rear-retainer-quarter-p20-p21-rear-x1.dxf) | 1 | 3 | 255 x 256.14 | Rear retainer - notched plywood quarter |
+| [rear-retainer-quarter-p21-p22-rear-x1.dxf](rear-retainer-quarter-p21-p22-rear-x1.dxf) | 1 | 3 | 256.14 x 255 | Rear retainer - notched plywood quarter |
+| [rear-retainer-quarter-p23-p24-rear-x1.dxf](rear-retainer-quarter-p23-p24-rear-x1.dxf) | 1 | 3 | 255 x 256.14 | Rear retainer - notched plywood quarter |
 | [seconds-plywood-retainer-plate-1-x3.dxf](seconds-plywood-retainer-plate-1-x3.dxf) | 3 | 3 | 14.0 x 14.0 | Seconds 3 mm plywood front retainer plates |
 | [seconds-gear-3-mm-plywood-track-sector-01.dxf](seconds-gear-3-mm-plywood-track-sector-01.dxf) | 1 | 3 | 34.7 x 160.0 | Seconds gear - 3 mm plywood bearing track |
 | [seconds-gear-3-mm-plywood-track-sector-02-x5.dxf](seconds-gear-3-mm-plywood-track-sector-02-x5.dxf) | 5 | 3 | 138.3 x 87.9 | Seconds gear - 3 mm plywood bearing track |

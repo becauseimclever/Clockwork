@@ -15,34 +15,29 @@ emboss features were replaced with verified shallow recesses.
 
 | ID | Part | Qty | Fusion bodies | Fabrication file |
 | --- | --- | ---: | --- | --- |
-| P01 | Front retainer, 3 mm plywood backer, type 1 | 4 | Sectors 01, 03, 05, 07 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p01-rear-id-verified-x4.dxf) |
-| P02 | Front retainer, 3 mm plywood backer, type 2 | 4 | Sectors 02, 04, 06, 08 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-3-mm-plywood-backer-p02-rear-id-verified-x4.dxf) |
+| P01-P02 | Front retainer, notched 3 mm plywood quarter | 4 | Quarters 01-04 | [Rear-engraved DXF](../exports/Fusion/dxf/front-retainer-quarter-p01-p02-rear-x4.dxf) |
 | P03-P04 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 01-02 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p03-p04-x1.dxf) |
 | P05-P06 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 03-04 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p05-p06-x1.dxf) |
 | P07-P08 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 05-06 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p07-p08-x1.dxf) |
 | P09-P10 | Base plate, 6.35 mm plywood, keyed quarter | 1 | Former sectors 07-08 | [Rear-engraved DXF](../exports/Fusion/dxf/base-plate-quarter-p09-p10-x1.dxf) |
 | P11 | Bearing tab reinforcement plate, 3 mm plywood | 4 | Plates 01-04 | [Rear-engraved DXF](../exports/Fusion/dxf/outer-bearing-tab-3-mm-plywood-reinforcement-plate-p11-rear-id-x4.dxf) |
-| P12 | Hour gear - 3 mm plywood bearing track, 60-degree dovetailed sector | 6 | Sectors 01-06 | [Rear-engraved DXF](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf) |
+| P12 | Hour gear - 3 mm plywood bearing track, 90-degree dovetailed quarter | 4 | Quarters 01-04 | [Rear-engraved DXF](../exports/Fusion/dxf/hour-gear-p12-dovetail-quarter-rear-x4.dxf) |
 | P15 | Minute gear, 3 mm plywood backer | 7 | Sectors 01-07 | [Rear-engraved DXF](../exports/Fusion/dxf/minute-gear-plywood-backer-p15-rear-id-x7.dxf) |
 | P16 | Minute gear, 3 mm plywood backer with hand slot | 1 | Sector 08 | [Rear-engraved DXF](../exports/Fusion/dxf/minute-gear-plywood-backer-p16-rear-id-x1.dxf) |
 | P17 | Minute ring, plywood axial retainer plate | 3 | Bearing plates 1-3 | [Rear-engraved DXF](../exports/Fusion/dxf/minute-ring-axial-retainer-p17-rear-id-x3.dxf) |
-| P19 | Rear retainer ring, 3 mm plywood sector | 1 | Sector 01 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-01-id-verified.dxf) |
-| P20 | Rear retainer ring, 3 mm plywood sector | 2 | Sector 02 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-02-x2-id-verified.dxf) |
-| P21 | Rear retainer ring, 3 mm plywood sector | 2 | Sector 03 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-03-x2-id-verified.dxf) |
-| P22 | Rear retainer ring, 3 mm plywood sector | 1 | Sector 06 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-06-id-verified.dxf) |
-| P23 | Rear retainer ring, 3 mm plywood sector | 1 | Sector 07 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-07-id-verified.dxf) |
-| P24 | Rear retainer ring, 3 mm plywood sector | 1 | Sector 08 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-ring-3-mm-plywood-sector-08-id-verified.dxf) |
+| P19-P20 | Rear retainer, notched 3 mm plywood quarter | 1 | Former sectors 01-02 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-quarter-p19-p20-rear-x1.dxf) |
+| P20-P21 | Rear retainer, notched 3 mm plywood quarter | 1 | Former sectors 03-04 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-quarter-p20-p21-rear-x1.dxf) |
+| P21-P22 | Rear retainer, notched 3 mm plywood quarter | 1 | Former sectors 05-06 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-quarter-p21-p22-rear-x1.dxf) |
+| P23-P24 | Rear retainer, notched 3 mm plywood quarter | 1 | Former sectors 07-08 | [Rear-engraved DXF](../exports/Fusion/dxf/rear-retainer-quarter-p23-p24-rear-x1.dxf) |
 
-The four backers in each of the P01 and P02 rows match after rotation in the Fusion model. The two
-types are different and alternate around the retainer. Their sector numbers
-are Fusion placement identifiers, not additional fabrication identifiers.
-Each backer and each former base sector has a 3 mm-high identifier recessed
-0.2 mm into its rear face. Each new quarter retains both of its former sector
-marks: together they identify the one quarter, not two separate pieces.
+The four front-retainer quarters match after rotation. Each front and rear
+quarter retains both former sector identifiers, recessed 0.2 mm into its rear
+face: together they identify one quarter, not two separate pieces. Each
+former base sector likewise has a 3 mm-high rear identifier.
 The linked DXFs use the same rear-face identifiers
 and projected profiles, with one part per file. Engraving contours are closed;
-sampled clearances to the outer profile and holes are at least 6.4 mm for
-P01/P02 and 8.8 mm for the base quarters. Use `ENGRAVE` for a shallow fill/raster
+sampled clearances to the outer profile and holes are at least 8.8 mm for the
+base quarters. Use `ENGRAVE` for a shallow fill/raster
 mark with even-odd island handling and `CUT` for through cuts; engrave the
 rear face before cutting. Test text and laser settings on scrap.
 
@@ -52,11 +47,14 @@ outlines on `ENGRAVE`; make four. The exported profile differs from the
 previous cut file's approximation by less than 0.01 mm, and the identifier
 outlines clear the profile and holes by at least 9 mm.
 
-P19-P24 have 3 mm-high identifiers recessed 0.2 mm into their rear faces.
-Their DXFs retain the source profiles on `CUT` and place only the closed label
-contours on `ENGRAVE`. Make two each of P20 and P21; all other listed sectors
-are quantity one. Sampled clearances to cut profiles and holes are at least
-6.0 mm.
+P12 quarters each have a 3 mm-high, 0.2 mm-deep rear identifier. The
+rear-view DXF has six printed-lip cutouts on `CUT` and a closed P12 mark on
+`ENGRAVE`; make four. Test the lettering and dovetail fit on scrap.
+
+The rear-retainer quarters use the paired P19-P24 labels shown in the table;
+make one of each. Their DXFs contain the new notched outlines and through holes
+on `CUT` and closed rear-label contours on `ENGRAVE`. Test the zero-clearance
+notches with the actual kerf and plywood before cutting the full set.
 
 P15 and P16 have 3 mm-high rear identifiers; P17 has a 1.5 mm-high rear
 identifier. All are recessed 0.2 mm. Their DXFs contain one rear-view part

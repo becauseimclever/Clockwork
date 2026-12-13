@@ -22,7 +22,9 @@ The solid base remains behind the open mechanism.
   bolted printed splice plates. The assembled plate supports the rest of the
   clock.
 - The upgraded laser provides a nominal 12 x 12 inch (304.8 x 304.8 mm)
-  work envelope. The 500 mm base is smaller than the outboard bearing tabs.
+  work envelope. Allow 0.5 inch (12.7 mm) at each edge, leaving an
+  11 x 11 inch (279.4 x 279.4 mm) usable area. The 500 mm base is smaller
+  than the outboard bearing tabs.
 - The provisional Fusion base is 500 mm in diameter, made of four keyed
   quarters in nominal 6.35 mm plywood. Each merges two former 45-degree
   sectors and is at most 258 x 258 mm. Stepped joints align the quarters and
@@ -96,8 +98,8 @@ a validated implementation. Firmware will be designed later; see the
 | Base plate joinery | Five printed X splices and six bars retained; joint strength and fit TBD |
 | M3 bolts, washers, and nuts | Provisional candidates and modeled minute-stage axle and support hardware; see the hardware audit below |
 | French cleat and wall supports | Two printed cleat rails and two lower spacers modeled; fasteners and drywall anchors TBD |
-| Rear retainer ring and base standoffs | Eight 3 mm plywood sectors and 16 standoffs modeled; fit and strength TBD |
-| Front retainer and numbered face | Eight 3 mm plywood sectors and eight printed sectors modeled; face-to-backer glue approved, joint strength and retention TBD |
+| Rear retainer ring and base standoffs | Four notched 3 mm plywood quarters and 16 standoffs modeled; fit and strength TBD |
+| Front retainer and numbered face | Four notched 3 mm plywood quarters and eight printed sectors modeled; face-to-backer glue approved, joint strength and retention TBD |
 | 608 bearings and axles | Four outer envelopes, 3 mm plywood reinforcement plates, printed sleeves and spacers with integral axial stops, and M3 bolt/nut references modeled |
 | 623 bearings and axles | Three each for the minute and seconds rings, with rear post stops, plywood front retaining plates and M3 hardware modeled |
 | Motor mount | Integral plywood tabs and flush M3 screw references modeled; fit, strength, and coupling TBD |
@@ -120,19 +122,29 @@ source geometry changes. The four quantity-one DXFs are in the
 
 ### Rear retainer and motor
 
-The provisional `Rear retainer ring - eight sectors` is 500 mm OD, 440 mm ID,
-and 3 mm plywood, with four integral outboard bearing tabs. Its rear face is
-25 mm in front of the base's front face.
+The provisional rear retainer is 500 mm OD, 440 mm ID, and 3 mm plywood,
+with four integral outboard bearing tabs. Its rear face is 25 mm in front of
+the base's front face. Four visible notched quarters replace the eight
+original sectors, which remain hidden in Fusion.
 Sixteen 25 mm long, 16 mm OD printed standoffs join the ring to the base, two
-per sector, with matching 3.4 mm holes. The segmented ring and its mounting
-need alignment, rigidity, and assembly testing; two standoffs per sector do
-not by themselves establish strength. Standoff fasteners are modeled.
+per former sector, with matching 3.4 mm holes. The segmented ring and its
+mounting need alignment, rigidity, and assembly testing; the standoffs alone
+do not establish strength. Standoff fasteners are modeled.
 
-Each nominal ring sector fits within approximately 100.6 x 176.8 mm, including
-the tabs, when oriented for the laser, before kerf compensation and machine
-margins. Check actual travel, margins, and compensated paths before cutting.
-`cw_rear_ring_thickness` controls the ring thickness, through-hole
-depth, and bearing elevations. The motor tab and countersink planes use fixed
+The front and rear quarters have matching 8 mm radial by 5 mm tangential
+stepped notches at the four cardinal seams, spanning radii 231-239 mm. They
+align the pieces but are not locking dovetails; use the existing attachments
+to retain the ring, without adding glue. The nominal joints have no clearance
+or kerf compensation. Test the fit, grain direction and joint strength on
+scrap. Each quarter fits within 256.14 x 255 mm before kerf compensation,
+inside the buffered 279.4 mm square; position it within that area and check
+the actual machine travel and compensated paths.
+
+These derived quarter solids are not parametrically linked to the hidden
+source sectors; rebuild and re-export them if the source changes.
+`cw_rear_ring_thickness` controls the original ring thickness, through-hole
+depth, and bearing elevations, not the derived quarters. The motor tab and
+countersink planes use fixed
 25 mm and 28 mm elevations; revisit them if ring thickness changes. Ring and
 support geometry is provisional and is not automatically resized with the
 base diameter.
@@ -193,11 +205,10 @@ references.
 
 ### Provisional front retainer
 
-The stationary front retainer has eight 3 mm plywood backer sectors and eight
-2 mm thick printed face sectors, retained by choice for their raised numerals,
-with a 500 mm main OD and 440 mm ID. Their
-seams are staggered by 7.5 degrees; each printed sector overlaps two plywood
-sectors. Glue is approved as a proposed structural bond between this printed
+The stationary front retainer has four notched 3 mm plywood backer quarters
+and eight 2 mm thick printed face sectors, retained by choice for their raised
+numerals, with a 500 mm main OD and 440 mm ID. The retained printed face
+bridges the four plywood seams. Glue is approved as a proposed structural bond between this printed
 face and its plywood backer; the staggered seams are intended to bridge the
 joints. Adhesive selection, bond preparation, overlap strength, alignment,
 clamping, and long-term durability need testing. Retain the four existing
@@ -211,8 +222,8 @@ holes aligned with the bearing axles. Four stock M3 x 30 axle bolts accommodate
 the rear-flanged sleeves; the 11 mm OD inner-race spacers remain beneath the
 backer. Their axes are at radius 261 mm and their modeled 5.5 mm heads have
 8.25 mm nominal radial separation from the hour gear's 250 mm outside radius.
-This is not a tolerance or hand-clearance validation. Backer sectors fit the
-200 x 300 mm laser envelope and printed sectors
+This is not a tolerance or hand-clearance validation. The new backer quarters fit
+the buffered 279.4 x 279.4 mm laser area, and printed sectors
 fit the stated 210 x 210 mm bed by their nominal bounding boxes. Verify real
 machine margins, material fit, and print orientation. The repaired sleeve STL
 is re-exported from saved Fusion v23; the plywood DXFs are unchanged.
@@ -236,23 +247,23 @@ physical fit, bearing-preload or structural validation.
 
 ### Provisional hour gear and motor pinion
 
-The rotating hour gear has six 60-degree, 3 mm plywood sectors, with a
+The rotating hour gear has four 90-degree, 3 mm plywood quarters, with a
 nominal 500 mm OD and 440 mm ID, and six 60-degree, 2.8 mm printed sectors
 carrying 70 teeth each. The plywood forms the outside bearing track. The
 printed sectors reach 452 mm OD and have internal teeth; their 6 mm radial
 overlap with the plywood has printed alignment lips and approved glue as the
-primary attachment. The whole hour assembly is modeled rotated half a tooth
-(0.4286 degrees) clockwise, so the plywood seams are at 44.57 + 60k degrees
-and the printed seams at -0.43 + 60k degrees, a 15-degree stagger.
+primary attachment. The printed seams remain at -0.43 + 60k degrees; the
+new plywood seams are at 14.57 + 90k degrees. The minimum angular stagger
+between a plywood seam and a printed seam is 15 degrees.
 
 The earlier twelve-sector version, held with tape, had seam steps that caught
-on the 608 bearings and the screw heads beneath the track. The six plywood
-seams now each have a laser-cut dovetail key centered at radius 237 mm: an
+on the 608 bearings and the screw heads beneath the track. The four plywood
+seams each have a laser-cut dovetail key centered at radius 237 mm: an
 8 mm neck at the seam, widening to a 12 mm head 7 mm into the neighboring
 sector. Each sector has its key at its counter-clockwise end and the mating
-socket at its clockwise end, so all six sectors are identical. The key and
+socket at its clockwise end, so all four quarters are identical. The key and
 socket are line-to-line in CAD; the uncompensated 0.1 mm laser kerf gives
-approximately 0.05 mm per side, a snug glued fit that locks the sectors
+approximately 0.05 mm per side, a nominal snug fit that locks the quarters
 radially and tangentially. The key does not resist out-of-plane bending on
 its own; the glued printed sector bridging each seam provides that.
 
@@ -265,13 +276,19 @@ laser kerf, not modeled clearance, provides approximately 0.05 mm per side;
 the lip top is 0.5 mm below the plywood front surface. If a lip is too tight,
 sand the lip rather than enlarging the cutout.
 
-Before installing the retainers, dry-fit the six plywood sectors on a flat
+Before installing the retainers, dry-fit the four plywood quarters on a flat
 surface with their dovetails engaged and check that the outside edge is
-continuous at every seam. Then glue the dovetails, press the printed sectors'
-lips into their cutouts with the seams staggered, and glue the printed
+continuous at every seam. Press the printed sectors' lips into their cutouts
+with the seams staggered, and glue the printed
 sectors to the plywood. Hold the assembly flat while it cures. Lightly sand
 any proud plywood seam on the outside edge before spinning it on the
-bearings.
+bearings. The existing approval covers bonding the printed sectors to the
+plywood; additional glue in the plywood dovetails requires separate approval.
+
+The quarters are derived solids, not parametrically linked to the hidden
+original sectors; rebuild and re-export them if the source geometry changes.
+Each has six existing lip cutouts and a 3 mm-high P12 identifier recessed
+0.2 mm into its rear face.
 
 Fusion interference analysis of the changed hour gear, pinion and minute A
 gear bodies against 238 nearby body pairs found no volume interference; lip,
@@ -367,12 +384,12 @@ the motor's real shaft dimensions, printed hole, tapped thread, screw length,
 engagement, and resistance to axial slip. The hub rises to Z=36.5 mm, above
 the reference shaft end at 35 mm.
 
-A 60-degree plywood sector is about 187 x 186 mm when laid diagonally and its
-DXF is 93.3 x 242.0 mm as exported, both within the 200 x 300 mm laser
-envelope. A 60-degree printed sector is 226 x 45 mm along its chord, so it
+A 90-degree plywood quarter is 257 x 250 mm in its exported orientation,
+within the buffered 279.4 x 279.4 mm laser area before kerf compensation.
+A 60-degree printed sector is 226 x 45 mm along its chord, so it
 must be placed diagonally on a 210 x 210 mm bed, where it takes about
 164 x 164 mm. Current exports are
-[hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf](../exports/Fusion/dxf/hour-gear-3-mm-plywood-bearing-track-60-deg-dovetail-sector-01-x6.dxf),
+[hour-gear-p12-dovetail-quarter-rear-x4.dxf](../exports/Fusion/dxf/hour-gear-p12-dovetail-quarter-rear-x4.dxf),
 [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl),
 [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl)
 and the relieved, labeled [motor pinion](../exports/Fusion/stl/motor-pinion-module-1-20t-t072-id-x4.stl).

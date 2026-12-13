@@ -114,7 +114,7 @@ manufacturing files.
 The current Fusion model instead has a 420-tooth internal hour gear and a
 20-tooth motor pinion, module 1 mm, at a 200 mm center distance. The 21:1
 reduction needs 21 motor output-shaft revolutions per day for the hour ring.
-The hour gear uses six dovetailed 60-degree plywood bearing-track sectors
+The hour gear uses four dovetailed 90-degree plywood bearing-track quarters
 (500 mm OD) and six 70-tooth printed sectors with snug 2.5 mm alignment lips
 and glue as the primary attachment.
 The existing 608 bearing spacers incorporate round front and rear axial stops
