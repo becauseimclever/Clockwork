@@ -5,17 +5,23 @@ The [part identifier inventory](../../../docs/part-identifiers.md) is the
 current source for fabrication quantities and identifier status. Dimensions
 below are historical and may not reflect the orientation of replacement files.
 
+The retained south motor tabs are for the old 28BYJ-48, not a validated NEMA 17
+mount. The motor-wire combs are retired, but their base holes remain. See the
+[drive transition](../../../docs/primary-drive-layout.md#nema-17-transition).
+
 - Source: Fusion `Clockwork - experiment v13`, saved model. Every body with the
   light-wood appearance, except reference hardware, is exported.
 - The base plate and Pico cavity cover reflect the pedestal redesign in
   `Clockwork - experiment v19`.
-- Base sectors 01, 02, 03, 05 and 07 additionally reflect the motor-wire
-  retainers in saved `Clockwork - experiment v21`: respectively 10, 1, 7, 10
-  and 10 new 3.4 mm through-holes (38 total). Existing outlines and holes are
-  retained; sectors 04, 06 and 08 are unchanged by this update. Earlier base
-  cuts need the new holes before fitting the retainers.
+- The base retains the 38 earlier motor-wire comb holes; the combs are retired
+  and these holes are not needed for them.
+- Three P19-P22 rear-retainer quarters were re-exported after removing the
+  optional motor tabs and six holes. The P23-P24 quarter is unchanged.
 - Identical parts are exported once; the `-xN` suffix
   is the quantity to cut. Parts that differ slightly (hole patterns, tabs) have separate files.
+- The retained south 28BYJ-48 tabs have two 3.4 mm motor holes. Their modeled
+  6 mm, 90-degree countersinks are not encoded in the DXFs. The NEMA 17
+  mount is not designed; do not assume these holes or countersinks will fit.
 - Units: millimeters. One closed outline per loop on layer `CUT`.
   Circles are true circles; arcs and splines are polylines with 0.005 mm chord deviation.
   Exception: the new hour-retainer and hour-gear quarters use closed polylines
@@ -46,8 +52,8 @@ below are historical and may not reflect the orientation of replacement files.
   [P01-P02 quarter](front-retainer-quarter-p01-p02-rear-x4.dxf) is cut four
   times; cut each of the four rear quarters once. Their notches are nominally
   zero-clearance and not kerf-compensated: test them on scrap.
-  The old `rear-retainer-ring-3-mm-plywood-sector-01_backup.lbrn2` job is
-  obsolete and must not be used for the redesigned quarters.
+  Earlier LightBurn jobs for the rear-retainer layouts were retired; import
+  the current DXFs to create new machine projects.
   Fill/raster
   `ENGRAVE` with even-odd island handling on the rear face before through
   cutting `CUT`; test the small lettering and laser settings on scrap.
@@ -83,10 +89,10 @@ below are historical and may not reflect the orientation of replacement files.
 | [minute-gear-plywood-backer-p16-rear-id-x1.dxf](minute-gear-plywood-backer-p16-rear-id-x1.dxf) | 1 | 3 | 28.3 x 145.4 | Minute drive - 3 mm plywood 360T backer |
 | [minute-ring-axial-retainer-p17-rear-id-x3.dxf](minute-ring-axial-retainer-p17-rear-id-x3.dxf) | 3 | 3 | 14.0 x 14.0 | Minute ring - plywood axial retainer plates |
 | [plywood-cavity-cover-opposite-side-x2.dxf](plywood-cavity-cover-opposite-side-x2.dxf) | 2 | 3 | 86.0 x 43.0 | Pico wire cavity 3 mm plywood lower cover |
-| [rear-retainer-quarter-p19-p20-rear-x1.dxf](rear-retainer-quarter-p19-p20-rear-x1.dxf) | 1 | 3 | 256.14 x 255 | Rear retainer - notched plywood quarter |
-| [rear-retainer-quarter-p20-p21-rear-x1.dxf](rear-retainer-quarter-p20-p21-rear-x1.dxf) | 1 | 3 | 255 x 256.14 | Rear retainer - notched plywood quarter |
-| [rear-retainer-quarter-p21-p22-rear-x1.dxf](rear-retainer-quarter-p21-p22-rear-x1.dxf) | 1 | 3 | 256.14 x 255 | Rear retainer - notched plywood quarter |
-| [rear-retainer-quarter-p23-p24-rear-x1.dxf](rear-retainer-quarter-p23-p24-rear-x1.dxf) | 1 | 3 | 255 x 256.14 | Rear retainer - notched plywood quarter |
+| [rear-retainer-quarter-p19-p20-rear-x1.dxf](rear-retainer-quarter-p19-p20-rear-x1.dxf) | 1 | 3 | 256.14 x 255 | Rear retainer - optional motor tabs removed |
+| [rear-retainer-quarter-p20-p21-rear-x1.dxf](rear-retainer-quarter-p20-p21-rear-x1.dxf) | 1 | 3 | 255 x 256.14 | Rear retainer - optional motor tabs removed |
+| [rear-retainer-quarter-p21-p22-rear-x1.dxf](rear-retainer-quarter-p21-p22-rear-x1.dxf) | 1 | 3 | 256.14 x 255 | Rear retainer - optional tab removed, south tab retained |
+| [rear-retainer-quarter-p23-p24-rear-x1.dxf](rear-retainer-quarter-p23-p24-rear-x1.dxf) | 1 | 3 | 255 x 256.14 | Rear retainer - south tab retained |
 | [seconds-plywood-retainer-plate-1-x3.dxf](seconds-plywood-retainer-plate-1-x3.dxf) | 3 | 3 | 14.0 x 14.0 | Seconds 3 mm plywood front retainer plates |
 | [seconds-gear-3-mm-plywood-track-sector-01.dxf](seconds-gear-3-mm-plywood-track-sector-01.dxf) | 1 | 3 | 34.7 x 160.0 | Seconds gear - 3 mm plywood bearing track |
 | [seconds-gear-3-mm-plywood-track-sector-02-x5.dxf](seconds-gear-3-mm-plywood-track-sector-02-x5.dxf) | 5 | 3 | 138.3 x 87.9 | Seconds gear - 3 mm plywood bearing track |

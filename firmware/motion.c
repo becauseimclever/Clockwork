@@ -22,11 +22,9 @@ typedef enum {
     FAULT
 } motion_state_t;
 
-static const uint8_t motor_pins[4] = CLOCKWORK_MOTOR_PINS;
 static const uint8_t sensor_pins[3][4] = CLOCKWORK_SENSOR_PINS;
 static const int32_t sensor_reference[3][4] = CLOCKWORK_SENSOR_REFERENCE_SECONDS;
 static const uint32_t periods[3] = {86400u, 3600u, 60u};
-static const uint8_t half_steps[8] = {1, 3, 2, 6, 4, 12, 8, 9};
 static motion_state_t state = DISABLED;
 static bool previous[3][4];
 static uint32_t position;
@@ -35,18 +33,17 @@ static uint32_t homing_step_limit;
 static uint32_t steps_since_start;
 static uint32_t steps_since_anchor;
 static uint32_t steps_since_sensor[3];
-static unsigned sequence;
 static unsigned verified;
 static uint64_t next_step_us;
 
-static void coils_off(void)
+static void driver_disable(void)
 {
-    for (unsigned i = 0; i < 4; ++i) gpio_put(motor_pins[i], false);
+    gpio_put(CLOCKWORK_ENABLE_PIN, true);
 }
 
 static void fail(const char *message)
 {
-    coils_off();
+    driver_disable();
     state = FAULT;
     printf("Motor stopped: %s\n", message);
 }
@@ -70,6 +67,14 @@ static bool valid_configuration(void)
 
 void motion_init(void)
 {
+    if (!pin_config_valid()) {
+        printf("Motor disabled: invalid GPIO assignment.\n");
+        state = FAULT;
+        return;
+    }
+    gpio_init(CLOCKWORK_ENABLE_PIN);
+    gpio_put(CLOCKWORK_ENABLE_PIN, true);
+    gpio_set_dir(CLOCKWORK_ENABLE_PIN, GPIO_OUT);
     if (!CLOCKWORK_MOTION_ENABLED) {
         printf("Motor disabled: hardware calibration is not supplied.\n");
         return;
@@ -81,11 +86,12 @@ void motion_init(void)
     }
     steps_per_day = CLOCKWORK_STEPS_PER_DAY;
     homing_step_limit = CLOCKWORK_HOMING_STEP_LIMIT;
-    for (unsigned i = 0; i < 4; ++i) {
-        gpio_init(motor_pins[i]);
-        gpio_put(motor_pins[i], false);
-        gpio_set_dir(motor_pins[i], GPIO_OUT);
-    }
+    gpio_init(CLOCKWORK_STEP_PIN);
+    gpio_put(CLOCKWORK_STEP_PIN, false);
+    gpio_set_dir(CLOCKWORK_STEP_PIN, GPIO_OUT);
+    gpio_init(CLOCKWORK_DIR_PIN);
+    gpio_put(CLOCKWORK_DIR_PIN, CLOCKWORK_MOTOR_DIRECTION_LEVEL);
+    gpio_set_dir(CLOCKWORK_DIR_PIN, GPIO_OUT);
     for (unsigned hand = 0; hand < 3; ++hand) {
         for (unsigned i = 0; i < 4; ++i) {
             gpio_init(sensor_pins[hand][i]);
@@ -94,6 +100,7 @@ void motion_init(void)
             previous[hand][i] = !gpio_get(sensor_pins[hand][i]);
         }
     }
+    gpio_put(CLOCKWORK_ENABLE_PIN, false);
     state = HOMING;
     next_step_us = time_us_64();
     printf("Motor ready; waiting for time before homing.\n");
@@ -101,10 +108,9 @@ void motion_init(void)
 
 static void step_motor(void)
 {
-    sequence = (sequence + 1u) % 8u;
-    for (unsigned i = 0; i < 4; ++i) {
-        gpio_put(motor_pins[i], (half_steps[sequence] & (1u << i)) != 0);
-    }
+    gpio_put(CLOCKWORK_STEP_PIN, true);
+    busy_wait_us_32(CLOCKWORK_STEP_PULSE_US);
+    gpio_put(CLOCKWORK_STEP_PIN, false);
     ++steps_since_start;
     if (state != HOMING) {
         position = (position + 1u) % steps_per_day;

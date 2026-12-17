@@ -6,8 +6,12 @@
 
 /* Calibrate every field before changing this to true. */
 #define CLOCKWORK_MOTION_ENABLED false
-/* ULN2003 inputs IN1 through IN4; verify motor direction before use. */
-#define CLOCKWORK_MOTOR_PINS { 16, 17, 18, 19 }
+/* DRV8825 control signals; set direction after verifying the motor wiring. */
+#define CLOCKWORK_ENABLE_PIN 16u
+#define CLOCKWORK_STEP_PIN 17u
+#define CLOCKWORK_DIR_PIN 18u
+#define CLOCKWORK_MOTOR_DIRECTION_LEVEL 0u
+#define CLOCKWORK_STEP_PULSE_US 3u
 
 /* Rows: hour, minute, second. Columns: north, east, south, west. */
 #define CLOCKWORK_SENSOR_PINS \
@@ -26,7 +30,7 @@
       { 30, 930, 1830, 2730 }, \
       { 0, 15, 30, 45 } }
 
-/* Measured half-steps per full 24-hour hour-ring revolution. */
+/* Measured DRV8825 step pulses per full 24-hour hour-ring revolution. */
 #define CLOCKWORK_STEPS_PER_DAY 0u
 /* Set only after validating motor torque, timing, gear mesh, and homing. */
 #define CLOCKWORK_FAST_STEP_INTERVAL_US 0u

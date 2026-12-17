@@ -40,6 +40,24 @@ the model, the caul is raised 30 mm above the tray so the tray stays visible.
 - Six 10 mm push-out holes let you press the finished sheet up from below.
 - Sliding clearance between printed parts is 0.3 mm.
 
+## Offcut cutting templates
+
+Import these millimeter DXF outlines into the laser software and position copies
+over usable offcuts:
+
+- [50 x 50 mm square](offcut-square-50x50mm.dxf): cut 12 for a 4 x 3 layout.
+- [200 x 6.6 mm strip](offcut-strip-200x6.6mm.dxf): cut one for the long edge.
+  Alternatively, cut four [50 x 6.6 mm strips](offcut-strip-50x6.6mm.dxf)
+  from smaller offcuts; this adds three joints.
+
+The nominal assembled sheet is 200 x 156.6 mm, leaving 2.6 mm and 2.0 mm
+respectively for the bars to travel from fully retracted. The outlines specify
+finished sizes, not kerf-compensated toolpaths: apply the laser software's
+outside kerf compensation and verify a test cut with calipers. Dry-fit the
+pieces in the actual jig before gluing; print tolerances, cut size and glue
+lines can affect the fit. Do not cut one shared grid line without allowing for
+kerf, since the neighboring squares will come out undersized.
+
 ## Use
 
 1. Cover the tray floor and the bottom of the caul with packing tape or baking

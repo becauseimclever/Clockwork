@@ -700,3 +700,258 @@ superseded by the audit in entry 8. Do not reproduce the claimed recesses yet.
 - **FreeCAD follow-up:** Replace the six P12 sectors with these four quarters,
   retaining all lip cutouts and the 500 mm bearing surface, adding the four
   rear P12 marks, and leaving the printed tooth sectors unchanged.
+
+## 2026-12-13
+
+### 37. Added optional hour gear repair sector
+
+- **Time:** 2026-12-13 20:21 -06:00.
+- **Fusion source:** `Clockwork - experiment v54`.
+- **Objects:** New hidden T109 repair component; existing T024 and T025
+  sectors and the assembled ring are unchanged.
+- **Change:** Derived a 30-degree half of the ordinary 60-degree T024 solid,
+  retaining 35 teeth and two alignment lips. Recessed a 2.2 mm-high T109
+  block identifier 0.2 mm into the flat face opposite the lips. The derived
+  body is not parametrically linked to T024.
+- **Fabrication:** One STL contains one piece; print two as a repair substitute
+  for one T024. The T025 hand-and-magnet sector remains in the assembly.
+- **Verification:** The unmarked halves sum to the source volume and coincide
+  after a 30-degree rotation. The marked body is a single solid with two lip
+  tops; the exported mesh is closed. Physical gap size, fit, tooth alignment
+  at the seams and bond strength remain to be checked.
+- **FreeCAD follow-up:** Add the optional T109 repair piece and identifier
+  separately; do not replace the ordinary sectors in the reference assembly.
+
+## 2026-12-14
+
+### 38. Integrated optional motor mounts into the rear retainer
+
+- **Time:** 2026-12-14 08:53 -06:00.
+- **Fusion source:** `Clockwork - experiment`.
+- **Objects:** Four P19-P24 rear-retainer quarters, three optional 28BYJ-48
+  motor references, their pinions, and the retired T073 bracket references.
+- **Change:** Added three pairs of integral plywood tabs, filled the six old
+  bracket-anchor holes, and added six 3.4 mm through-holes with 6 mm,
+  90-degree front countersinks. Moved all three optional motor references
+  1.2 mm into the primary motor plane and hid the obsolete printed brackets
+  and old optional fastener references. Optional positions remain alternatives,
+  not simultaneous drives.
+- **Fabrication:** Re-exported the four rear-view P19-P24 DXFs with the new
+  tab outlines and through-holes, preserving the existing rear identifiers.
+  Countersinks are a separate operation after laser cutting. Retired the T073
+  optional-bracket STL and superseded rear-retainer LightBurn projects.
+- **Verification:** Four valid ring solids. All six holes have 3.4 mm through
+  bores and 6 mm countersinks at the front face. The updated DXFs retain CUT
+  and ENGRAVE layers and have the expected quarter extents. At the current
+  assembly position, no positive-volume intersections were detected between
+  each optional motor/pinion, the retainer, the printed hour-gear sectors or
+  the plywood bearing track. This does not prove clearance throughout gear
+  travel or assembly, nor physical plywood and fastener fit.
+- **FreeCAD follow-up:** Add the integral tabs and six countersunk motor holes,
+  remove the obsolete T073 brackets and anchors, align the optional motors to
+  the primary plane, and update the optional-motor hardware quantities.
+
+## 2026-12-15
+
+### 39. Added a provisional NEMA 17 motor envelope
+
+- **Time:** 2026-12-15 18:54 -06:00.
+- **Fusion source:** `Clockwork - experiment`, saved.
+- **Objects:** New hidden `NEMA 17 motor envelope - provisional reference`
+  component, with named housing, shaft and locating-boss reference bodies.
+  Existing motor, pinion and fabricated geometry are unchanged.
+- **Change:** Added a conservative 42.3 x 42.3 x 23 mm housing envelope at
+  X=0, Y=-200 mm, Z=5-28 mm, with a 5 mm shaft extending 22 mm from the front
+  and a 22 mm diameter x 2 mm boss. Dimensions are provisional from the
+  product drawing; the square envelope does not model rounded corners,
+  connector, mounting holes or detailed shaft geometry.
+- **Verification:** Saved the design and confirmed all three reference body
+  bounds. A static interference check against visible assembly bodies,
+  excluding the old motor and pinion, found the housing overlaps the P21-P22
+  and P23-P24 rear-retainer quarters by approximately 672 mm3 each.
+  Hidden components, gear travel and assembly clearance were not checked.
+- **Fabrication:** Reference only; no fabrication exports changed.
+- **FreeCAD follow-up:** Add the separate hidden reference envelope when
+  synchronizing, retaining the old motor geometry until the new mount and
+  drivetrain are designed. Do not treat the envelope as a printable part.
+
+### 40. Retired the three alternative motor mounts and wire combs
+
+- **Time:** 2026-12-15 19:10 -06:00.
+- **Fusion source:** `Clockwork - experiment`, saved.
+- **Objects:** P19-P20, P20-P21 and P21-P22 rear-retainer quarters; the three
+  optional 28BYJ-48 motor and pinion references; and the T002/T003 motor-wire
+  comb group and its hardware references.
+- **Change:** Suppressed the optional-tab, clearance-hole and countersink
+  features, retaining the filled old bracket-anchor holes. Hid the optional
+  motor and pinion references, and renamed and hid the comb group rather than
+  deleting its feature history. The original south tabs and two motor holes
+  remain, as do the 38 now-unused comb holes in the base.
+- **Fabrication:** Re-exported the three changed rear-view DXFs, retaining
+  their rear identifier engraving. P23-P24 is unchanged. Removed the retired
+  T002/T003 STLs and renamed the old T072 pinion export to quantity one; it
+  is a historical 28BYJ-48 part, not a NEMA 17 pinion.
+- **Verification:** All four rear-quarter bodies are valid solids. Both south
+  motor holes remain 3.4 mm with their modeled countersinks. The revised DXFs
+  contain closed millimeter CUT and ENGRAVE polylines, preserve the existing
+  identifier contours and all other round cuts, and remove exactly the six
+  optional motor holes. Physical fit and the NEMA 17 mount remain unverified.
+- **FreeCAD follow-up:** Remove the three optional tab pairs, holes and
+  countersinks; retain the south mount and the filled old bracket-anchor
+  holes. Retire the optional motors, pinions, T002/T003 combs and comb hardware;
+  leave the base holes unchanged until the new wiring design is resolved.
+
+### 41. Added experimental adjustable hour-ring idlers
+
+- **Time:** 2026-12-15 19:36 -06:00.
+- **Fusion source:** `Clockwork - experiment`, saved as version 60.
+- **Objects:** Three T110 20-tooth bearing idlers and T111 north, T112 west
+  and T113 east adjustable supports, in the new experimental hour-idler group.
+  Their 1 mm-high identifiers are recessed 0.2 mm into their undersides.
+- **Change:** Replaced the three retired optional motor positions with
+  nominally radially adjustable, 623-bearing-mounted idlers. The supports
+  reuse six former comb holes; the base and retained south drive are unchanged.
+  The bearing, washers and fasteners are specified as purchased parts, not
+  included as new Fusion reference bodies. See the
+  [idler design](project-spec.md#experimental-adjustable-hour-idlers) for
+  dimensions, stack and outstanding fit and wire-routing checks.
+- **Verification:** All six bodies are valid solids with healthy features.
+  Static checks against 1,230 other modeled bodies found only overlaps with
+  the retired optional motors, pinions and wire combs. The nominal tooth mesh
+  and socket-head envelopes were sampled as described in the specification.
+  No full-ring, physical, fit, strength, tool-access or wiring test was done.
+- **Fabrication:** Exported four high-resolution binary STLs, quantity three
+  for T110 and one each for T111-T113. All four mesh files are closed by
+  edge-count checks. Test one set before printing the rest.
+- **FreeCAD follow-up:** Recreate the three labeled idlers and supports from
+  the recorded geometry and assembly coordinates, then reproduce the mesh,
+  clearance and bearing-stack checks. Do not treat the nominal CAD fit as
+  physically validated.
+
+### 42. Started the separate Smaller Mk2 design
+
+- **Time:** 2026-12-15 21:50 -06:00.
+- **Fusion source:** `Clockwork / Smaller Mk2`: P001 v2, S001 v6, H001 v1
+  and A001 v5, all saved as separate linked documents. The large clock was
+  not modified.
+- **Objects:** MK2-P001 dovetailed plywood base quarter, MK2-S001 base
+  subassembly, MK2-H001 Pico reference and MK2-A001 full assembly with
+  conceptual ring and cardinal-sensor layout.
+- **Change:** Four identical, externally linked quarter parts form a 300 mm
+  OD base with a 70 mm central opening. Each uses a nominally gap-free
+  dovetail at each radial joint and a rear-readable identifier. The Pico
+  reference is centred above the opening. The rings and sensors are layout
+  references only; the base seams currently coincide with the cardinal axes.
+  No drives, sensor mounts or rear electronics are designed.
+- **Verification:** The part is a valid solid; all four part occurrences
+  are external references. Pairwise nominal checks found no positive-volume
+  overlap and a 5-6 mm-high annular section has no uncovered material.
+  Physical kerf, fit and strength remain unverified.
+- **Fabrication:** Exported the labeled, rear-view, quantity-four P001 DXF
+  for joint trials. It has no mounting or reinforcement holes.
+- **FreeCAD follow-up:** Recreate the P001 part and four-instance S001
+  assembly, P001's rear ID, the centred Pico envelope and conceptual layout.
+  See [Mk2 notes](smaller-mk2.md) for dimensions and unfinished design work.
+
+### 43. Reduced the Mk2 Pico wire opening and added its pedestal
+
+- **Time:** 2026-12-15 22:01 -06:00.
+- **Fusion source:** `Clockwork / Smaller Mk2`: P001 v3, S001 v7, new T001
+  v1 and A001 v6, saved as separate linked documents.
+- **Objects:** MK2-P001 base quarter, MK2-S001 base subassembly, new
+  MK2-T001 printed Pico pedestal and MK2-A001 full assembly.
+- **Change:** Reduced the assembled central opening from 70 mm to 15 mm
+  diameter and added one 3.4 mm pedestal mounting hole per base quarter.
+  The new pedestal covers the opening from the front, leaves a 4.65 mm-high
+  lateral wire passage and supports the Pico reference on four M2 insert
+  bosses. Its identifier is recessed into an underside foot.
+- **Verification:** All new and modified features are healthy, with valid
+  solids. The saved four-quarter assembly has no positive-volume overlaps or
+  gaps in the tested annular section. Four nominal 3 mm axle probes pass
+  through the base and pedestal. A 3 mm horizontal wire probe clears the
+  passage, and the 15 mm opening is covered in the nominal model; the Pico
+  and USB envelopes have no positive-volume pedestal intersection. Actual
+  wire bundle, connectors, fastener fit and print strength remain untested.
+- **Fabrication:** Replaced the P001 DXF with the smaller wire opening and
+  pedestal hole, and exported the labeled T001 STL. The DXF has two closed
+  CUT contours and eleven closed ENGRAVE contours; the STL passed an
+  edge-manifold check. Both are provisional.
+- **FreeCAD follow-up:** Add the P001 wire-opening infill and mounting hole;
+  update all four S001 occurrences and A001. Recreate T001, its underside
+  ID and the Pico wire passage. See the [Mk2 notes](smaller-mk2.md) for the
+  mounting stack and outstanding fit checks.
+
+### 44. Added the provisional Mk2 hour ring and bearing guides
+
+- **Time:** 2026-12-15 22:19 -06:00.
+- **Fusion source:** `Clockwork / Smaller Mk2`: P001 v4, S001 v8, new
+  P002 v1, H002 v1, T002 v1 and S002 v1, and A001 v7.
+- **Objects:** Four P001 radial slots; one 270 mm OD, 250-tooth plywood
+  P002 internal hour gear; four H002 623 bearing envelopes; eight T002
+  printed axial stops; linked S002 and updated A001.
+- **Change:** Added a one-piece gear, four diagonally placed adjustable
+  bearing guides and nominally non-contacting axial-retention lips. P002
+  and T002 have recessed identifiers. Detailed dimensions and provisional
+  screw stack are in the [Mk2 notes](smaller-mk2.md).
+- **Verification:** New and modified parts are valid solids with healthy
+  features. The re-opened full assembly has current external references and
+  correct saved occurrence positions; analysis found no positive-volume
+  interference among 20 modeled bodies. A sampled numerical study of an
+  idealized 20-tooth pinion showed no profile overlap through one coupled
+  tooth cycle; the actual drive remains undesigned. The ring, bearing races,
+  physical fit, full-revolution drag and runout are not validated.
+- **Fabrication:** Updated the P001 DXF and exported P002 DXF and T002 STL.
+  DXF cut and engraving contours are closed; the STL passes an edge-manifold
+  check. All files are provisional and require physical trials.
+- **FreeCAD follow-up:** Reproduce the P001 slots and P002, H002 and T002
+  parts and their S002 positions; update the linked full assembly. Recheck
+  the bearing stack, moving clearances and any later drive changes.
+
+## 2026-12-16
+
+### 45. Added the provisional Mk2 motor shaft and pinion
+
+- **Time:** 2026-12-16 14:12 -06:00.
+- **Fusion source:** `Clockwork / Smaller Mk2`: new P003 v1 and H003 v1,
+  T003 v2, S001 v9 and A001 v9. H002 and S002 were marked read-only to
+  manage the editable-document limit.
+- **Objects:** A dedicated P003 base quarter with a 6.2 mm shaft pilot;
+  H003 nominal 5 x 22 mm motor-shaft reference; T003 printed 20-tooth
+  pinion with a shaft bore, radial M3 screw clearance, nut pocket and top ID.
+- **Change:** Replaced one P001 occurrence with P003, then linked H003 and
+  T003 into the full assembly at the common drive axis. The motor body,
+  locating-boss clearance and mount remain undesigned; the pilot is not a
+  final motor opening. Dimensions are in the [Mk2 notes](smaller-mk2.md).
+- **Verification:** New parts are healthy solids. A saved full-assembly
+  check found no positive-volume interference among 22 bodies, and sampled
+  profile checks found no overlap over one coupled tooth cycle. Nominal M3
+  socket-head screw and hex-nut envelopes cleared the pinion in a separate
+  fit check. Real shaft grip, tooth mesh, strength and movement remain
+  untested.
+- **Fabrication:** Exported the P003 DXF and T003 STL; changed the P001 DXF
+  quantity from four to three. All are provisional. The DXF contours are
+  closed and the STL passed an edge-manifold check.
+- **FreeCAD follow-up:** Replace the first P001 occurrence with P003 and
+  recreate the H003 shaft and T003 pinion at the recorded axis and angular
+  phase. Recheck the mesh and hardware fit; later add the motor interface.
+
+### 46. Added Mk2 visualization finishes and checked printer fit
+
+- **Time:** 2026-12-16 17:49 -06:00.
+- **Fusion source:** `Clockwork / Smaller Mk2`: P001 v5, P002 v2, P003 v2,
+  T001 v2, T002 v2, T003 v3, H001 v2, S001 v10, S002 v2 and A001 v10.
+- **Change:** Applied a pale basswood-style grain to the plywood parts,
+  matte black to printed parts, green to the Pico PCB envelope and metal to
+  its USB envelope. The wood appearance uses Fusion's Pine texture as a
+  visual approximation; it does not change the specified plywood material.
+  Bearing H002 and shaft H003 retain their existing satin-steel appearance.
+- **Verification:** The reopened full assembly has current references and
+  the expected appearances on all 22 bodies. Component names, volumes and
+  transforms matched before and after the assembly reference refresh.
+  Each current Mk2 printed STL fits individually in the 248 x 205 x 270 mm
+  printer volume; see the [Mk2 notes](smaller-mk2.md#printer-build-volume).
+- **Fabrication:** Re-exported the three printed STLs and checked their
+  bounds and edge manifoldness. The existing laser DXFs were retained:
+  no solid geometry changed, and the STL/DXF formats do not carry finishes.
+- **FreeCAD follow-up:** Apply equivalent visual colors to the corresponding
+  parts and verify their linked appearances; no geometry change is required.

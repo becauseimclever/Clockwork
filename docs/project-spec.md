@@ -37,7 +37,8 @@ The solid base remains behind the open mechanism.
 - Use M3 hardware for all clock fasteners; wall-rail screws and their drywall
   anchors are the exception and must be selected for the wall and load.
 - Use standard M3 socket-head screws, with heads at the front and nuts at the
-  back where possible. Do not assume low-profile or custom screw heads.
+  back where possible. The old south motor mount uses the requested M3 x 8
+  countersunk exception; mounting hardware for the NEMA 17 is not yet designed.
 - Ask before using glue. Glue is approved for the separately printed hour,
   minute, and seconds hand tabs, the stationary printed numbered face to its plywood backer,
   and the three gears' printed sectors to their plywood backers. Other
@@ -52,7 +53,12 @@ The solid base remains behind the open mechanism.
 
 ## Drive and indicators
 
-- Use one **5 V 28BYJ-48 stepper motor** and a **ULN2003 motor driver**.
+- Replace the 28BYJ-48 with one
+  [NEMA 17 stepper](https://www.amazon.com/dp/B07PMWQ21T?th=1). Its
+  dimensions and current rating need confirmation; use the selected DRV8825
+  bipolar driver and redesign the motor mount, pinion, gearing and wiring.
+  The existing 28BYJ-48 model and ULN2003 firmware are not compatible as-is.
+  See the [drive transition](primary-drive-layout.md#nema-17-transition).
 - Mount the motor to the rear retainer ring for the outermost gear. The
   retainer supports the gear; the outer gear rotates and carries the hour
   indicator. A provisional internal-tooth drive and pinion are modeled; their
@@ -82,18 +88,17 @@ The solid base remains behind the open mechanism.
 
 ## Electronics and firmware
 
-The motor and ULN2003 are selected; supply sizing, wiring, controller selection
-and compatibility, timekeeping, homing, and synchronization remain to be
-worked out. The earlier PGA2350 and RM2 proposal may be evaluated but is not
-a validated implementation. Firmware will be designed later; see the
-[firmware notes](../firmware/README.md).
+The Pico 2 W firmware currently controls a 28BYJ-48 through a ULN2003; it
+must be redesigned for the selected DRV8825. Board compatibility, supply
+selection, wiring, motor current, motion calibration, homing and synchronization
+require validation; see the [firmware notes](../firmware/README.md).
 
 ## Working parts list
 
 | Item | Status |
 | --- | --- |
-| 28BYJ-48 stepper motor, 5 V | Selected; verify the actual unit and torque |
-| ULN2003 motor driver | Selected; verify the actual board and wiring |
+| NEMA 17 stepper motor | Selected replacement; verify the actual unit, dimensions, phase current and torque |
+| DRV8825 bipolar stepper driver and expansion board | Selected; verify board pinout, cooling, current limit and power supply |
 | Laser-cut base plate pieces | Four nominal 6.35 mm plywood keyed quarters modeled; verify for fabrication |
 | Base plate joinery | Five printed X splices and six bars retained; joint strength and fit TBD |
 | M3 bolts, washers, and nuts | Provisional candidates and modeled minute-stage axle and support hardware; see the hardware audit below |
@@ -102,8 +107,8 @@ a validated implementation. Firmware will be designed later; see the
 | Front retainer and numbered face | Four notched 3 mm plywood quarters and eight printed sectors modeled; face-to-backer glue approved, joint strength and retention TBD |
 | 608 bearings and axles | Four outer envelopes, 3 mm plywood reinforcement plates, printed sleeves and spacers with integral axial stops, and M3 bolt/nut references modeled |
 | 623 bearings and axles | Three each for the minute and seconds rings, with rear post stops, plywood front retaining plates and M3 hardware modeled |
-| Motor mount | Integral plywood tabs and flush M3 screw references modeled; fit, strength, and coupling TBD |
-| Hour ring and motor pinion | Segmented plywood and printed ring, printed pinion, and separate glued hour hand modeled; fit and strength TBD |
+| Motor mount | Existing tabs and fasteners are for the 28BYJ-48; hidden NEMA 17 reference intersects rear ring, mount TBD |
+| Hour ring and motor pinion | Existing pinion is for the 28BYJ-48; replacement coupling and ratio TBD; ring fit and strength require validation |
 | Hour-to-minute gear train | Two three-axle fixed gear trains and a widened segmented minute gear modeled; validation required |
 | Seconds ring and drive | Segmented 300T ring, two five-axle 60:1 trains, supports and separate two-ended hand modeled |
 | M3 pinion set screw | Intended; length, thread engagement, and fit TBD |
@@ -192,7 +197,12 @@ heads sit 0.1 mm below the ring front, with washers and nuts behind the motor
 ears.
 Countersinks require a separate machining operation after laser cutting. Test
 the thin plywood around them, the sector joints, and the actual hardware fit.
-Two unused 3.4 mm holes from the old bracket remain in the ring.
+The three alternative motor-tab pairs, their clearance holes and countersinks
+are suppressed; only the original south tabs and holes remain. The previously
+filled bracket-anchor holes stay filled. The 19 motor-wire comb assemblies
+and their hardware are retired and hidden; their 38 existing base holes
+remain. Neither the south mount nor the old pinion is validated for the
+replacement NEMA 17.
 
 In the reference CAD the 5 mm diameter, double-flat shaft ends at 35 mm above
 the base, 7 mm above the ring front at 28 mm. The bearing envelopes span 29 to
@@ -276,6 +286,12 @@ laser kerf, not modeled clearance, provides approximately 0.05 mm per side;
 the lip top is 0.5 mm below the plywood front surface. If a lip is too tight,
 sand the lip rather than enlarging the cutout.
 
+For an existing assembly with two approximately 30-degree gaps, optional T109
+repair sectors split an ordinary T024 sector into two identical 35-tooth
+pieces with two lips each. The T025 hand and magnet sector remains necessary.
+Dry-fit both repair pieces and check the tooth pitch across all four adjoining
+seams before gluing; the actual gaps have not been measured in CAD.
+
 Before installing the retainers, dry-fit the four plywood quarters on a flat
 surface with their dovetails engaged and check that the outside edge is
 continuous at every seam. Press the printed sectors' lips into their cutouts
@@ -323,6 +339,60 @@ not a continuous-motion,
 load, or tolerance test. In particular, print accuracy, bearing adjustment,
 runout and backlash may cause binding, and the teeth need a physical mesh
 test before fabrication.
+
+#### Experimental adjustable hour idlers
+
+Fusion v60 adds three 20-tooth T110 idler gears, on T111 north, T112 west and
+T113 east supports, in place of the three retired optional motors. Each gear
+uses the relieved T072 tooth profile and rotates on a purchased 623 bearing;
+it is not motor-driven. The nominal idler axes are (0, 200), (-200, 0) and
+(195.6295, 41.5823) mm. The axes are 200 mm from the hour-ring centre.
+The supports reuse two existing 3.4 mm base holes each; no new base holes were
+added. The south motor drive remains a separate, unfinished NEMA 17 redesign.
+
+The 2.4 mm-thick feet support 16 mm OD posts, with a radial axle slot of
+nominally +/-1.5 mm and a side-entry M3 nut pocket. Each idler has a nominal
+10 mm diameter by 4 mm deep bearing pocket, a 5.4 mm through-bore and a
+1 mm pocket ledge. From the top of the post, the proposed axle stack is
+three 5 mm OD x 0.5 mm M3 washers, one 623 bearing, one matching washer,
+then a standard M3 socket head; a stock M3 x 14 screw engages the captive nut.
+Each support uses two more M3 x 14 screws, rear washers and nuts. These
+washers are not the larger nylon thrust washers. Bearing-pocket retention,
+print fit, nut fit, screw projection, inner-race contact, ledge clearance from
+the bearing shields and washer clearance from the gear must be checked with
+the actual parts. The nominal 5 mm washer in the 5.4 mm bore has only 0.2 mm
+radial clearance when centered.
+
+The feet are 8 mm wide along these XY centreline paths (mm); the first two
+points in each path are the reused mounting-hole centres:
+
+| Support | Centreline points |
+| --- | --- |
+| T111 north | (-44, 185), (-26, 185), (-22, 197), (3, 197) |
+| T112 west | (-177, -29), (-177, -11), (-180, -1), (-200, 0) |
+| T113 east | (175, 11), (175, 29), (195.6295, 41.5823) |
+
+Posts end at Z=27.5 mm; their 3.4 mm-wide axle slots extend down to Z=19 mm.
+The side-entry nut pockets occupy Z=22-24.8 mm. These supports are derived
+solids; changes to their source study do not update them automatically.
+
+The six labeled bodies were checked against all other modeled assembly bodies:
+the only positive-volume overlaps were with the retired optional motors,
+pinions and wire combs. At nominal position, the minimum gear-to-ring
+separation is about 0.138 mm. Thirteen sampled coupled positions over one
+tooth pitch showed no positive-volume tooth intersection; at the outward
+1.5 mm adjustment limit, sampled teeth do intersect. Socket-head envelopes
+were checked at the slot endpoints and nominal positions; only the retired
+motor and pinion references intersected. These are nominal, sampled CAD
+checks, not a full-revolution, tolerance, load, or physical fit test.
+
+Set each idler with backlash, not preload; the full slot range is not a
+permissible gear-mesh range. The idlers can limit radial play but cannot
+guarantee zero runout or correct an out-of-round ring. Check contact and free
+rotation through a full revolution after tightening. The north LED feed clip
+is clear of the support in CAD, but its wires are not modeled and may need a
+detour. Check wiring, assembly order and tool access, particularly before the
+minute ring is installed.
 
 With the base front at Z=0, the printed teeth span 29.2-32 mm and the plywood
 track spans 32-35 mm. The track lies within the bearing's 29-36 mm height;
@@ -392,7 +462,8 @@ must be placed diagonally on a 210 x 210 mm bed, where it takes about
 [hour-gear-p12-dovetail-quarter-rear-x4.dxf](../exports/Fusion/dxf/hour-gear-p12-dovetail-quarter-rear-x4.dxf),
 [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl),
 [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](../exports/Fusion/stl/hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl)
-and the relieved, labeled [motor pinion](../exports/Fusion/stl/motor-pinion-module-1-20t-t072-id-x4.stl).
+and the relieved, labeled [old-motor pinion](../exports/Fusion/stl/motor-pinion-module-1-20t-t072-id-x1.stl),
+which is not suitable for the replacement motor without redesign.
 The older single-sector and pinion test STLs predate the lips, the 60-degree
 sectors and the backlash relief.
 
@@ -673,9 +744,10 @@ print strength, and assembly access; the lower spacers' 0.75 mm thread
 projection is especially sensitive to material and washer thickness.
 Recalculate lengths for actual parts rather than assuming these candidates fit.
 The cleat screws now use stock M3 x 25 (no cut-length screws; longer screws may
-protrude behind the clock). The motor mount uses countersunk heads, and the pinion calls for a
-set screw. These have not yet been reconciled with the standard socket-head
-hardware requirement and must not be treated as selected hardware.
+protrude behind the clock). The requested countersunk motor heads are a
+specific exception to the general socket-head rule; verify stock M3 x 8
+countersunk screws and the actual head profile. The pinion set screw remains
+unresolved.
 
 ### Provisional rear joinery
 

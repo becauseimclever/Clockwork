@@ -1,5 +1,12 @@
 # First mechanical test and assembly plan
 
+**Motor transition:** The mechanical motor parts and installation steps in
+this plan are for the former 28BYJ-48 drive, not the NEMA 17 replacement. Do not
+use them for the new motor; the mount remains to be designed. Firmware now uses
+DRV8825 STEP/DIR/EN signals, but wiring and motion calibration are not yet
+validated. See the [drive transition](primary-drive-layout.md#nema-17-transition)
+and [firmware wiring guide](../firmware/README.md#drv8825-expansion-board-control-wiring).
+
 This plan covers the first physical build from the exports of Fusion
 `Clockwork - experiment v13`. The design is provisional and nothing has been
 test-printed, so each stage is a go/no-go check. If a check fails, stop and
@@ -13,7 +20,8 @@ and [exports/Fusion/dxf](../exports/Fusion/dxf); see the notes beside them for q
 
 ## Stage 0: Parts to have on hand
 
-- Pico 2 W, ULN2003 board, 28BYJ-48 motor and a 5 V supply.
+- Pico 2 W, NEMA 17 motor and DRV8825 driver; the motor supply and safe wiring
+  remain to be designed.
 - A3144 Hall sensors (4 are enough for the desk test; 16 for the full build)
   and 6 x 2 mm disc magnets.
 - M2 heat-set inserts (6 mm long, 3.5 mm OD), M2 screws, soldering iron and
@@ -34,7 +42,7 @@ Print:
 2. One Hall sensor arm for each ring. Each ring's arm differs, so print one of
    each of the four.
 3. The magnet covers and one gear sector with a magnet pocket.
-4. One motor pinion and one optional motor bracket.
+4. Defer the motor pinion until the NEMA 17 drive is redesigned.
 5. The 608 bearing sleeves, inner-race spacers and rear washers.
 
 Laser-cut: the two plywood cavity covers, the two scale halves, and the small
@@ -53,13 +61,17 @@ Laser-cut: the two plywood cavity covers, the two scale halves, and the small
    tighten carefully; verify that insulation is held without damage.
    Individually insulate unused ends and leave slack for deck removal.
    Dry-fit the plywood cover halves; their coincident edges make kerf matter.
-5. Wire the Pico, ULN2003 and motor per the
-   [GPIO table](../firmware/README.md): IN1-IN4 on GP16-19, Hall sensors on
-   GP0-15.
+5. Before wiring a motor, identify the control-board S/V/G pinout and follow the
+   [DRV8825 wiring table](../firmware/README.md#drv8825-expansion-board-control-wiring):
+   EN/S to GP16, STEP/S to GP17, DIR/S to GP18, and G to Pico GND. Leave the V
+   row disconnected from the Pico until the exact board documentation confirms
+   its role. Hall sensors use GP0-15.
 6. Power the A3144 sensors from 5 V. Never pull an input up to 5 V; the
    firmware's pull-ups are 3.3 V.
-7. Build and flash the firmware as in the firmware README. Do not leave the
-   first powered tests unattended.
+7. Follow the firmware README before building or flashing. Clock motion is
+   disabled until calibrated; the separate hardware-test program starts the
+   motor automatically, so do not run it until wiring is verified. Do not leave
+   the first powered tests unattended.
 8. Put a magnet in the printed pocket and sweep it past an A3144 in its arm.
    Check polarity, slot fit, and that it triggers at the modeled gaps: about
    5.5 mm (hour), 2.1 mm (minute and seconds) and 1.8 mm (millisecond).
@@ -90,6 +102,34 @@ Run these while the large parts print and cut.
 
 **Go/no-go:** the gears run smoothly, holes and bearings fit, the splice lies
 flat and the glue joint holds.
+
+### Hour ring drag and experimental idlers
+
+1. With power off, support the clock and ring safely. Disconnect the motor
+   and all meshing pinions, and turn the ring through a full revolution.
+   Record where resistance changes. Measure radial and axial movement at
+   several positions, preferably with a dial indicator; record both total
+   movement and tight spots before adjusting anything.
+2. Inspect the plywood track and seams for steps, and check ring flatness,
+   rubbing at the axial stops or hardware, and contact with each 608.
+   Individually spin each bearing; check alignment and that tightened
+   fasteners clamp its inner race and spacer, not the outer race. Correct
+   the identified rubbing or bearing fault before adding idler load. Do not
+   add lubricant until the contact materials and compatibility are known.
+3. Print one T110 gear and its support first. Check the actual 623 bearing
+   fits and stays in the pocket without cracking it; check the ledge does not
+   contact the inner race or shields. Assemble the four specified 5 mm OD
+   washers and confirm they clear the 5.4 mm gear bore and bear only on the
+   bearing's inner race. Check screw, nut, slot and tool access; with the axle
+   tightened, the gear must spin freely. Revise any failed fit before printing
+   the remaining idlers.
+4. Fit the supports using existing base holes and check LED-wire clearance.
+   Set each gear with a little backlash, not forced into the ring. Rotate the
+   ring a full revolution, checking all meshes, sector seams, drag and radial
+   play. Lock the adjusters and repeat: tightening can shift their setting.
+   If any mesh binds, or the needed movement exceeds the available adjustment,
+   stop and measure the ring before modifying the design. These idlers cannot
+   remove runout caused by an out-of-round or misaligned ring.
 
 ### Sectors 1 and 2 test-fit set
 
@@ -173,12 +213,13 @@ Start once Stage 3 passes, running laser and printer in parallel.
    scale goes before or after the rings; dry-fit first.
 5. **Gear trains**, with these constraints:
    - minute A-axle screws before the minute ring;
+   - dry-fit the experimental hour idlers and their axle tools before the
+     minute ring; final assembly access remains to be verified;
    - the ten seconds front-headed screws before the seconds ring;
    - millisecond input bracket screws before the B gears and millisecond ring;
-   - optional motor brackets before the hour gear.
-6. **Motor and pinion** on the rear retainer's plywood tabs. The original motor
-   ears use countersunk screws, which conflicts with the standard
-   socket-head requirement and is unresolved in the hardware list.
+   - motor installation order remains to be established for the NEMA 17.
+6. **Motor and pinion:** defer installation until the south mount and drive
+   are redesigned and validated for the NEMA 17.
 7. **Rear retainer ring** with its 16 M3 x 40 standoffs, then the 608 bearings
    with rear-flanged sleeves, spacers and M3 x 30 axles. Insert each sleeve
    from behind: its 14 mm OD x 2 mm flange must bear on the back of the

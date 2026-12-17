@@ -7,6 +7,10 @@ purchased hardware or supplies. Identifiers identify part types, not positions.
 The export inventories are provisional snapshots, so their groupings and
 quantities must still be reconciled with the current model before fabrication.
 
+Motor-related parts in this inventory describe the former 28BYJ-48 assembly;
+the NEMA 17 mount, pinion and cable routing are not yet designed. See the
+[drive transition](primary-drive-layout.md#nema-17-transition).
+
 ## Plywood labels under review
 
 Use the files linked below. Earlier P01/P02 rear-ID DXFs placed all entities
@@ -82,22 +86,27 @@ These links are the existing **unmarked** cut files. Do not treat them as labele
 
 ## Printed parts
 
+T073 optional motor brackets, the three optional motor-tab pairs, and the
+T002/T003 motor-wire combs are retired. Their Fusion history is retained.
+
 The following extremely small parts are identified in their Fusion body names
 only, as requested; they are not physically marked: T026, T042, T045-T048,
 T053-T055, T058, T066, T068, T070, T082, T086, and T091, T101-T103. The original STL
 geometry is unchanged for these body-name-only parts. T012-T019 now have
-recessed identifiers. T002, T003 and T072 have verified identifier recesses
-and refreshed exports below.
+recessed identifiers. T072 has a verified identifier recess and an export
+for the old motor only.
 
 Unless otherwise noted, the STL files below are existing **unmarked** exports.
-The T002, T003, T012-T019, T056, T057, T059-T061, T063-T065, T067, T071
+The T012-T019, T056, T057, T059-T061, T063-T065, T067, T071
 and T072 links are labeled exports.
 
-T002 and T003 have 2 mm-high identifiers recessed 0.2 mm into their flat
-exteriors, away from the wire grooves and mounting holes. T072 has the same
-size recess on the front hub face, clear of the shaft bore and teeth. Each
-linked file contains one part; print the quantity in the table. The T072
-quantity includes three optional motors.
+Experimental T110-T113 also have 1 mm-high identifiers recessed 0.2 mm into
+their undersides. Print one test set before committing to the full quantities.
+
+The retired T002 and T003 have 2 mm-high identifiers recessed 0.2 mm into
+their flat exteriors. T072 has the same size recess on the front hub face.
+The T072 export is a historical one-part reference for the 28BYJ-48 and must
+not be printed for the NEMA 17 replacement.
 
 T059-T061 have 2 mm-high identifiers recessed 0.2 mm into their rear-facing
 flat gear faces, clear of the bores and teeth. Each STL contains one gear;
@@ -125,11 +134,16 @@ T020-T023 have 1.8 mm-high identifiers recessed 0.2 mm into the side of
 each hour sensor post. Each STL contains one printed arm, without the A3144
 sensor reference; print one of each.
 
+T109 is an optional repair part, not an addition to the normal gear count.
+Two identical halves replace one ordinary T024 sector when the assembly has
+two suitable 30-degree gaps. Each has a recessed identifier on the flat face
+opposite its alignment lips.
+
 | ID | Part / Fusion component | Qty | Print file |
 | --- | --- | ---: | --- |
 | T001 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders | 49 | [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](../exports/Fusion/stl/led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) |
-| T002 | Motor wire retainers - five 1.4 mm channels | 19 | [Labeled saddle STL](../exports/Fusion/stl/motor-wire-retainer-five-groove-saddle-t002-id-x19.stl) |
-| T003 | Motor wire retainers - removable grooved top brackets | 19 | [Labeled bracket STL](../exports/Fusion/stl/motor-wire-retainer-removable-top-bracket-t003-id-x19.stl) |
+| T002 | Motor wire retainer saddle | 0 | Retired |
+| T003 | Motor wire retainer top bracket | 0 | Retired |
 | T004 | Additional visual idler through-bolt support posts | 2 | [additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl](../exports/Fusion/stl/additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl) |
 | T005 | Bearing M3 rear-flanged axle sleeves | 4 | [Refreshed labeled STL](../exports/Fusion/stl/outer-bearing-m3-axle-sleeve-01-x4.stl) |
 | T006 | Bearing M3 inner-race and rear washers | 4 | [Refreshed labeled STL](../exports/Fusion/stl/outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl) |
@@ -197,8 +211,7 @@ sensor reference; print one of each.
 | T068 | Minute train axle B - M3 sleeve | 2 | [Sleeve STL, name-only ID](../exports/Fusion/stl/minute-train-axle-b-sleeve-name-only-t068-x2.stl) |
 | T070 | Minute train axle C - M3 sleeve | 2 | [Sleeve STL, name-only ID](../exports/Fusion/stl/minute-train-axle-c-sleeve-name-only-t070-x2.stl) |
 | T071 | Minute train axle C - through-bolt post | 2 | [Labeled support post STL](../exports/Fusion/stl/minute-train-axle-c-support-post-t071-through-hole-id-x2.stl) |
-| T072 | Motor pinion - module 1 20 teeth | 4 | [Labeled pinion STL](../exports/Fusion/stl/motor-pinion-module-1-20t-t072-id-x4.stl) |
-| T073 | Optional motor mounting brackets - three positions | 6 | [optional-motor-bracket-09-a-x6.stl](../exports/Fusion/stl/optional-motor-bracket-09-a-x6.stl) |
+| T072 | Old 28BYJ-48 motor pinion - module 1 20 teeth | 1 historical | [Labeled pinion STL](../exports/Fusion/stl/motor-pinion-module-1-20t-t072-id-x1.stl); not for NEMA 17 |
 | T074 | Pico center pedestal, east half | 1 | [H-bar, marked STL](../exports/Fusion/stl/pico-center-pedestal-east-t074-h-bars-x1.stl) |
 | T075 | Pico center pedestal, west half | 1 | [H-bar, marked STL](../exports/Fusion/stl/pico-center-pedestal-west-t075-h-bars-x1.stl) |
 | T076 | Removable east guide, 20 wires | 1 | [pico-wire-guide-east-20-channel.stl](../exports/Fusion/stl/pico-wire-guide-east-20-channel.stl) |
@@ -234,22 +247,27 @@ sensor reference; print one of each.
 | T106 | Seconds train through-bolt support posts | 2 | [seconds-c-m3-support-post-primary-x2.stl](../exports/Fusion/stl/seconds-c-m3-support-post-primary-x2.stl) |
 | T107 | Seconds train through-bolt support posts | 4 | [seconds-d-m3-support-post-primary-x4.stl](../exports/Fusion/stl/seconds-d-m3-support-post-primary-x4.stl) |
 | T108 | Visual idler through-bolt support posts | 4 | [visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl](../exports/Fusion/stl/visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x4.stl) |
+| T109 | Hour gear - optional 30-degree repair tooth sector, 35 teeth and two alignment lips | 2 for repair | [Repair sector STL](../exports/Fusion/stl/hour-gear-420t-30-deg-repair-sector-t109-id-x2.stl) |
+| T110 | Experimental 20-tooth hour idler gear for 623 bearing | 3 | [Idler gear STL](../exports/Fusion/stl/hour-ring-bearing-idler-20t-t110-id-x3.stl) |
+| T111 | Experimental north adjustable hour-idler support | 1 | [North support STL](../exports/Fusion/stl/hour-ring-adjustable-idler-support-north-t111-id-x1.stl) |
+| T112 | Experimental west adjustable hour-idler support | 1 | [West support STL](../exports/Fusion/stl/hour-ring-adjustable-idler-support-west-t112-id-x1.stl) |
+| T113 | Experimental east adjustable hour-idler support | 1 | [East support STL](../exports/Fusion/stl/hour-ring-adjustable-idler-support-east-t113-id-x1.stl) |
 
 ## Purchased hardware and supplies
 
 Identify these by their container or packaging; no engraving of purchased
 hardware is represented in the model. Counts and specifications below are
-provisional and follow the [hardware BOM](hardware-bom.md), including the
-empty optional motor brackets. TBD items are not finalized selections.
+provisional and follow the [hardware BOM](hardware-bom.md). TBD items are not
+finalized selections.
 
 | ID | Item | Quantity per clock | Notes |
 | --- | --- | ---: | --- |
-| H01 | M3 x 8 socket-head screw | 6 | Optional bracket anchors; motor-ear solution unresolved |
+| H01 | M3 x 8 socket-head screw | 0 | Retired optional bracket anchors |
 | H02 | M3 x 10 socket-head screw | 8 | |
 | H03 | M3 x 12 socket-head screw | 4 | |
-| H04 | M3 x 14 socket-head screw | 32 | |
+| H04 | M3 x 14 socket-head screw | 41 | Includes 9 experimental hour-idler screws |
 | H05 | M3 x 15 socket-head screw | 4 | |
-| H06 | M3 x 16 socket-head screw | 38 | |
+| H06 | M3 x 16 socket-head screw | 0 | Retired motor-wire combs |
 | H07 | M3 x 20 socket-head screw | 10 | |
 | H08 | M3 x 25 socket-head screw | 10 | |
 | H09 | M3 x 30 socket-head screw | 10 | |
@@ -259,16 +277,16 @@ empty optional motor brackets. TBD items are not finalized selections.
 | H13 | M3 x 50 socket-head screw | 9 | |
 | H14 | M3 x 55 socket-head screw | 5 | |
 | H15 | M3 x 60 socket-head screw | 3 | |
-| H16 | M3 hex nut | 186 plus 2 provisional | Motor-ear pair depends on unresolved mount |
-| H17 | 7 x 0.5 mm M3 washer | 127 plus 2 provisional | Motor-ear pair depends on unresolved mount |
+| H16 | M3 hex nut | 151 plus 2 provisional | Includes 9 experimental hour-idler nuts; old motor-ear pair depends on the new mount |
+| H17 | 7 x 0.5 mm M3 washer | 95 plus 2 provisional | Includes 6 experimental hour-idler mounting washers; old motor-ear pair depends on the new mount |
 | H18 | 7 x 1 mm M3 washer | 20 | |
 | H19 | 6 x 1 mm M3 washer | 27 | |
-| H20 | 5 x 0.5 mm M3 inner-race washer | 12 | |
+| H20 | 5 x 0.5 mm M3 inner-race washer | 24 | Includes 12 experimental hour-idler washers |
 | H21 | M3 nylon thrust washer, 7 x 0.95 mm | 32 | Check actual bore and clearance |
 | H22 | 608 bearing | 4 | 8 x 22 x 7 mm |
-| H23 | 623 bearing | 9 | 3 x 10 x 4 mm |
-| H24 | 5 V 28BYJ-48 motor | 1 | Additional motors optional |
-| H25 | ULN2003 motor driver | 1 | One per installed motor |
+| H23 | 623 bearing | 12 | 3 x 10 x 4 mm; includes 3 experimental hour idlers |
+| H24 | NEMA 17 motor | 1 | Verify actual motor dimensions and rating |
+| H25 | DRV8825 motor driver and expansion board | 1 set | Verify wiring, supply, current limit and cooling |
 | H26 | Raspberry Pi Pico 2 W | 1 | |
 | H27 | M2 heat-set insert | 4 | 6 mm long, 3.5 mm OD |
 | H28 | M2 Pico mounting screw | 4 | Length and head fit TBD |
@@ -276,16 +294,16 @@ empty optional motor brackets. TBD items are not finalized selections.
 | H30 | A3144 Hall-effect switch | 16 | Four per ring |
 | H31 | M3 pinion set screw | TBD | Historical concept, not an approved selection |
 | H32 | Insulated 22 AWG wire | Length TBD | 1.25 mm insulation OD |
-| H33 | Motor leads | Length TBD | Five leads per installed motor |
+| H33 | Motor leads | Length TBD | New motor cable and routing TBD |
 | H34 | Sensor interface, pull-ups, connectors and insulation | TBD | Final circuit not designed |
-| H35 | 5 V supply and power wiring/connectors | TBD | Not yet sized |
+| H35 | Supplies and power wiring/connectors | TBD | Not yet sized for driver, controller and LEDs |
 | H36 | Wall rail screws | 2 locations | Select for wall and load |
 | H37 | Wall anchors or structural support | TBD | Select for wall and load |
 | H38 | Adhesive | Amount/type TBD | Use only at approved joints; see BOM |
 | H39 | WS2812B carrier board | 24 | 9 x 9 mm, 2.6 mm central height |
 | H40 | 30 AWG LED link wire | Length TBD | 0.8 mm insulation OD |
 | H41 | LED data interface and power protection | TBD | Final electrical design not established |
-| H42 | M3 x 6 socket-head screw | 2 per optional motor | Optional motor-ear reference; check fit |
+| H42 | M3 x 6 socket-head screw | 0 | Retired optional motor-ear reference |
 
 The original motor-ear countersunk screw references are not approved
 fasteners. Their replacement is unresolved; do not order them as part of H01.

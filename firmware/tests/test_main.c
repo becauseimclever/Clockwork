@@ -5,15 +5,19 @@
 #include <string.h>
 
 #include "config.h"
+#ifdef CLOCKWORK_HARDWARE_CONFIG_HEADER
+#include CLOCKWORK_HARDWARE_CONFIG_HEADER
+#else
 #include "hardware_config.h"
+#endif
 #include "motion.h"
 #include "motion_math.h"
 
 static uint64_t fake_us;
 static uint32_t physical_position = 21598;
 static unsigned motor_steps;
-static bool coil[4];
-static bool output[4];
+static bool gpio_values[30];
+static bool output[30];
 static bool second_sensor_failed;
 
 uint64_t time_us_64(void) { return fake_us; }
@@ -21,17 +25,21 @@ void gpio_init(uint32_t pin) { (void)pin; }
 void gpio_pull_up(uint32_t pin) { (void)pin; }
 void gpio_set_dir(uint32_t pin, bool is_output)
 {
-    if (pin < 4) output[pin] = is_output;
+    if (pin < 30) output[pin] = is_output;
 }
 void gpio_put(uint32_t pin, bool value)
 {
-    if (pin >= 4) return;
-    coil[pin] = value;
-    if (pin == 3 && output[3] && (coil[0] || coil[1] || coil[2] || coil[3])) {
+    if (pin >= 30) return;
+    bool rising_step = pin == CLOCKWORK_STEP_PIN && !gpio_values[pin] && value;
+    gpio_values[pin] = value;
+    if (rising_step && output[CLOCKWORK_STEP_PIN] &&
+        !gpio_values[CLOCKWORK_ENABLE_PIN] && gpio_values[CLOCKWORK_DIR_PIN] ==
+        CLOCKWORK_MOTOR_DIRECTION_LEVEL) {
         physical_position = (physical_position + 1) % 86400;
         ++motor_steps;
     }
 }
+void busy_wait_us_32(uint32_t delay_us) { (void)delay_us; }
 bool gpio_get(uint32_t pin)
 {
     static const uint32_t periods[] = {86400, 3600, 60};
@@ -60,11 +68,13 @@ static void test_configuration(void)
 
 static void test_pin_assignments(void)
 {
-    const uint8_t motor[] = CLOCKWORK_MOTOR_PINS;
     const uint8_t sensors[3][4] = CLOCKWORK_SENSOR_PINS;
     const uint8_t extra[] = CLOCKWORK_MILLISECOND_SENSOR_PINS;
     bool used[30] = {false};
-    for (unsigned i = 0; i < 4; ++i) {
+    const uint8_t motor[] = {
+        CLOCKWORK_ENABLE_PIN, CLOCKWORK_STEP_PIN, CLOCKWORK_DIR_PIN
+    };
+    for (unsigned i = 0; i < 3; ++i) {
         assert(motor[i] <= 22 && !used[motor[i]]);
         used[motor[i]] = true;
     }
@@ -85,13 +95,13 @@ static void test_pin_assignments(void)
 static void test_nominal_sensor_references(void)
 {
     const int32_t reference[3][4] = CLOCKWORK_SENSOR_REFERENCE_SECONDS;
-    for (unsigned i = 0; i < 4; ++i) {
-        assert(motion_sensor_matches(3600u + i * 21600u, 86400, 86400,
-                                     (uint32_t)reference[0][i], 0));
-        assert(motion_sensor_matches(30u + i * 900u, 86400, 3600,
-                                     (uint32_t)reference[1][i], 0));
-        assert(motion_sensor_matches(i * 15u, 86400, 60,
-                                     (uint32_t)reference[2][i], 0));
+    static const uint32_t periods[] = {86400u, 3600u, 60u};
+    for (unsigned hand = 0; hand < 3; ++hand) {
+        for (unsigned i = 0; i < 4; ++i) {
+            uint32_t step = motion_step_at_time((uint32_t)reference[hand][i], 86400u);
+            assert(motion_sensor_matches(step, 86400u, periods[hand],
+                                         (uint32_t)reference[hand][i], 0));
+        }
     }
 }
 
@@ -121,7 +131,7 @@ static void test_motion(void)
     }
     assert(motor_steps > stopped);
     assert(motor_steps - stopped < 25);
-    assert(!coil[0] && !coil[1] && !coil[2] && !coil[3]);
+    assert(gpio_values[CLOCKWORK_ENABLE_PIN]);
 }
 
 int main(void)

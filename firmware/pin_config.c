@@ -17,13 +17,12 @@ static bool reserve_pin(bool used[30], unsigned pin)
 
 bool pin_config_valid(void)
 {
-    static const uint8_t motor[] = CLOCKWORK_MOTOR_PINS;
     static const uint8_t sensors[3][4] = CLOCKWORK_SENSOR_PINS;
     static const uint8_t milliseconds[] = CLOCKWORK_MILLISECOND_SENSOR_PINS;
     bool used[30] = {false};
-    for (unsigned i = 0; i < 4; ++i) {
-        if (!reserve_pin(used, motor[i])) return false;
-    }
+    if (!reserve_pin(used, CLOCKWORK_ENABLE_PIN) ||
+        !reserve_pin(used, CLOCKWORK_STEP_PIN) ||
+        !reserve_pin(used, CLOCKWORK_DIR_PIN)) return false;
     for (unsigned hand = 0; hand < 3; ++hand) {
         for (unsigned i = 0; i < 4; ++i) {
             if (!reserve_pin(used, sensors[hand][i])) return false;

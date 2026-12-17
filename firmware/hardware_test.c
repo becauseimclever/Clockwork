@@ -15,7 +15,11 @@
 #include "time_sync.h"
 
 /* Bench wiring, independent of the clock firmware configuration. */
-#define MOTOR_PINS { 16, 17, 18, 19 }
+#define MOTOR_ENABLE_PIN 16u
+#define MOTOR_STEP_PIN 17u
+#define MOTOR_DIR_PIN 18u
+#define MOTOR_DIRECTION_LEVEL 0u
+#define STEP_PULSE_US 3u
 /* Rows: hour, minute, second, millisecond. Columns: north, east, south, west. */
 #define SENSOR_PINS \
     { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }
@@ -24,14 +28,11 @@
 #define TEST_UART uart0
 #define TEST_UART_TX_PIN 28u
 #define TEST_UART_BAUD 115200u
-#define TEST_STEP_INTERVAL_US 3000u
-#define TEST_HALF_STEPS_PER_REV 4096u
+#define TEST_STEP_INTERVAL_US 20000u
 #define TEST_STATUS_INTERVAL_US 1000000u
 #define SENSOR_COUNT 16u
 
-static const uint8_t motor_pins[4] = MOTOR_PINS;
 static const uint8_t sensor_pins[SENSOR_COUNT] = SENSOR_PINS;
-static const uint8_t half_steps[8] = {1, 3, 2, 6, 4, 12, 8, 9};
 static const char *const ring_names[4] = {"hour", "minute", "second", "millisecond"};
 static const char direction_names[4] = {'N', 'E', 'S', 'W'};
 
@@ -59,12 +60,10 @@ static void start_setup(void)
 
 static bool step_motor(repeating_timer_t *timer)
 {
-    static unsigned sequence;
     (void)timer;
-    sequence = (sequence + 1u) % 8u;
-    for (unsigned i = 0; i < 4; ++i) {
-        gpio_put(motor_pins[i], (half_steps[sequence] & (1u << i)) != 0);
-    }
+    gpio_put(MOTOR_STEP_PIN, true);
+    busy_wait_us_32(STEP_PULSE_US);
+    gpio_put(MOTOR_STEP_PIN, false);
     ++steps;
     return true;
 }
@@ -169,11 +168,15 @@ int main(void)
     if (!led_available) report("Onboard LED and Wi-Fi unavailable: CYW43 init failed.\r\n");
     pcf8523_init();
 
-    for (unsigned i = 0; i < 4; ++i) {
-        gpio_init(motor_pins[i]);
-        gpio_put(motor_pins[i], false);
-        gpio_set_dir(motor_pins[i], GPIO_OUT);
-    }
+    gpio_init(MOTOR_ENABLE_PIN);
+    gpio_put(MOTOR_ENABLE_PIN, true);
+    gpio_set_dir(MOTOR_ENABLE_PIN, GPIO_OUT);
+    gpio_init(MOTOR_STEP_PIN);
+    gpio_put(MOTOR_STEP_PIN, false);
+    gpio_set_dir(MOTOR_STEP_PIN, GPIO_OUT);
+    gpio_init(MOTOR_DIR_PIN);
+    gpio_put(MOTOR_DIR_PIN, MOTOR_DIRECTION_LEVEL);
+    gpio_set_dir(MOTOR_DIR_PIN, GPIO_OUT);
     for (unsigned i = 0; i < SENSOR_COUNT; ++i) {
         gpio_init(sensor_pins[i]);
         gpio_set_dir(sensor_pins[i], GPIO_IN);
@@ -181,9 +184,8 @@ int main(void)
     }
     sleep_ms(1);
 
-    report("Motor IN1-IN4: GP%u GP%u GP%u GP%u, half-step every %u us\r\n",
-           motor_pins[0], motor_pins[1], motor_pins[2], motor_pins[3],
-           TEST_STEP_INTERVAL_US);
+    report("DRV8825: EN GP%u, STEP GP%u, DIR GP%u; step pulse every %u us\r\n",
+           MOTOR_ENABLE_PIN, MOTOR_STEP_PIN, MOTOR_DIR_PIN, TEST_STEP_INTERVAL_US);
     for (unsigned ring = 0; ring < 4; ++ring) {
         report("%s N/E/S/W: GP%u GP%u GP%u GP%u\r\n", ring_names[ring],
                sensor_pins[ring * 4u], sensor_pins[ring * 4u + 1u],
@@ -198,10 +200,12 @@ int main(void)
     bool led_on = previous != 0;
     if (led_available) cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, led_on);
 
+    gpio_put(MOTOR_ENABLE_PIN, false);
     repeating_timer_t step_timer;
     /* A negative delay keeps a fixed step period regardless of callback time. */
     if (!add_repeating_timer_us(-(int64_t)TEST_STEP_INTERVAL_US, step_motor, NULL,
                                 &step_timer)) {
+        gpio_put(MOTOR_ENABLE_PIN, true);
         report("Could not start motor timer; test stopped.\r\n");
         for (;;) tight_loop_contents();
     }
@@ -235,12 +239,8 @@ int main(void)
         if (now >= next_status) {
             uint32_t total = steps;
             format_active(active, text, sizeof text);
-            report("status: %lu half-steps (%lu.%02lu motor rev), active: %s\r\n",
-                   (unsigned long)total,
-                   (unsigned long)(total / TEST_HALF_STEPS_PER_REV),
-                   (unsigned long)(total % TEST_HALF_STEPS_PER_REV * 100u /
-                                   TEST_HALF_STEPS_PER_REV),
-                   text);
+            report("status: %lu DRV8825 step pulses, active: %s\r\n",
+                   (unsigned long)total, text);
             pcf8523_time_t rtc;
             pcf8523_result_t result = pcf8523_read(&rtc);
             if (result == PCF8523_OK) {

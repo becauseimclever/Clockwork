@@ -1,5 +1,54 @@
 # Primary drive layout
 
+## NEMA 17 transition
+
+The selected replacement is one
+[Iverntech NEMA 17 motor](https://www.amazon.com/dp/B07PMWQ21T?th=1).
+The listing identifies a 1.8-degree, four-wire motor. Its drawing shows a
+42.3 mm maximum square body, 23 mm maximum body length, 31 mm mounting-hole
+spacing, four M3 holes at least 4.5 mm deep, a 5 mm shaft extending
+22 +/- 0.5 mm, and a 22 mm locating boss 2 mm high. The listing advertises
+both 1 A and 1.5 A per phase. Confirm the actual motor's nameplate, dimensions,
+coil pairs, current rating and holding torque before fabrication or power-up.
+
+The existing pinion, south motor tabs and motor hardware describe the old
+motor. The other three motor positions and the motor-wire combs are retired.
+The retained south mount is a reference, not a NEMA 17 design.
+The [firmware](../firmware/README.md) now uses STEP, DIR and active-low EN
+signals for a DRV8825, but clock motion remains disabled until its calibration
+is measured. Confirm the expansion board's pinout and logic levels before
+connecting it. The selected
+[DIYables DRV8825 module and expansion board](https://www.amazon.com/dp/B0FF44DF9Q)
+require a compatible motor supply, verified board pinout, current limit,
+cooling and cable routing. The DRV8825 IC uses STEP/DIR and supports up to
+1/32 microstepping; its 8.2-45 V motor supply range and current capability
+do not establish the limits of this particular carrier or expansion board.
+Verify the actual board and instructions before wiring. Do not treat the
+28BYJ-48's ULN2003 board as a bipolar stepper driver.
+
+A hidden `NEMA 17 motor envelope - provisional reference` component is saved
+in `Clockwork - experiment` at the old south drive axis, X=0, Y=-200 mm,
+with the front face at Z=28 mm. Its conservative square housing extends from
+Z=5 to 28 mm; separate simple shaft and boss envelopes are references, not
+fabricated parts. The housing intersects the P21-P22 and P23-P24 rear-retainer
+quarters in a static check of visible assembly bodies, excluding the old motor
+and pinion. No mount, connector envelope, tapped holes, moving clearances or
+complete assembly clearance are modeled. This position and the original 21:1
+ratio are not approved as the final design.
+
+Do not assume the motor change alone fixes the reported hour-ring runout and
+pinion slipping. Measure the assembled ring's radial runout and resistance,
+then verify the new mount, pinion engagement and support over a full revolution.
+The 21:1 motor-to-hour-ring ratio below is only a starting point: assuming
+the listing's 200 full steps per revolution and no motor gearbox, it gives
+4,200 full steps per day, or about 2.92 full steps per seconds-ring revolution.
+At 1/32 microstepping that is about 93.3 commanded microsteps per seconds-ring
+revolution and 1.56 per revolution of the experimental one-revolution-per-second
+ring, not a guarantee of equally spaced physical movement. Smooth seconds and
+the experimental ring are both desired. Select the overall reduction and
+drive mode after defining an acceptable motion increment and validating torque,
+speed, backlash and ring loads.
+
 ## Intended arrangement
 
 The reset design is a wall-mounted clock with a 500 mm primary gear contact
@@ -8,8 +57,8 @@ outboard bearing tabs extending beyond it. A solid circular base plate,
 assembled from laser-cut pieces using bolted printed splice plates, supports the
 mechanism. Each laser-cut piece must fit the 200 x 300 mm cutting envelope.
 
-The **5 V 28BYJ-48** motor is mounted to the rear retainer ring for the
-outermost gear and driven by a **ULN2003**. The outer gear rotates and carries
+In the existing model, the **5 V 28BYJ-48** motor is mounted to the rear
+retainer ring for the outermost gear and driven by a **ULN2003**. The outer gear rotates and carries
 the hour indicator. The retainer supports that gear rather than serving as the
 rotating hour carrier. A provisional bottom motor position and rear retainer
 with integral motor tabs and flush screw heads are modeled. A provisional

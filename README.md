@@ -5,10 +5,10 @@ CAD scripts, firmware, and fabrication files in one repository.
 
 The primary gear has a 500 mm outside bearing-contact diameter; its outboard
 supports extend the clock beyond that size. A solid round base will be assembled
-from laser-cut pieces with bolted plywood splice plates. A 5 V 28BYJ-48
-stepper and ULN2003 driver will power concentric hour, minute, and seconds
-indicators through gear stages; fixed hour numbers sit on the outer
-retention ring.
+from laser-cut pieces with bolted plywood splice plates. One NEMA 17 stepper
+will replace the 28BYJ-48 and drive the concentric indicators through gear
+stages; the motor mount, driver, gearing and firmware need redesign. Fixed
+hour numbers sit on the outer retention ring.
 
 Clock fasteners are specified as M3; wall-rail screws and drywall anchors are
 selected separately for the wall and load. Use standard socket-head screws,
@@ -50,7 +50,7 @@ do not belong in version control. DXF and STL files are deliberately not ignored
 ## Status
 
 The provisional eight-sector base, rear bolted plywood splice plates, French cleat,
-rear retainer with integral motor tabs, outboard bearing tabs and provisional
+rear retainer with the original south motor tabs, outboard bearing tabs and provisional
 M3 sleeve axles, bearing envelopes, a plywood-backed printed front retainer
 with raised numerals, and a preliminary hybrid hour gear and motor pinion are
 modeled in Fusion. The hour bearing spacers incorporate front and rear axial
@@ -64,7 +64,8 @@ are behind the base. An orbiting planetary train is no longer planned. A
 320 mm OD seconds ring, two fixed-axle 60:1 trains, three bearing supports,
 and a separate two-ended seconds hand are also modeled. The seconds hand's
 inner tip sweeps a 150 mm diameter circle in front of the solid base; the
-center's eventual use remains to be planned. Firmware remains future work.
+center's eventual use remains to be planned. The existing firmware targets
+the old motor and needs redesign for the NEMA 17.
 Ask before gluing other joints; glue for the hour, minute, and seconds hand
 tabs, the stationary printed face to its plywood backer, and the three gears'
 printed-to-plywood joints has been approved. The gears use shallow lips for
@@ -80,8 +81,9 @@ The existing
 represents the superseded NEMA 17 concept, not the new clock layout. There are
 test-print STLs for the pinion and one tooth sector in [exports/Fusion/stl](exports/Fusion/stl),
 but they predate the alignment lips, the 60-degree hour gear sectors and the
-pinion backlash relief. There are no fabrication-ready
-exports or runnable firmware yet.
+pinion backlash relief. Existing motor-related geometry and firmware target
+the old 28BYJ-48, not the new motor; see the
+[drive transition](docs/primary-drive-layout.md#nema-17-transition).
 
 ## License
 

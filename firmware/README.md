@@ -21,12 +21,20 @@ also unauthenticated; use a trusted network and time servers.
 
 ## Motion and calibration
 
-**Motor control is disabled by default.** Do not enable it until the actual
-mechanism, sensor locations, coil order, power, motor speed,
-and gear ratios have been measured and validated. The clock uses one 5 V
-28BYJ-48 through a ULN2003; the geared hands cannot be positioned
-independently. They must be mechanically aligned before homing. Each ring has
-one magnet and four stationary A3144 sensors.
+**NEMA 17 / DRV8825:** The clock firmware now uses STEP, DIR and active-low EN
+signals; the hardware-test program pulses the same interface. The clock motion
+controller remains disabled by default, and its motor-step calibration is still
+unset. The hardware-test program starts moving the motor automatically after
+its startup delay. Verify the exact expansion-board pinout and electrical
+levels, motor coil pairs, supply and current limit before wiring or powering it.
+See the [drive transition](../docs/primary-drive-layout.md#nema-17-transition).
+
+**Clock motion is disabled by default.** Do not enable it until the actual
+mechanism, sensor locations, power, motor speed, microstep setting and gear
+ratios have been measured and validated. The controller drives one bipolar NEMA
+17 through a DRV8825; the geared hands cannot be positioned independently. They
+must be mechanically aligned before homing. Each ring has one magnet and four
+stationary A3144 sensors.
 
 After time is available, the motion controller moves forward until it detects an
 hour-sensor activation edge, then verifies minute and seconds sensor edges
@@ -40,18 +48,44 @@ even if the network is lost, so accuracy can drift until the next sync.
 
 Complete [hardware_config.h](hardware_config.h) before enabling motion:
 
-- Verify that the assigned ULN2003 input order drives the gears forward and
-  adjust it if necessary. Pins must be unique; Pico 2 W wireless GPIOs
-  23, 24, 25 and 29 are reserved.
+- The default driver pins are EN=GP16, STEP=GP17 and DIR=GP18. The driver EN
+  input is active-low. Confirm the expansion board's labels, logic voltage and
+  signal polarity first. Verify motor direction at low speed and change
+  `CLOCKWORK_MOTOR_DIRECTION_LEVEL` if needed. Pins must be unique; Pico 2 W
+  wireless GPIOs 23, 24, 25 and 29 are reserved.
 - Calibrate each sensor's **activation edge** as the indicated local display
   time: seconds within a 24-hour day for the hour ring, within an hour for the
   minute ring, and within a minute for the seconds ring. The supplied nominal
   references assume the magnets align with the indicators; actual magnet
   placement and activation edges must be measured.
-- Measure half-steps per hour-ring revolution, a reliable fast step interval,
-  a safe homing step limit, and a sensor tolerance. Validate torque, backlash,
-  magnet polarity, edge repeatability, direction, temperature, and wiring on
-  the real mechanism. Only then set `CLOCKWORK_MOTION_ENABLED` to `true`.
+- Set the DRV8825 microstep mode and measure step pulses per hour-ring
+  revolution, a reliable step interval, a safe homing step limit, and a sensor
+  tolerance. Validate torque, backlash, magnet polarity, edge repeatability,
+  direction, temperature, and wiring on the real mechanism. Only then set
+  `CLOCKWORK_MOTION_ENABLED` to `true`.
+
+### DRV8825 expansion-board control wiring
+
+The described 3-by-3 control header has EN, STEP and DIR columns and S, V and G
+rows. For each function, use the **S** pin in that column as its signal:
+
+| Expansion-board pin | Pico 2 W |
+| --- | --- |
+| EN / S (yellow) | GP16 (physical pin 21) |
+| STEP / S (yellow) | GP17 (physical pin 22) |
+| DIR / S (yellow) | GP18 (physical pin 24) |
+| G row (black) | Any Pico GND pin, if the board requires shared ground |
+| V row (red) | Leave disconnected from the Pico unless the exact board manual says otherwise |
+
+The V row is a power rail, not a GPIO signal. Do not connect it to a Pico GPIO
+or assume it is 3.3 V. The driver and expansion board need a separate motor
+supply; if the control inputs are not isolated, connect the Pico ground to the
+board's G row. Verify the exact breakout's supply, logic-level and wiring
+instructions before applying power. The DRV8825 chip's 3.3 V-compatible inputs
+do not guarantee that every expansion board exposes them directly. Connect the
+NEMA 17's two coil pairs to the driver's motor outputs only after identifying
+the pairs and confirming the module's output labels. Never connect or
+disconnect the motor while the driver is powered.
 
 The A3144 requires a suitable supply and its open-collector output must be
 pulled up to a Pico-safe 3.3 V, **not 5 V**. Confirm the actual sensor and
@@ -74,7 +108,7 @@ nominally corresponds to 01:00 on the 24-hour dial.
 | Minute Hall sensors | GP4-7 | 6, 7, 9, 10 |
 | Seconds Hall sensors | GP8-11 | 11, 12, 14, 15 |
 | Millisecond Hall sensors | GP12-15 | 16, 17, 19, 20 |
-| ULN2003 IN1-IN4 | GP16-19 | 21, 22, 24, 25 |
+| DRV8825 EN / STEP / DIR | GP16 / GP17 / GP18 | 21 / 22 / 24 |
 | WS2812B data | GP20 | 26 |
 
 The 3-degree minute offset corresponds to 30 seconds; for the experimental
@@ -132,10 +166,11 @@ configuration records; an update checks that the binary does not overlap them.
 
 `build/clockwork_hardware_test.uf2` is a bench proof of concept; it does not use
 the clock's motion control, homing or calibration. After a 2-second delay it
-continuously half-steps the 28BYJ-48 forward on GP16-19 every 3 ms
-(about 12 s per motor revolution) and polls all 16 A3144 inputs (GP0-15,
-internal pull-ups, active low). The onboard LED is lit while any sensor sees a
-magnet.
+continuously pulses STEP on GP17 every 20 ms, with EN on GP16 active and DIR on
+GP18 low, and polls all 16 A3144 inputs (GP0-15, internal pull-ups, active low).
+It starts the motor automatically; keep hands clear and disconnect the
+mechanism if it is not ready to turn. The onboard LED is lit while any sensor
+sees a magnet.
 
 Each sensor activation and release is reported with its timestamp, step count
 and activation count, plus a status line once per second. Output goes to USB

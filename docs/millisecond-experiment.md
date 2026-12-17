@@ -126,27 +126,28 @@ motion guarantees.
 Sketches, construction geometry, origins and joint markers are hidden in the
 assembly view; bodies retain their existing visibility settings.
 
-## Optional motor positions
+## Optional motor positions (retired)
 
-Three additional sets of printed brackets attach to new holes in the rear
-retainer. Their motor shafts are at +Y, -X, and approximately (195.63, 41.58):
-the last is 12 degrees from 03 toward 00 to clear the minute bearing. Motor,
-pinion and ear-hardware references are hidden because these motors are
-optional. Each position uses two separate printed brackets and two M3 x 8
-ring anchors; their socket heads face rearward and nuts forward to clear the
-hour gear. The anchors use a 1 mm washer under each head. If a motor is
-installed, two M3 x 6 screws retain its ears with socket heads forward and
-nuts behind.
+The following describes the earlier 28BYJ-48 design. All three optional tab
+pairs, holes and countersinks are now suppressed; the south position remains.
 
-The optional motor references sit 1.2 mm lower than the original motor;
-their shaft ends are at Z=33.8. The bracket head recesses leave 1.7 mm of
-printed material below the heads. Install and access the brackets and motor
-ear screws before the hour gear. At the modeled rearward hour-gear limit,
-the boss-to-gear axial clearance is only about 0.2 mm. Twenty-four hour-gear
-positions at three axial offsets cleared the new brackets and hardware;
-24 coupled pinion phases per position had no detected tooth-volume overlap.
-Key-path probes also cleared at the modeled assembly stage. Check actual
-tools, fasteners, shaft engagement, printed strength and tolerances.
+The three optional positions are direct mounts on integral tabs in the four
+P19-P24 rear-retainer quarters: +Y, -X, and 12 degrees from +X toward +Y.
+They replace the six T073 printed brackets and their ring-anchor hardware.
+Each position has two 3.4 mm through-holes with 6 mm, 90-degree countersinks
+from the ring front. Countersinks are a post-laser operation. Install an
+optional motor with the same two M3 x 8 countersunk screws, rear washers and
+nuts as the primary motor. The six old bracket-anchor holes are filled.
+
+The three optional motor occurrences now sit in the primary motor plane;
+their shaft ends are at Z=35 mm. These locations are alternatives, not
+simultaneously engaged drives. The former 1.2 mm offset and 0.2 mm bracket
+clearance no longer describe the model. At the current assembly position,
+interference checks found no positive-volume intersections between each
+optional motor and pinion, the rear retainer, the printed hour-gear sectors,
+or the plywood bearing track. This is a static CAD check only; it does not
+verify full gear travel, assembly access, tooth load, actual fastener fit,
+plywood strength or tolerances.
 
 The original motor mount still has the earlier countersunk screw references;
 those are not the standard socket-head hardware selected by the user. Extra
@@ -285,6 +286,9 @@ bodies, but full wire-bend, routing, assembly, wireless and structural
 checks remain.
 
 ## Motor-wire retainers (v21)
+
+Historical only: all 19 motor-wire combs and their hardware are retired and
+hidden. Their existing base holes remain, but the combs are not required.
 
 All body and occurrence visibility was restored, including the optional motor
 references. The new **Motor wire retainers - four routes** group contains 19

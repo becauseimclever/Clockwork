@@ -5,16 +5,15 @@ The [part identifier inventory](../../../docs/part-identifiers.md) is the
 current source for fabrication quantities and identifier status. Bounding
 boxes below are historical and may not reflect the orientation of replacements.
 
-- Source: Fusion `Clockwork - experiment v13`, saved model. Every body with the
-  black-plastic appearance (plus the colored hands, Hall sensor arms and magnet
-  covers), except reference hardware, is exported.
+The old motor pinion is for the 28BYJ-48 and is not approved for the NEMA 17.
+The motor-wire combs are retired and their exports removed; see the
+[drive transition](../../../docs/primary-drive-layout.md#nema-17-transition).
+
+- Source: Fusion `Clockwork - experiment v13`, saved model. The printed bodies
+  (plus colored hands, Hall sensor arms and magnet covers) are exported except
+  retired parts and reference hardware.
 - The split pedestal halves, wire guides and clamps reflect the pedestal
   redesign in `Clockwork - experiment v19`.
-- The motor-wire saddles and removable top brackets reflect saved
-  `Clockwork - experiment v21`. Print 19 of each: five assemblies each for
-  south, west and east, and four north. Print saddles flat, grooves upward;
-  flip brackets so their flat exterior is on the bed and grooves face upward.
-  Test one pair with the actual 1 mm motor leads before printing the full set.
 - The outer-bearing axle sleeve STL is replaced from saved Fusion v23.
   Print four rear-flanged sleeves: 14 mm OD x 2 mm flange, 7.9 mm OD x
   13.8 mm tube, 3.4 mm through bore, 15.8 mm overall length. Orient the rear
@@ -46,12 +45,17 @@ boxes below are historical and may not reflect the orientation of replacements.
   The 6 idler sleeves (5 x 3.2 mm) are printed and included.
   See [the hardware list](../../../docs/hardware-bom.md).
 - Provisional design: gear mesh, clearances and strength are unverified.
+- Optional T109 repair: print two identical 30-degree sectors instead of one
+  ordinary T024 sector. The file contains one piece, flat face down and lips
+  up. Confirm both actual gaps, lip fit and tooth alignment before gluing.
+- Fusion v60 adds experimental T110-T113 hour idlers. Print one gear and
+  support first; test the 623 pocket, washer clearance, adjuster and tooth mesh
+  before printing the rest. The files retain assembly coordinates; place the
+  marked underside of each on the bed and check support requirements.
 
 | File | Qty | Bounding box (mm) | Component |
 | --- | ---: | --- | --- |
 | [led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl](led-three-wire-ca-clip-30awg-0.8mm-od-x49.stl) | 49 | 6 x 8 x 1.7 | CA-glued clips beneath rear retainer; three 0.8 mm channels on 1.8 mm pitch, 0.6 mm throats; no PCB holders |
-| [motor-wire-retainer-five-groove-saddle-t002-id-x19.stl](motor-wire-retainer-five-groove-saddle-t002-id-x19.stl) | 19 | 24 x 8 x 2.6 | Motor wire retainers - five 1.4 mm channels |
-| [motor-wire-retainer-removable-top-bracket-t003-id-x19.stl](motor-wire-retainer-removable-top-bracket-t003-id-x19.stl) | 19 | 24 x 8 x 2 | Motor wire retainers - removable grooved top brackets |
 | [additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl](additional-visual-idler-through-bolt-support-posts-14.0x14.0x9.8mm-x2.stl) | 2 | 14 x 14 x 9.8 | Additional visual idler through-bolt support posts |
 | [outer-bearing-m3-axle-sleeve-01-x4.stl](outer-bearing-m3-axle-sleeve-01-x4.stl) | 4 | 15.8 x 14 x 14 | Bearing M3 rear-flanged axle sleeves |
 | [outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl](outer-bearing-upper-inner-race-spacer-and-front-axial-stop-x4.stl) | 4 | 28 x 28 x 1.5 | Bearing M3 inner-race and rear washers |
@@ -74,6 +78,11 @@ boxes below are historical and may not reflect the orientation of replacements.
 | [hour-19h-sensor-riser-and-arm-t023-id-x1.stl](hour-19h-sensor-riser-and-arm-t023-id-x1.stl) | 1 | 24.7 x 22.75 x 7.5 | T023 hour 19h Hall sensor arm - printed |
 | [hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl](hour-gear-420t-printed-60-deg-tooth-sector-01-x5.stl) | 5 | 226 x 44.4 x 5.3 along chord; place diagonally | Hour gear - printed 60-degree tooth sectors (replaced from saved `Clockwork - experiment v5`) |
 | [hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl](hour-gear-420t-printed-60-deg-tooth-sector-02-hand-slot-and-magnet.stl) | 1 | 226 x 44.7 x 5.3 along chord; place diagonally | Hour gear - printed 60-degree tooth sector with hand slot and magnet pocket |
+| [hour-gear-420t-30-deg-repair-sector-t109-id-x2.stl](hour-gear-420t-30-deg-repair-sector-t109-id-x2.stl) | 2 for repair | 43.7 x 113.3 x 5.3 as exported | T109 optional 30-degree repair sector; replaces half of an ordinary T024 sector |
+| [hour-ring-bearing-idler-20t-t110-id-x3.stl](hour-ring-bearing-idler-20t-t110-id-x3.stl) | 3 | 21.61 x 21.61 x 5 | T110 623-bearing hour idler |
+| [hour-ring-adjustable-idler-support-north-t111-id-x1.stl](hour-ring-adjustable-idler-support-north-t111-id-x1.stl) | 1 | 56 x 27 x 27.5 | T111 north adjustable hour-idler support |
+| [hour-ring-adjustable-idler-support-west-t112-id-x1.stl](hour-ring-adjustable-idler-support-west-t112-id-x1.stl) | 1 | 35 x 41 x 27.5 | T112 west adjustable hour-idler support |
+| [hour-ring-adjustable-idler-support-east-t113-id-x1.stl](hour-ring-adjustable-idler-support-east-t113-id-x1.stl) | 1 | 32.63 x 42.57 x 27.5 | T113 east adjustable hour-idler support |
 | [hour-gear-magnet-cover-0.3-mm-printed-disk.stl](hour-gear-magnet-cover-0.3-mm-printed-disk.stl) | 1 | 6.15 x 6.15 x 0.3 | Hour gear - printed tooth sectors |
 | [hour-hand-with-integral-mounting-tab.stl](hour-hand-with-integral-mounting-tab.stl) | 1 | 55.56 x 22.7 x 22 | Hour hand - separate glued part |
 | [millisecond-008.333ms-printable-sensor-riser-and-arm.stl](millisecond-008.333ms-printable-sensor-riser-and-arm.stl) | 1 | 27.6 x 16.75 x 7.5 | Millisecond 008.333ms Hall sensor arm - printed |
@@ -119,8 +128,7 @@ boxes below are historical and may not reflect the orientation of replacements.
 | [minute-train-axle-b-sleeve-name-only-t068-x2.stl](minute-train-axle-b-sleeve-name-only-t068-x2.stl) | 2 | 8.2 x 5 x 5 | Minute train axle B - M3 sleeve and washer |
 | [minute-train-axle-c-sleeve-name-only-t070-x2.stl](minute-train-axle-c-sleeve-name-only-t070-x2.stl) | 2 | 10.2 x 5 x 5 | Minute train axle C - M3 sleeve and washer |
 | [minute-train-axle-c-support-post-t071-through-hole-id-x2.stl](minute-train-axle-c-support-post-t071-through-hole-id-x2.stl) | 2 | 24.8 x 18 x 18 | Minute train axle C - through-bolt post |
-| [motor-pinion-module-1-20t-t072-id-x4.stl](motor-pinion-module-1-20t-t072-id-x4.stl) | 4 | 21.6 x 21.6 x 7.3 | Motor pinion - module 1 20 teeth, 0.1 mm flank backlash relief |
-| [optional-motor-bracket-09-a-x6.stl](optional-motor-bracket-09-a-x6.stl) | 6 | 38 x 10 x 4.7 | Optional motor mounting brackets - three positions |
+| [motor-pinion-module-1-20t-t072-id-x1.stl](motor-pinion-module-1-20t-t072-id-x1.stl) | 1 historical | 21.6 x 21.6 x 7.3 | Old 28BYJ-48 pinion; not for NEMA 17 |
 | [pico-center-pedestal-east-t074-h-bars-x1.stl](pico-center-pedestal-east-t074-h-bars-x1.stl) | 1 | 31 x 63 x 32 | T074 east pedestal, marked H-bar revision from Fusion v17 |
 | [pico-center-pedestal-west-t075-h-bars-x1.stl](pico-center-pedestal-west-t075-h-bars-x1.stl) | 1 | 31 x 63 x 32 | T075 west pedestal, marked H-bar revision from Fusion v17 |
 | [pico-wire-guide-east-20-channel.stl](pico-wire-guide-east-20-channel.stl) | 1 | 3.9 x 49.6 x 18 | Removable east guide, 20 wires |
